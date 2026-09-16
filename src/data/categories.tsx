@@ -8,6 +8,10 @@ import {
   Compass,
   Box,
   List,
+  Menu,
+  TextCursorInput,
+  PanelsTopLeft,
+  Images,
 } from 'lucide-react'
 import type { CategoryMeta } from '../types'
 
@@ -29,6 +33,25 @@ export const categories: CategoryMeta[] = [
     label: 'Lists',
     description: 'Interactive lists with selection, scrolling, and motion.',
     icon: <List size={16} />,
+  },
+  {
+    id: 'Menu',
+    label: 'Menu',
+    description: 'Animated navigation menus with expandable bubbles, hover states, and smooth transitions.',
+    icon: <Menu size={16} />,
+  },
+  {
+    id: 'Galleries',
+    label: 'Galleries',
+    description: 'Immersive image layouts, interactive collections, and visual browsing.',
+    icon: <Images size={16} />,
+  },
+  {
+    id: 'Objects',
+    label: 'Objects',
+    description:
+      'Interactive visual objects with tactile motion, 3D behavior, and playful physical interactions.',
+    icon: <Box size={16} />,
   },
   {
     id: 'Cards',
@@ -59,6 +82,18 @@ export const categories: CategoryMeta[] = [
     label: 'Navigation',
     description: 'Docks, tabs, and wayfinding with shared-layout motion.',
     icon: <Compass size={16} />,
+  },
+  {
+    id: 'Input',
+    label: 'Input',
+    description: 'Expressive fields with smooth focus states and interactive feedback.',
+    icon: <TextCursorInput size={16} />,
+  },
+  {
+    id: 'Tabs',
+    label: 'Tabs',
+    description: 'Layered navigation with fluid transitions and interactive states.',
+    icon: <PanelsTopLeft size={16} />,
   },
   {
     id: '3D',

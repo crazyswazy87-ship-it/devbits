@@ -1,7 +1,6 @@
 import SplitReveal from '../components/showcase/SplitReveal'
 import ShimmerText from '../components/showcase/ShimmerText'
 import MagneticButton from '../components/showcase/MagneticButton'
-import GlowButton from '../components/showcase/GlowButton'
 import SpotlightCard from '../components/showcase/SpotlightCard'
 import TiltCard from '../components/showcase/TiltCard'
 import AuroraBackground from '../components/showcase/AuroraBackground'
@@ -34,6 +33,40 @@ import Antigravity from '../components/showcase/Antigravity'
 import Aurora from '../components/showcase/Aurora'
 import BlurText from '../components/showcase/BlurText'
 import BlobCursor from '../components/showcase/BlobCursor'
+import BubbleMenu from '../components/showcase/BubbleMenu'
+import BounceCards from '../components/showcase/BounceCards'
+import Carousel from '../components/showcase/Carousel'
+import ChromaGrid from '../components/showcase/ChromaGrid'
+import CircularGallery from '../components/showcase/CircularGallery'
+import CircularText from '../components/showcase/CircularText'
+import ClickSpark from '../components/showcase/ClickSpark'
+import ColorBends from '../components/showcase/ColorBends'
+import Cubes from '../components/showcase/Cubes'
+import CursorGrid from '../components/showcase/CursorGrid'
+import CurvedInput from '../components/showcase/CurvedInput'
+import CurvedLoop from '../components/showcase/CurvedLoop'
+import DarkVeil from '../components/showcase/DarkVeil'
+import DecayCard from '../components/showcase/DecayCard'
+import DecryptedText from '../components/showcase/DecryptedText'
+import Dock from '../components/showcase/Dock'
+import DomeGallery from '../components/showcase/DomeGallery'
+import DotField from '../components/showcase/DotField'
+import DotGrid from '../components/showcase/DotGrid'
+import EchoText from '../components/showcase/EchoText'
+import ElasticMesh from '../components/showcase/ElasticMesh'
+import ElasticSlider from '../components/showcase/ElasticSlider'
+import ElectricBorder from '../components/showcase/ElectricBorder'
+import FallingText from '../components/showcase/FallingText'
+import Ferrofluid from '../components/showcase/FerroFluid'
+import FloatingLines from '../components/showcase/FloatingLines'
+import FlowingMenu from '../components/showcase/FlowingMenu'
+import FluidGlass from '../components/showcase/FluidGlass'
+import FlyingPosters from '../components/showcase/FlyingPosters'
+import FoldText from '../components/showcase/FoldText'
+import Folder from '../components/showcase/Folder'
+import FuzzyText from '../components/showcase/FuzzyText'
+import Galaxy from '../components/showcase/Galaxy'
+import GooeyNav from '../components/showcase/GooeyNav'
 
 export const components: ComponentEntry[] = [
   {
@@ -189,6 +222,1112 @@ export default function Example() {
 `,
 },
 {
+  slug: 'curved-loop',
+  name: 'Curved Loop',
+  category: 'Text',
+  tagline: 'Interactive curved marquee typography',
+  description:
+    'A curved scrolling text effect with continuous marquee animation, adjustable curve geometry, direction control, pointer dragging, and customizable typography.',
+
+  preview: CurvedLoop,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: '',
+  dependencies: [],
+
+  props: [
+    {
+      name: 'marqueeText',
+      type: 'string',
+      default: "''",
+      description:
+        'The text displayed and continuously repeated along the curved path.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '2',
+      description:
+        'Controls the scrolling speed of the marquee text.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Additional CSS classes applied to the animated text.',
+    },
+    {
+      name: 'curveAmount',
+      type: 'number',
+      default: '400',
+      description:
+        'Controls the amount of curvature applied to the text path.',
+    },
+    {
+      name: 'direction',
+      type: "'left' | 'right'",
+      default: "'left'",
+      description:
+        'Sets the initial direction in which the marquee text moves.',
+    },
+    {
+      name: 'interactive',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Enables pointer dragging so the user can interactively control the marquee position and direction.',
+    },
+  ],
+
+  usage: `
+<CurvedLoop marqueeText="Welcome to React Bits ✦" />
+`,
+
+  code: `
+import CurvedLoop from './CurvedLoop'
+
+export default function Example() {
+  return (
+    <CurvedLoop
+      marqueeText="Welcome to Dev Bits ✦"
+      speed={2}
+      curveAmount={-250}
+      direction="left"
+      interactive
+    />
+  )
+}
+`,
+},
+{
+  slug: 'decay-card',
+  name: 'Decay Card',
+  category: 'Effects',
+  tagline: 'Distorted image card with cursor-driven decay',
+  description:
+    'An interactive image card that uses SVG turbulence and displacement distortion to create a fluid decay effect driven by cursor movement, with customizable dimensions, image content, distortion intensity, and overlay content.',
+
+  preview: DecayCard,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+
+  props: [
+    {
+      name: 'width',
+      type: 'number',
+      default: '300',
+      description:
+        'Controls the width of the card in pixels.',
+    },
+    {
+      name: 'height',
+      type: 'number',
+      default: '400',
+      description:
+        'Controls the height of the card in pixels.',
+    },
+    {
+      name: 'image',
+      type: 'string',
+      default: "'https://picsum.photos/300/400?grayscale'",
+      description:
+        'Sets the image displayed inside the card.',
+    },
+    {
+      name: 'baseFrequency',
+      type: 'number',
+      default: '0.015',
+      description:
+        'Controls the base frequency of the SVG turbulence used for the distortion effect.',
+    },
+    {
+      name: 'numOctaves',
+      type: 'number',
+      default: '5',
+      description:
+        'Controls the number of noise octaves used by the SVG turbulence filter.',
+    },
+    {
+      name: 'seed',
+      type: 'number',
+      default: '4',
+      description:
+        'Sets the seed used to generate the SVG turbulence pattern.',
+    },
+    {
+      name: 'maxDisplacement',
+      type: 'number',
+      default: '400',
+      description:
+        'Controls the maximum displacement strength applied when the cursor moves quickly.',
+    },
+    {
+      name: 'movementBound',
+      type: 'number',
+      default: '50',
+      description:
+        'Limits how far the card can translate in response to cursor movement.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      default: 'undefined',
+      description:
+        'Content rendered as an overlay near the bottom-left of the card.',
+    },
+  ],
+
+  usage: `
+<DecayCard
+  width={300}
+  height={400}
+  image="https://picsum.photos/300/400?grayscale"
+  baseFrequency={0.015}
+  numOctaves={5}
+  seed={4}
+  maxDisplacement={400}
+  movementBound={50}
+>
+  <h2>
+    Decay
+    <br />
+    Card
+  </h2>
+</DecayCard>
+`,
+
+  code: `
+import DecayCard from './DecayCard'
+
+export default function Example() {
+  return (
+    <DecayCard
+      width={300}
+      height={400}
+      image="https://picsum.photos/300/400?grayscale"
+      baseFrequency={0.015}
+      numOctaves={5}
+      seed={4}
+      maxDisplacement={400}
+      movementBound={50}
+    >
+      <h2>
+        Decay
+        <br />
+        Card
+      </h2>
+    </DecayCard>
+  )
+}
+`,
+},
+{
+  slug: 'dot-grid',
+  name: 'Dot Grid',
+  category: 'Effects',
+  tagline: 'Interactive magnetic dot grid',
+  description:
+    'A responsive canvas-based dot grid with proximity color changes, cursor-triggered inertia, click shockwaves, and elastic dot recovery powered by GSAP.',
+  preview: DotGrid,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+  props: [
+    {
+      name: 'dotSize',
+      type: 'number',
+      default: '16',
+      description: 'Controls the size of each dot.',
+    },
+    {
+      name: 'gap',
+      type: 'number',
+      default: '32',
+      description: 'Controls the spacing between dots.',
+    },
+    {
+      name: 'baseColor',
+      type: 'string',
+      default: "'#5227FF'",
+      description: 'Sets the default color of the dots.',
+    },
+    {
+      name: 'activeColor',
+      type: 'string',
+      default: "'#5227FF'",
+      description: 'Sets the color applied to dots near the cursor.',
+    },
+    {
+      name: 'proximity',
+      type: 'number',
+      default: '150',
+      description: 'Sets the radius of the cursor proximity effect.',
+    },
+    {
+      name: 'speedTrigger',
+      type: 'number',
+      default: '100',
+      description: 'Sets the pointer speed required to trigger dot inertia.',
+    },
+    {
+      name: 'shockRadius',
+      type: 'number',
+      default: '250',
+      description: 'Sets the radius affected by a click shockwave.',
+    },
+    {
+      name: 'shockStrength',
+      type: 'number',
+      default: '5',
+      description: 'Controls the strength of the click shockwave.',
+    },
+    {
+      name: 'maxSpeed',
+      type: 'number',
+      default: '5000',
+      description: 'Limits the maximum pointer velocity used by the interaction.',
+    },
+    {
+      name: 'resistance',
+      type: 'number',
+      default: '750',
+      description: 'Controls the resistance applied to GSAP inertia movement.',
+    },
+    {
+      name: 'returnDuration',
+      type: 'number',
+      default: '1.5',
+      description: 'Controls how long dots take to elastically return to their original positions.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description: 'Adds custom classes to the outer grid container.',
+    },
+    {
+      name: 'style',
+      type: 'React.CSSProperties',
+      default: 'undefined',
+      description: 'Applies custom inline styles to the outer grid container.',
+    },
+  ],
+  usage: `
+<div style={{ width: '100%', height: '600px', position: 'relative' }}>
+  <DotGrid
+    dotSize = 5,
+    gap = 10,
+    baseColor = '#27c2ff',
+    activeColor = '#27beff',
+    proximity = 80,
+    speedTrigger = 100,
+    shockRadius = 250,
+    shockStrength = 5,
+    maxSpeed = 5000,
+    resistance = 750,
+    returnDuration = 1.5,
+    className = '',
+  />
+</div>
+`,
+  code: `
+import DotGrid from './DotGrid'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <DotGrid
+        dotSize = 5,
+        gap = 10,
+        baseColor = '#27c2ff',
+        activeColor = '#27beff',
+        proximity = 80,
+        speedTrigger = 100,
+        shockRadius = 250,
+        shockStrength = 5,
+        maxSpeed = 5000,
+        resistance = 750,
+        returnDuration = 1.5,
+        className = '',
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'dot-field',
+  name: 'Dot Field',
+  category: 'Effects',
+  tagline: 'Interactive reactive dot field',
+  description:
+    'A responsive canvas-based dot field that reacts to cursor movement with fluid bulging, motion, glow, sparkle, and wave effects.',
+  preview: DotField,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: '',
+  dependencies: [],
+  props: [
+    {
+      name: 'dotRadius',
+      type: 'number',
+      default: '1.5',
+      description: 'Controls the radius of each dot.',
+    },
+    {
+      name: 'dotSpacing',
+      type: 'number',
+      default: '14',
+      description: 'Controls the spacing between dots.',
+    },
+    {
+      name: 'cursorRadius',
+      type: 'number',
+      default: '500',
+      description: 'Sets the radius of the cursor interaction area.',
+    },
+    {
+      name: 'cursorForce',
+      type: 'number',
+      default: '0.1',
+      description: 'Controls the force applied to dots when bulge mode is disabled.',
+    },
+    {
+      name: 'bulgeOnly',
+      type: 'boolean',
+      default: 'true',
+      description: 'Makes the cursor interaction create a smooth bulging effect instead of directional movement.',
+    },
+    {
+      name: 'bulgeStrength',
+      type: 'number',
+      default: '67',
+      description: 'Controls the strength of the cursor-driven bulge.',
+    },
+    {
+      name: 'glowRadius',
+      type: 'number',
+      default: '160',
+      description: 'Controls the radius of the cursor glow.',
+    },
+    {
+      name: 'sparkle',
+      type: 'boolean',
+      default: 'false',
+      description: 'Adds occasional larger sparkling dots to the field.',
+    },
+    {
+      name: 'waveAmplitude',
+      type: 'number',
+      default: '0',
+      description: 'Controls the amplitude of the animated wave distortion.',
+    },
+    {
+      name: 'gradientFrom',
+      type: 'string',
+      default: "'rgba(168, 85, 247, 0.35)'",
+      description: 'Sets the starting color of the dot gradient.',
+    },
+    {
+      name: 'gradientTo',
+      type: 'string',
+      default: "'rgba(180, 151, 207, 0.25)'",
+      description: 'Sets the ending color of the dot gradient.',
+    },
+    {
+      name: 'glowColor',
+      type: 'string',
+      default: "'#120F17'",
+      description: 'Sets the color used for the cursor glow.',
+    },
+  ],
+  usage: `
+<div style={{ width: '100%', height: '600px', position: 'relative' }}>
+  <DotField
+    dotRadius={1.5}
+    dotSpacing={14}
+    bulgeStrength={67}
+    glowRadius={160}
+    sparkle={false}
+    waveAmplitude={0}
+    cursorRadius={500}
+    cursorForce={0.1}
+    bulgeOnly
+    gradientFrom="#55b9f7"
+    gradientTo="#97c9cf"
+    glowColor="#120F17"
+  />
+</div>
+`,
+  code: `
+import DotField from './DotField'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <DotField
+        dotRadius={1.5}
+        dotSpacing={14}
+        bulgeStrength={67}
+        glowRadius={160}
+        sparkle={false}
+        waveAmplitude={0}
+        cursorRadius={500}
+        cursorForce={0.1}
+        bulgeOnly
+        gradientFrom="#55b9f7"
+        gradientTo="#97c9cf"
+        glowColor="#120F17"
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'elastic-mesh',
+  name: 'Elastic Mesh',
+  category: 'Effects',
+  tagline: 'Interactive elastic 3D mesh',
+  description:
+    'A WebGL-powered elastic mesh that responds to hover and drag interactions with fluid deformation, shading, grid overlays, image textures, and spring-like motion.',
+  preview: ElasticMesh,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install ogl',
+  dependencies: ['ogl'],
+  props: [
+    {
+      name: 'image',
+      type: 'string',
+      default: "''",
+      description: 'Optional image texture displayed across the elastic mesh.',
+    },
+    {
+      name: 'color1',
+      type: 'string',
+      default: "'#5227FF'",
+      description: 'Sets the first color of the mesh gradient.',
+    },
+    {
+      name: 'color2',
+      type: 'string',
+      default: "'#B19EEF'",
+      description: 'Sets the second color of the mesh gradient.',
+    },
+    {
+      name: 'highlight',
+      type: 'string',
+      default: "'#ffffff'",
+      description: 'Sets the color used for specular highlights.',
+    },
+    {
+      name: 'showGrid',
+      type: 'boolean',
+      default: 'true',
+      description: 'Displays a grid overlay across the mesh.',
+    },
+    {
+      name: 'gridDensity',
+      type: 'number',
+      default: '20',
+      description: 'Controls the density of the grid overlay.',
+    },
+    {
+      name: 'gridOpacity',
+      type: 'number',
+      default: '0.28',
+      description: 'Controls the opacity of the grid overlay.',
+    },
+    {
+      name: 'gridColor',
+      type: 'string',
+      default: "'#ffffff'",
+      description: 'Sets the color of the grid overlay.',
+    },
+    {
+      name: 'borderRadius',
+      type: 'number',
+      default: '25',
+      description: 'Controls the rounded corners of the rendered mesh.',
+    },
+    {
+      name: 'stiffness',
+      type: 'number',
+      default: '0.05',
+      description: 'Controls how strongly the mesh returns toward its original shape.',
+    },
+    {
+      name: 'damping',
+      type: 'number',
+      default: '0.2',
+      description: 'Controls velocity damping during mesh deformation.',
+    },
+    {
+      name: 'grabRadius',
+      type: 'number',
+      default: '0.6',
+      description: 'Sets the radius of the interactive deformation area.',
+    },
+    {
+      name: 'pull',
+      type: 'number',
+      default: '0.4',
+      description: 'Controls the strength of the pointer pull deformation.',
+    },
+    {
+      name: 'wobble',
+      type: 'number',
+      default: '5',
+      description: 'Controls the amount of neighboring mesh coupling and wobble.',
+    },
+    {
+      name: 'tilt',
+      type: 'number',
+      default: '14',
+      description: 'Controls the 3D tilt angle of the mesh in degrees.',
+    },
+    {
+      name: 'shading',
+      type: 'number',
+      default: '0.5',
+      description: 'Controls the intensity of the mesh lighting and shading.',
+    },
+    {
+      name: 'resolution',
+      type: 'number',
+      default: '25',
+      description: 'Controls the simulation mesh resolution.',
+    },
+    {
+      name: 'interaction',
+      type: "'hover' | 'drag'",
+      default: "'hover'",
+      description: 'Determines whether deformation follows hovering or dragging.',
+    },
+    {
+      name: 'enabled',
+      type: 'boolean',
+      default: 'true',
+      description: 'Enables or disables interactive mesh deformation.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description: 'Adds custom CSS classes to the mesh container.',
+    },
+    {
+      name: 'style',
+      type: 'CSSProperties',
+      default: 'undefined',
+      description: 'Applies custom inline styles to the mesh container.',
+    },
+  ],
+  usage: `
+<div style={{ width: 480, height: 320 }}>
+  <ElasticMesh
+    color1="#4F46E5"
+    color2="#0EA5E9"
+  />
+</div>
+`,
+  code: `
+import ElasticMesh from './ElasticMesh'
+
+export default function Example() {
+  return (
+    <div style={{ width: 480, height: 320 }}>
+      <ElasticMesh
+        color1="#4F46E5"
+        color2="#0EA5E9"
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'echo-text',
+  name: 'Echo Text',
+  category: 'Text',
+  tagline: 'Layered motion echo typography',
+  description:
+    'Animated typography that creates layered text echoes with entrance motion, pointer interaction, directional offsets, fading, blur, and customizable easing.',
+  preview: EchoText,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: '',
+  dependencies: [],
+  props: [
+    {
+      name: 'text',
+      type: 'string',
+      default: "'Motion Echo'",
+      description: 'The text displayed by the component.',
+    },
+    {
+      name: 'echoes',
+      type: 'number',
+      default: '12',
+      description: 'Controls the number of trailing text echoes.',
+    },
+    {
+      name: 'lag',
+      type: 'number',
+      default: '0.24',
+      description: 'Controls the delay and responsiveness between echo layers.',
+    },
+    {
+      name: 'offset',
+      type: 'number',
+      default: '36',
+      description: 'Controls the maximum separation between the text layers.',
+    },
+    {
+      name: 'direction',
+      type: "'right' | 'left' | 'up' | 'down' | 'diagonal'",
+      default: "'right'",
+      description: 'Sets the direction of the text echo displacement.',
+    },
+    {
+      name: 'fade',
+      type: 'number',
+      default: '0.72',
+      description: 'Controls the opacity falloff between successive echoes.',
+    },
+    {
+      name: 'blur',
+      type: 'number',
+      default: '3',
+      description: 'Controls the blur applied to trailing echo layers.',
+    },
+    {
+      name: 'tint',
+      type: 'string | false',
+      default: "'#7dd3fc'",
+      description: 'Sets the tint color blended into the echo layers. Set to false to disable tinting.',
+    },
+    {
+      name: 'mode',
+      type: "'entrance' | 'pointer' | 'both'",
+      default: "'both'",
+      description: 'Controls whether the echo animation responds to entrance motion, pointer movement, or both.',
+    },
+    {
+      name: 'cursorRadius',
+      type: 'number',
+      default: '320',
+      description: 'Sets the radius within which pointer movement influences the text.',
+    },
+    {
+      name: 'duration',
+      type: 'number',
+      default: '900',
+      description: 'Controls the duration of the entrance animation in milliseconds.',
+    },
+    {
+      name: 'ease',
+      type: "'linear' | 'ease-out' | 'ease-in-out' | 'snappy'",
+      default: "'ease-out'",
+      description: 'Controls the easing curve used by the entrance animation.',
+    },
+    {
+      name: 'fontSize',
+      type: 'string | number',
+      default: "'clamp(3rem, 9vw, 7rem)'",
+      description: 'Controls the font size of the text.',
+    },
+    {
+      name: 'fontWeight',
+      type: 'string | number',
+      default: '800',
+      description: 'Controls the font weight of the text.',
+    },
+    {
+      name: 'color',
+      type: 'string',
+      default: "'#f8fafc'",
+      description: 'Sets the primary text color.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description: 'Adds custom CSS classes to the root element.',
+    },
+    {
+      name: 'style',
+      type: 'CSSProperties',
+      default: 'undefined',
+      description: 'Applies custom inline styles to the root element.',
+    },
+  ],
+  usage: `
+<EchoText
+  text="BLOCK SEVEN"
+  echoes={12}
+  lag={0.24}
+  offset={36}
+  direction="right"
+  fade={0.72}
+  blur={3}
+  tint="#7dd3fc"
+  mode="both"
+  cursorRadius={320}
+  duration={900}
+  ease="ease-out"
+  fontSize="clamp(3rem, 9vw, 7rem)"
+  fontWeight={800}
+  color="#f8fafc"
+/>
+`,
+  code: `
+import EchoText from './EchoText'
+
+export default function Example() {
+  return (
+    <EchoText
+      text="BLOCK SEVEN"
+      echoes={12}
+      lag={0.24}
+      offset={36}
+      direction="right"
+      fade={0.72}
+      blur={3}
+      tint="#7dd3fc"
+      mode="both"
+      cursorRadius={320}
+      duration={900}
+      ease="ease-out"
+      fontSize="clamp(3rem, 9vw, 7rem)"
+      fontWeight={800}
+      color="#f8fafc"
+    />
+  )
+}
+`,
+},
+{
+  slug: 'electric-border',
+  name: 'Electric Border',
+  category: 'Effects',
+  tagline: 'Animated electric border wrapper',
+  description:
+    'A canvas-powered animated border wrapper that creates an energetic electric outline with procedural noise, glow layers, customizable color, speed, chaos, and rounded corners.',
+  preview: ElectricBorder,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: '',
+  dependencies: [],
+  props: [
+    {
+      name: 'children',
+      type: 'ReactNode',
+      default: 'undefined',
+      description: 'Content rendered inside the animated border.',
+    },
+    {
+      name: 'color',
+      type: 'string',
+      default: "'#5227FF'",
+      description: 'Sets the color of the electric border and glow effects.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '1',
+      description: 'Controls the animation speed of the electric distortion.',
+    },
+    {
+      name: 'chaos',
+      type: 'number',
+      default: '0.12',
+      description: 'Controls the intensity of the procedural noise distortion.',
+    },
+    {
+      name: 'borderRadius',
+      type: 'number',
+      default: '24',
+      description: 'Controls the radius of the rounded border.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Adds custom CSS classes to the border wrapper.',
+    },
+    {
+      name: 'style',
+      type: 'CSSProperties',
+      default: 'undefined',
+      description: 'Applies custom inline styles to the border wrapper.',
+    },
+  ],
+  usage: `
+<ElectricBorder
+  color="#7df9ff"
+  speed={1}
+  chaos={0.12}
+  borderRadius={16}
+>
+  <div>
+    <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+      A glowing, animated border wrapper.
+    </p>
+  </div>
+</ElectricBorder>
+`,
+  code: `
+import ElectricBorder from './ElectricBorder'
+
+export default function Example() {
+  return (
+    <ElectricBorder
+      color="#7df9ff"
+      speed={1}
+      chaos={0.12}
+      borderRadius={16}
+    >
+      <div>
+        <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+          A glowing, animated border wrapper.
+        </p>
+      </div>
+    </ElectricBorder>
+  )
+}
+`,
+},
+{
+  slug: 'elastic-slider',
+  name: 'Elastic Slider',
+  category: 'Input',
+  tagline: 'Elastic interactive range slider',
+  description:
+    'A responsive range slider with elastic drag physics, overflow resistance, animated icons, optional stepping, and smooth Motion-powered feedback.',
+  preview: ElasticSlider,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install motion',
+  dependencies: ['motion'],
+  props: [
+    {
+      name: 'defaultValue',
+      type: 'number',
+      default: '50',
+      description: 'Sets the initial slider value.',
+    },
+    {
+      name: 'startingValue',
+      type: 'number',
+      default: '0',
+      description: 'Sets the minimum value of the slider range.',
+    },
+    {
+      name: 'maxValue',
+      type: 'number',
+      default: '100',
+      description: 'Sets the maximum value of the slider range.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description: 'Adds custom classes to the slider wrapper.',
+    },
+    {
+      name: 'isStepped',
+      type: 'boolean',
+      default: 'false',
+      description: 'Enables snapping the slider value to defined step intervals.',
+    },
+    {
+      name: 'stepSize',
+      type: 'number',
+      default: '1',
+      description: 'Sets the interval used when stepped mode is enabled.',
+    },
+    {
+      name: 'leftIcon',
+      type: 'React.ReactNode',
+      default: '<>-</>',
+      description: 'Content displayed on the left side of the slider.',
+    },
+    {
+      name: 'rightIcon',
+      type: 'React.ReactNode',
+      default: '<>+</>',
+      description: 'Content displayed on the right side of the slider.',
+    },
+  ],
+  usage: `
+<ElasticSlider
+  leftIcon={<>-</>}
+  rightIcon={<>+</>}
+  startingValue={0}
+  defaultValue={50}
+  maxValue={100}
+  isStepped={false}
+  stepSize={10}
+/>
+`,
+  code: `
+import ElasticSlider from './ElasticSlider'
+
+export default function Example() {
+  return (
+    <ElasticSlider
+      leftIcon={<>-</>}
+      rightIcon={<>+</>}
+      startingValue={0}
+      defaultValue={50}
+      maxValue={100}
+      isStepped={false}
+      stepSize={10}
+    />
+  )
+}
+`,
+},
+{
+  slug: 'dark-veil',
+  name: 'Dark Veil',
+  category: 'Backgrounds',
+  tagline: 'Animated generative shader background',
+  description:
+    'A GPU-powered generative background effect using OGL shaders with animated color fields, hue shifting, noise, scanlines, warping, adjustable resolution, and light mode support.',
+
+  preview: DarkVeil,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install ogl',
+  dependencies: ['ogl'],
+
+  props: [
+    {
+      name: 'hueShift',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the hue rotation applied to the generated shader colors.',
+    },
+    {
+      name: 'noiseIntensity',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the intensity of animated visual noise.',
+    },
+    {
+      name: 'scanlineIntensity',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the intensity of the horizontal scanline effect.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '0.5',
+      description:
+        'Controls the animation speed of the shader.',
+    },
+    {
+      name: 'scanlineFrequency',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the frequency of the horizontal scanlines.',
+    },
+    {
+      name: 'warpAmount',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the amount of animated distortion applied to the shader.',
+    },
+    {
+      name: 'resolutionScale',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the rendering resolution relative to the container size.',
+    },
+    {
+      name: 'lightMode',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Switches the shader into a brighter light-mode color treatment.',
+    },
+  ],
+
+  usage: `
+<DarkVeil
+  hueShift={0}
+  noiseIntensity={0}
+  scanlineIntensity={0}
+  speed={0.5}
+  scanlineFrequency={0}
+  warpAmount={0}
+/>
+`,
+
+  code: `
+import DarkVeil from './DarkVeil'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <DarkVeil
+        hueShift={0}
+        noiseIntensity={0}
+        scanlineIntensity={0}
+        speed={0.5}
+        scanlineFrequency={0}
+        warpAmount={0}
+      />
+    </div>
+  )
+}
+`,
+},
+{
   slug: 'blur-text',
   name: 'BlurText',
   category: 'Effects',
@@ -301,6 +1440,919 @@ export default function Example() {
         direction="top"
         delay={120}
         stepDuration={0.35}
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'dome-gallery',
+  name: 'Dome Gallery',
+  category: 'Galleries',
+  tagline: 'Interactive 3D image dome',
+  description:
+    'A draggable 3D dome gallery that arranges images around a spherical surface with smooth inertia, grayscale styling, click-to-enlarge transitions, responsive sizing, and touch support.',
+
+  preview: DomeGallery,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install @use-gesture/react',
+  dependencies: ['@use-gesture/react'],
+
+  props: [
+    {
+      name: 'images',
+      type: 'ImageItem[]',
+      default: 'DEFAULT_IMAGES',
+      description:
+        'Defines the images displayed across the 3D dome. Each item can be an image URL or an object containing src and alt text.',
+    },
+    {
+      name: 'fit',
+      type: 'number',
+      default: '0.5',
+      description:
+        'Controls how much of the available viewport is used when calculating the dome radius.',
+    },
+    {
+      name: 'fitBasis',
+      type: "'auto' | 'min' | 'max' | 'width' | 'height'",
+      default: "'auto'",
+      description:
+        'Determines which viewport dimension is used as the basis for calculating the dome size.',
+    },
+    {
+      name: 'minRadius',
+      type: 'number',
+      default: '600',
+      description:
+        'Sets the minimum radius of the 3D dome.',
+    },
+    {
+      name: 'maxRadius',
+      type: 'number',
+      default: 'Infinity',
+      description:
+        'Sets the maximum radius of the 3D dome.',
+    },
+    {
+      name: 'padFactor',
+      type: 'number',
+      default: '0.25',
+      description:
+        'Controls the responsive padding around the gallery viewer.',
+    },
+    {
+      name: 'overlayBlurColor',
+      type: 'string',
+      default: "'#120F17'",
+      description:
+        'Sets the background and edge overlay color used around the dome.',
+    },
+    {
+      name: 'maxVerticalRotationDeg',
+      type: 'number',
+      default: '5',
+      description:
+        'Limits the maximum vertical rotation angle during dragging.',
+    },
+    {
+      name: 'dragSensitivity',
+      type: 'number',
+      default: '20',
+      description:
+        'Controls how much pointer movement is required to rotate the dome.',
+    },
+    {
+      name: 'enlargeTransitionMs',
+      type: 'number',
+      default: '300',
+      description:
+        'Controls the duration of the image enlargement and closing transitions in milliseconds.',
+    },
+    {
+      name: 'segments',
+      type: 'number',
+      default: '35',
+      description:
+        'Controls the number of horizontal and vertical segments used to construct the dome.',
+    },
+    {
+      name: 'dragDampening',
+      type: 'number',
+      default: '2',
+      description:
+        'Controls the amount of inertia and friction applied after dragging ends.',
+    },
+    {
+      name: 'openedImageWidth',
+      type: 'string',
+      default: "'400px'",
+      description:
+        'Sets the width of the enlarged image viewer.',
+    },
+    {
+      name: 'openedImageHeight',
+      type: 'string',
+      default: "'400px'",
+      description:
+        'Sets the height of the enlarged image viewer.',
+    },
+    {
+      name: 'imageBorderRadius',
+      type: 'string',
+      default: "'30px'",
+      description:
+        'Controls the border radius of images displayed inside the dome.',
+    },
+    {
+      name: 'openedImageBorderRadius',
+      type: 'string',
+      default: "'30px'",
+      description:
+        'Controls the border radius of the enlarged image viewer.',
+    },
+    {
+      name: 'grayscale',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Applies a grayscale filter to gallery images and enlarged previews.',
+    },
+  ],
+
+  usage: `
+<DomeGallery
+  fit={0.8}
+  minRadius={600}
+  maxVerticalRotationDeg={0}
+  segments={34}
+  dragDampening={2}
+  grayscale
+/>
+`,
+
+  code: `
+import DomeGallery from './DomeGallery'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100vw',
+        height: '100vh',
+      }}
+    >
+      <DomeGallery
+        fit={0.8}
+        minRadius={600}
+        maxVerticalRotationDeg={0}
+        segments={34}
+        dragDampening={2}
+        grayscale
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'dock',
+  name: 'Dock',
+  category: 'Tabs',
+  tagline: 'Interactive magnifying navigation dock',
+  description:
+    'A responsive application dock with smooth spring-based magnification, hover labels, keyboard interaction, and customizable sizing and animation settings.',
+
+  preview: Dock,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install motion',
+  dependencies: ['motion'],
+
+  props: [
+    {
+      name: 'items',
+      type: 'DockItemData[]',
+      default: 'undefined',
+      description:
+        'Defines the dock items, including their icons, labels, click handlers, and optional custom classes.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Additional CSS classes applied to the dock container.',
+    },
+    {
+      name: 'distance',
+      type: 'number',
+      default: '200',
+      description:
+        'Controls the horizontal distance over which the magnification effect is applied around the pointer.',
+    },
+    {
+      name: 'panelHeight',
+      type: 'number',
+      default: '68',
+      description:
+        'Controls the height of the dock panel.',
+    },
+    {
+      name: 'baseItemSize',
+      type: 'number',
+      default: '50',
+      description:
+        'Controls the default width and height of each dock item.',
+    },
+    {
+      name: 'dockHeight',
+      type: 'number',
+      default: '256',
+      description:
+        'Controls the maximum height available to the dock during hover interaction.',
+    },
+    {
+      name: 'magnification',
+      type: 'number',
+      default: '70',
+      description:
+        'Controls the maximum size a dock item reaches when the pointer is near it.',
+    },
+    {
+      name: 'spring',
+      type: 'SpringOptions',
+      default: '{ mass: 0.1, stiffness: 150, damping: 12 }',
+      description:
+        'Configures the Motion spring animation used for dock and item resizing.',
+    },
+  ],
+
+  usage: `
+const items = [
+  {
+    icon: <VscHome size={18} />,
+    label: 'Home',
+    onClick: () => alert('Home!')
+  },
+  {
+    icon: <VscArchive size={18} />,
+    label: 'Archive',
+    onClick: () => alert('Archive!')
+  },
+  {
+    icon: <VscAccount size={18} />,
+    label: 'Profile',
+    onClick: () => alert('Profile!')
+  },
+  {
+    icon: <VscSettingsGear size={18} />,
+    label: 'Settings',
+    onClick: () => alert('Settings!')
+  }
+]
+
+<Dock
+  items={items}
+  panelHeight={68}
+  baseItemSize={50}
+  magnification={70}
+/>
+`,
+
+  code: `
+import Dock from './Dock'
+import {
+  VscHome,
+  VscArchive,
+  VscAccount,
+  VscSettingsGear
+} from 'react-icons/vsc'
+
+export default function Example() {
+  const items = [
+    {
+      icon: <VscHome size={18} />,
+      label: 'Home',
+      onClick: () => alert('Home!')
+    },
+    {
+      icon: <VscArchive size={18} />,
+      label: 'Archive',
+      onClick: () => alert('Archive!')
+    },
+    {
+      icon: <VscAccount size={18} />,
+      label: 'Profile',
+      onClick: () => alert('Profile!')
+    },
+    {
+      icon: <VscSettingsGear size={18} />,
+      label: 'Settings',
+      onClick: () => alert('Settings!')
+    }
+  ]
+
+  return (
+    <Dock
+      items={items}
+      panelHeight={68}
+      baseItemSize={50}
+      magnification={70}
+    />
+  )
+}
+`,
+},
+{
+  slug: 'falling-text',
+  name: 'Falling Text',
+  category: 'Animations',
+  tagline: 'Physics-driven falling typography',
+  description:
+    'An interactive physics-based text animation that turns individual words into falling bodies with gravity, collisions, mouse interaction, and configurable trigger behavior powered by Matter.js.',
+  preview: FallingText,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install matter-js / pnpm add matter-js',
+  dependencies: ['matter-js'],
+  props: [
+    {
+      name: 'text',
+      type: 'string',
+      default: "Nairobi",
+      description: 'The text that is split into individual physics-driven words.',
+    },
+    {
+      name: 'highlightWords',
+      type: 'string[]',
+      default: '[]',
+      description: 'Words or prefixes that receive the highlighted text styling.',
+    },
+    {
+      name: 'trigger',
+      type: "'auto' | 'scroll' | 'click' | 'hover'",
+      default: "'auto'",
+      description: 'Determines when the falling text physics effect starts.',
+    },
+    {
+      name: 'backgroundColor',
+      type: 'string',
+      default: "'transparent'",
+      description: 'Sets the Matter.js canvas background color.',
+    },
+    {
+      name: 'wireframes',
+      type: 'boolean',
+      default: 'false',
+      description: 'Enables Matter.js physics wireframes for debugging.',
+    },
+    {
+      name: 'gravity',
+      type: 'number',
+      default: '1',
+      description: 'Controls the vertical gravity applied to the falling words.',
+    },
+    {
+      name: 'mouseConstraintStiffness',
+      type: 'number',
+      default: '0.2',
+      description: 'Controls how strongly the mouse constraint interacts with the falling words.',
+    },
+    {
+      name: 'fontSize',
+      type: 'string',
+      default: "'1rem'",
+      description: 'Sets the font size of the rendered text.',
+    },
+  ],
+  usage: `
+<FallingText
+  text="React Bits is a library of animated and interactive React components designed to streamline UI development and simplify your workflow."
+  highlightWords={[
+    'React',
+    'Bits',
+    'animated',
+    'components',
+    'simplify',
+  ]}
+  trigger="hover"
+  backgroundColor="transparent"
+  wireframes={false}
+  gravity={0.56}
+  fontSize="2rem"
+  mouseConstraintStiffness={0.9}
+/>
+`,
+  code: `
+import FallingText from './FallingText'
+
+export default function Example() {
+  return (
+    <div style={{ width: '100%', height: '400px' }}>
+      <FallingText
+        text="React Bits is a library of animated and interactive React components designed to streamline UI development and simplify your workflow."
+        highlightWords={[
+          'React',
+          'Bits',
+          'animated',
+          'components',
+          'simplify',
+        ]}
+        trigger="hover"
+        backgroundColor="transparent"
+        wireframes={false}
+        gravity={0.56}
+        fontSize="2rem"
+        mouseConstraintStiffness={0.9}
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'decrypted-text',
+  name: 'Decrypted Text',
+  category: 'Text',
+  tagline: 'Animated text decryption effect',
+  description:
+    'An interactive text animation that scrambles and progressively reveals characters with configurable speed, reveal direction, character sets, sequential animation, and multiple interaction triggers.',
+
+  preview: DecryptedText,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install motion',
+  dependencies: ['motion'],
+
+  props: [
+    {
+      name: 'text',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'The text that is displayed and animated by the component.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '50',
+      description:
+        'Controls the interval speed of the decryption animation in milliseconds.',
+    },
+    {
+      name: 'maxIterations',
+      type: 'number',
+      default: '10',
+      description:
+        'Controls the maximum number of scrambling iterations for non-sequential animations.',
+    },
+    {
+      name: 'sequential',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Reveals or encrypts characters progressively instead of scrambling the entire string at once.',
+    },
+    {
+      name: 'revealDirection',
+      type: "'start' | 'end' | 'center'",
+      default: "'start'",
+      description:
+        'Controls the direction in which characters are progressively revealed.',
+    },
+    {
+      name: 'useOriginalCharsOnly',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Limits encrypted characters to characters already present in the original text.',
+    },
+    {
+      name: 'characters',
+      type: 'string',
+      default: "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+'",
+      description:
+        'Defines the character set used while the text is encrypted.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'CSS classes applied to characters after they have been revealed.',
+    },
+    {
+      name: 'encryptedClassName',
+      type: 'string',
+      default: "''",
+      description:
+        'CSS classes applied to characters while they are encrypted.',
+    },
+    {
+      name: 'parentClassName',
+      type: 'string',
+      default: "''",
+      description:
+        'CSS classes applied to the outer text container.',
+    },
+    {
+      name: 'animateOn',
+      type: "'view' | 'hover' | 'inViewHover' | 'click'",
+      default: "'hover'",
+      description:
+        'Controls which interaction triggers the decryption animation.',
+    },
+    {
+      name: 'clickMode',
+      type: "'once' | 'toggle'",
+      default: "'once'",
+      description:
+        'Controls click behavior when animateOn is set to click.',
+    },
+  ],
+
+  usage: `
+<DecryptedText
+  text="Hover me!"
+  speed={50}
+  maxIterations={10}
+  sequential
+  revealDirection="start"
+  animateOn="hover"
+/>
+`,
+
+  code: `
+import DecryptedText from './DecryptedText'
+
+export default function Example() {
+  return (
+    <DecryptedText
+      text="Hover me!"
+      speed={50}
+      maxIterations={10}
+      sequential
+      revealDirection="start"
+      animateOn="hover"
+    />
+  )
+}
+`,
+},
+{
+  slug: 'floating-lines',
+  name: 'Floating Lines',
+  category: 'Backgrounds',
+  tagline: 'Interactive animated wave lines',
+  description:
+    'A WebGL shader background featuring flowing wave lines with configurable wave groups, gradients, cursor bending, parallax movement, animation speed, and light or dark rendering modes.',
+  preview: FloatingLines,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install three',
+  dependencies: ['three'],
+  props: [
+    {
+      name: 'linesGradient',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Defines the color gradient stops used across the animated lines.',
+    },
+    {
+      name: 'enabledWaves',
+      type: "Array<'top' | 'middle' | 'bottom'>",
+      default: "['top', 'middle', 'bottom']",
+      description: 'Controls which wave groups are rendered.',
+    },
+    {
+      name: 'lineCount',
+      type: 'number | number[]',
+      default: '[6]',
+      description: 'Sets the number of lines. A number applies the same count to every enabled wave, while an array configures each wave separately.',
+    },
+    {
+      name: 'lineDistance',
+      type: 'number | number[]',
+      default: '[5]',
+      description: 'Controls the spacing between lines. A number applies the same distance to every enabled wave, while an array configures each wave separately.',
+    },
+    {
+      name: 'topWavePosition',
+      type: 'WavePosition',
+      default: 'undefined',
+      description: 'Controls the position and rotation of the top wave group.',
+    },
+    {
+      name: 'middleWavePosition',
+      type: 'WavePosition',
+      default: 'undefined',
+      description: 'Controls the position and rotation of the middle wave group.',
+    },
+    {
+      name: 'bottomWavePosition',
+      type: 'WavePosition',
+      default: "{ x: 2.0, y: -0.7, rotate: -1 }",
+      description: 'Controls the position and rotation of the bottom wave group.',
+    },
+    {
+      name: 'animationSpeed',
+      type: 'number',
+      default: '1',
+      description: 'Controls the speed of the animated wave movement.',
+    },
+    {
+      name: 'interactive',
+      type: 'boolean',
+      default: 'true',
+      description: 'Enables cursor-based bending of the wave lines.',
+    },
+    {
+      name: 'bendRadius',
+      type: 'number',
+      default: '5.0',
+      description: 'Controls the radial falloff of the cursor bending effect.',
+    },
+    {
+      name: 'bendStrength',
+      type: 'number',
+      default: '-0.5',
+      description: 'Controls the strength and direction of cursor-induced wave bending.',
+    },
+    {
+      name: 'mouseDamping',
+      type: 'number',
+      default: '0.05',
+      description: 'Controls the smoothness of mouse and interaction movement.',
+    },
+    {
+      name: 'parallax',
+      type: 'boolean',
+      default: 'true',
+      description: 'Enables cursor-driven parallax movement of the background.',
+    },
+    {
+      name: 'parallaxStrength',
+      type: 'number',
+      default: '0.2',
+      description: 'Controls the intensity of the parallax movement.',
+    },
+    {
+      name: 'mixBlendMode',
+      type: "React.CSSProperties['mixBlendMode']",
+      default: "'screen'",
+      description: 'Sets the CSS blend mode applied to the rendered background.',
+    },
+    {
+      name: 'backgroundColor',
+      type: 'string',
+      default: "'#000000'",
+      description: 'Sets the background color used by the component.',
+    },
+    {
+      name: 'lightMode',
+      type: 'boolean',
+      default: 'false',
+      description: 'Switches the shader rendering into light mode.',
+    },
+  ],
+  usage: `
+<div style={{ width: '100%', height: '600px', position: 'relative' }}>
+  <FloatingLines
+    enabledWaves={['top', 'middle', 'bottom']}
+    lineCount={8}
+    lineDistance={8}
+    bendRadius={8}
+    bendStrength={-2}
+    interactive
+    parallax
+    animationSpeed={1}
+    linesGradient={[
+      '#45ddf5',
+      '#6f6f6f',
+      '#6a6a6a',
+    ]}
+  />
+</div>
+`,
+  code: `
+import FloatingLines from './FloatingLines'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <FloatingLines
+        enabledWaves={['top', 'middle', 'bottom']}
+        lineCount={8}
+        lineDistance={8}
+        bendRadius={8}
+        bendStrength={-2}
+        interactive
+        parallax
+        animationSpeed={1}
+        linesGradient={[
+          '#45ddf5',
+          '#6f6f6f',
+          '#6a6a6a',
+        ]}
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'ferrofluid',
+  name: 'Ferrofluid',
+  category: 'Backgrounds',
+  tagline: 'Interactive fluid shader background',
+  description:
+    'A WebGL-powered ferrofluid background with flowing shader motion, configurable color palettes, turbulence, glow, shimmer, directional flow, and interactive mouse distortion.',
+  preview: Ferrofluid,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install ogl',
+  dependencies: ['ogl'],
+  props: [
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Adds custom CSS classes to the ferrofluid container.',
+    },
+    {
+      name: 'dpr',
+      type: 'number',
+      default: 'undefined',
+      description: 'Sets the device pixel ratio used by the WebGL renderer.',
+    },
+    {
+      name: 'paused',
+      type: 'boolean',
+      default: 'false',
+      description: 'Pauses the ferrofluid rendering animation.',
+    },
+    {
+      name: 'colors',
+      type: 'string[]',
+      default: "['#ffffff', '#ffffff', '#ffffff']",
+      description: 'Defines the color palette used by the ferrofluid shader.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '0.5',
+      description: 'Controls the speed of the fluid animation.',
+    },
+    {
+      name: 'scale',
+      type: 'number',
+      default: '1.6',
+      description: 'Controls the overall scale of the fluid pattern.',
+    },
+    {
+      name: 'turbulence',
+      type: 'number',
+      default: '1',
+      description: 'Controls the amount of procedural turbulence in the fluid.',
+    },
+    {
+      name: 'fluidity',
+      type: 'number',
+      default: '0.1',
+      description: 'Controls the smoothness of the fluid shape blending.',
+    },
+    {
+      name: 'rimWidth',
+      type: 'number',
+      default: '0.2',
+      description: 'Controls the width of the illuminated fluid edges.',
+    },
+    {
+      name: 'sharpness',
+      type: 'number',
+      default: '2.5',
+      description: 'Controls the sharpness of the fluid highlights.',
+    },
+    {
+      name: 'shimmer',
+      type: 'number',
+      default: '1.5',
+      description: 'Controls the animated shimmer across the fluid surface.',
+    },
+    {
+      name: 'glow',
+      type: 'number',
+      default: '2',
+      description: 'Controls the intensity of the fluid glow.',
+    },
+    {
+      name: 'flowDirection',
+      type: "'up' | 'down' | 'left' | 'right'",
+      default: "'down'",
+      description: 'Sets the direction in which the fluid pattern flows.',
+    },
+    {
+      name: 'opacity',
+      type: 'number',
+      default: '1',
+      description: 'Controls the overall opacity of the rendered fluid.',
+    },
+    {
+      name: 'mouseInteraction',
+      type: 'boolean',
+      default: 'true',
+      description: 'Enables or disables mouse interaction with the fluid.',
+    },
+    {
+      name: 'mouseStrength',
+      type: 'number',
+      default: '1',
+      description: 'Controls the strength of the mouse interaction.',
+    },
+    {
+      name: 'mouseRadius',
+      type: 'number',
+      default: '0.35',
+      description: 'Controls the radius of the mouse interaction area.',
+    },
+    {
+      name: 'mouseDampening',
+      type: 'number',
+      default: '0.15',
+      description: 'Controls how smoothly the fluid follows mouse movement.',
+    },
+    {
+      name: 'mixBlendMode',
+      type: 'string',
+      default: 'undefined',
+      description: 'Sets the CSS mix-blend-mode used by the fluid container.',
+    },
+  ],
+  usage: `
+<div style={{ width: '100%', height: '600px', position: 'relative' }}>
+  <Ferrofluid
+    colors={['#ffffff', '#ffffff', '#ffffff']}
+    speed={0.5}
+    scale={1.6}
+    turbulence={1}
+    fluidity={0.1}
+    rimWidth={0.2}
+    sharpness={2.5}
+    shimmer={1.5}
+    glow={2}
+    flowDirection="down"
+    opacity={1}
+    mouseInteraction
+    mouseStrength={1}
+    mouseRadius={0.35}
+  />
+</div>
+`,
+  code: `
+import Ferrofluid from './Ferrofluid'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <Ferrofluid
+        colors={['#ffffff', '#ffffff', '#ffffff']}
+        speed={0.5}
+        scale={1.6}
+        turbulence={1}
+        fluidity={0.1}
+        rimWidth={0.2}
+        sharpness={2.5}
+        shimmer={1.5}
+        glow={2}
+        flowDirection="down"
+        opacity={1}
+        mouseInteraction
+        mouseStrength={1}
+        mouseRadius={0.35}
       />
     </div>
   )
@@ -525,6 +2577,308 @@ export default function Example() {
 }
   `,
 },
+{
+  slug: 'flowing-menu',
+  name: 'Flowing Menu',
+  category: 'Navigation',
+  tagline: 'Interactive flowing marquee menu',
+  description:
+    'A full-height interactive menu with edge-aware hover transitions, continuously scrolling marquee content, image accents, customizable colors, borders, and GSAP-powered motion.',
+  preview: FlowingMenu,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+  props: [
+    {
+      name: 'items',
+      type: 'MenuItemData[]',
+      default: '[]',
+      description:
+        'Defines the menu items, including their destination links, display text, and marquee images.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '15',
+      description:
+        'Controls the duration of the continuous marquee animation.',
+    },
+    {
+      name: 'textColor',
+      type: 'string',
+      default: "'#fff'",
+      description:
+        'Sets the color of the primary menu text.',
+    },
+    {
+      name: 'bgColor',
+      type: 'string',
+      default: "'#120F17'",
+      description:
+        'Sets the background color of the menu container.',
+    },
+    {
+      name: 'marqueeBgColor',
+      type: 'string',
+      default: "'#fff'",
+      description:
+        'Sets the background color of the animated marquee layer.',
+    },
+    {
+      name: 'marqueeTextColor',
+      type: 'string',
+      default: "'#120F17'",
+      description:
+        'Sets the color of the text displayed inside the marquee.',
+    },
+    {
+      name: 'borderColor',
+      type: 'string',
+      default: "'#fff'",
+      description:
+        'Sets the color of the borders separating menu items.',
+    },
+  ],
+  usage: `
+<div style={{ height: '600px', position: 'relative' }}>
+  <FlowingMenu
+    items={[
+      {
+        link: '#',
+        text: 'Mojave',
+        image:
+          'https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=600&h=400&fit=crop&sat=-100&auto=format',
+      },
+      {
+        link: '#',
+        text: 'Sonoma',
+        image:
+          'https://images.unsplash.com/photo-1781499455083-6ccc3beb20cd?q=80&w=600&h=400&fit=crop&sat=-100&auto=format',
+      },
+      {
+        link: '#',
+        text: 'Monterey',
+        image:
+          'https://images.unsplash.com/photo-1776394254711-4a0d7345269a?q=80&w=600&h=400&fit=crop&sat=-100&auto=format',
+      },
+      {
+        link: '#',
+        text: 'Sequoia',
+        image:
+          'https://images.unsplash.com/photo-1781242629922-6f39cc3671cd?q=80&w=600&h=400&fit=crop&sat=-100&auto=format',
+      },
+    ]}
+    speed={15}
+    textColor="#ffffff"
+    bgColor="#120F17"
+    marqueeBgColor="#ffffff"
+    marqueeTextColor="#120F17"
+    borderColor="#ffffff"
+  />
+</div>
+`,
+  code: `
+import React, { useRef, useEffect, useState } from 'react';
+import { gsap } from 'gsap';
+
+interface MenuItemData {
+  link: string;
+  text: string;
+  image: string;
+}
+
+interface FlowingMenuProps {
+  items?: MenuItemData[];
+  speed?: number;
+  textColor?: string;
+  bgColor?: string;
+  marqueeBgColor?: string;
+  marqueeTextColor?: string;
+  borderColor?: string;
+}
+
+interface MenuItemProps extends MenuItemData {
+  speed: number;
+  textColor: string;
+  marqueeBgColor: string;
+  marqueeTextColor: string;
+  borderColor: string;
+  isFirst: boolean;
+}
+
+
+const demoItems = [
+  { link: '#', text: 'Mojave', image: 'https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { link: '#', text: 'Sonoma', image: 'https://images.unsplash.com/photo-1781499455083-6ccc3beb20cd?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { link: '#', text: 'Monterey', image: 'https://images.unsplash.com/photo-1776394254711-4a0d7345269a?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' },
+  { link: '#', text: 'Sequoia', image: 'https://images.unsplash.com/photo-1781242629922-6f39cc3671cd?q=80&w=600&h=400&fit=crop&sat=-100&auto=format' }
+];
+
+const FlowingMenu: React.FC<FlowingMenuProps> = ({
+  items = [demoItems],
+  speed = 15,
+  textColor = '#fff',
+  bgColor = '#120F17',
+  marqueeBgColor = '#fff',
+  marqueeTextColor = '#120F17',
+  borderColor = '#fff'
+}) => {
+  return (
+    <div className="w-full h-full overflow-hidden" style={{ backgroundColor: bgColor }}>
+      <nav className="flex flex-col h-full m-0 p-0">
+        {items.map((item, idx) => (
+          <MenuItem
+            key={idx}
+            {...item}
+            speed={speed}
+            textColor={textColor}
+            marqueeBgColor={marqueeBgColor}
+            marqueeTextColor={marqueeTextColor}
+            borderColor={borderColor}
+            isFirst={idx === 0}
+          />
+        ))}
+      </nav>
+    </div>
+  );
+};
+
+const MenuItem: React.FC<MenuItemProps> = ({
+  link,
+  text,
+  image,
+  speed,
+  textColor,
+  marqueeBgColor,
+  marqueeTextColor,
+  borderColor,
+  isFirst
+}) => {
+  const itemRef = useRef<HTMLDivElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const marqueeInnerRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<gsap.core.Tween | null>(null);
+  const [repetitions, setRepetitions] = useState(4);
+
+  const animationDefaults = { duration: 0.6, ease: 'expo' };
+
+  const findClosestEdge = (mouseX: number, mouseY: number, width: number, height: number): 'top' | 'bottom' => {
+    const topEdgeDist = Math.pow(mouseX - width / 2, 2) + Math.pow(mouseY, 2);
+    const bottomEdgeDist = Math.pow(mouseX - width / 2, 2) + Math.pow(mouseY - height, 2);
+    return topEdgeDist < bottomEdgeDist ? 'top' : 'bottom';
+  };
+
+  useEffect(() => {
+    const calculateRepetitions = () => {
+      if (!marqueeInnerRef.current) return;
+      const marqueeContent = marqueeInnerRef.current.querySelector('.marquee-part') as HTMLElement;
+      if (!marqueeContent) return;
+      const contentWidth = marqueeContent.offsetWidth;
+      const viewportWidth = window.innerWidth;
+      const needed = Math.ceil(viewportWidth / contentWidth) + 2;
+      setRepetitions(Math.max(4, needed));
+    };
+
+    calculateRepetitions();
+    window.addEventListener('resize', calculateRepetitions);
+    return () => window.removeEventListener('resize', calculateRepetitions);
+  }, [text, image]);
+
+  useEffect(() => {
+    const setupMarquee = () => {
+      if (!marqueeInnerRef.current) return;
+      const marqueeContent = marqueeInnerRef.current.querySelector('.marquee-part') as HTMLElement;
+      if (!marqueeContent) return;
+      const contentWidth = marqueeContent.offsetWidth;
+      if (contentWidth === 0) return;
+
+      if (animationRef.current) {
+        animationRef.current.kill();
+      }
+
+      animationRef.current = gsap.to(marqueeInnerRef.current, {
+        x: -contentWidth,
+        duration: speed,
+        ease: 'none',
+        repeat: -1
+      });
+    };
+
+    const timer = setTimeout(setupMarquee, 50);
+    return () => {
+      clearTimeout(timer);
+      if (animationRef.current) {
+        animationRef.current.kill();
+      }
+    };
+  }, [text, image, repetitions, speed]);
+
+  const handleMouseEnter = (ev: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current) return;
+    const rect = itemRef.current.getBoundingClientRect();
+    const edge = findClosestEdge(ev.clientX - rect.left, ev.clientY - rect.top, rect.width, rect.height);
+
+    gsap
+      .timeline({ defaults: animationDefaults })
+      .set(marqueeRef.current, { y: edge === 'top' ? '-101%' : '101%' }, 0)
+      .set(marqueeInnerRef.current, { y: edge === 'top' ? '101%' : '-101%' }, 0)
+      .to([marqueeRef.current, marqueeInnerRef.current], { y: '0%' }, 0);
+  };
+
+  const handleMouseLeave = (ev: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current) return;
+    const rect = itemRef.current.getBoundingClientRect();
+    const edge = findClosestEdge(ev.clientX - rect.left, ev.clientY - rect.top, rect.width, rect.height);
+
+    gsap
+      .timeline({ defaults: animationDefaults })
+      .to(marqueeRef.current, { y: edge === 'top' ? '-101%' : '101%' }, 0)
+      .to(marqueeInnerRef.current, { y: edge === 'top' ? '101%' : '-101%' }, 0);
+  };
+
+  return (
+    <div
+      className="flex-1 relative overflow-hidden text-center"
+      ref={itemRef}
+      style={{ borderTop: isFirst ? 'none'  }}
+    >
+      <a
+        className="flex items-center justify-center h-full relative cursor-pointer uppercase no-underline font-semibold text-[4vh]"
+        href={link}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        style={{ color: textColor }}
+      >
+        {text}
+      </a>
+      <div
+        className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none translate-y-[101%]"
+        ref={marqueeRef}
+        style={{ backgroundColor: marqueeBgColor }}
+      >
+        <div className="h-full w-fit flex" ref={marqueeInnerRef}>
+          {[...Array(repetitions)].map((_, idx) => (
+            <div className="marquee-part flex items-center flex-shrink-0" key={idx} style={{ color: marqueeTextColor }}>
+              <span className="whitespace-nowrap uppercase font-normal text-[4vh] leading-[1] px-[1vw]">{text}</span>
+              <div
+                className="w-[200px] h-[7vh] my-[2em] mx-[2vw] py-[1em] rounded-[50px] bg-cover bg-center"
+                style={{ backgroundImage: 'image' }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FlowingMenu;
+
+`,
+},
+
   {
     slug: 'magnetic-button',
     name: 'MagneticButton',
@@ -579,47 +2933,7 @@ export default function MagneticButton({ children, strength = 0.35 }: MagneticBu
     </motion.button>
   )
 }`,
-  },
-  {
-    slug: 'glow-button',
-    name: 'GlowButton',
-    category: 'Buttons',
-    tagline: 'Rotating conic-gradient border',
-    description:
-      'A one-pixel border built from a spinning conic gradient, masked to a rounded rectangle. The glow intensifies on hover.',
-    preview: GlowButton,
-    previewBackground: 'plain',
-    installCommand: 'npm install clsx',
-    dependencies: [],
-    props: [
-      { name: 'children', type: 'ReactNode', default: '—', description: 'Button label.' },
-      { name: 'onClick', type: '() => void', default: '—', description: 'Click handler.' },
-    ],
-    usage: `import GlowButton from './GlowButton'
-
-<GlowButton>Get started</GlowButton>`,
-    code: `export default function GlowButton({ children }: { children: React.ReactNode }) {
-  return (
-    <button className="group relative rounded-lg p-[1.5px]">
-      <span
-        className="absolute inset-0 rounded-lg opacity-70 transition-opacity group-hover:opacity-100"
-        style={{
-          background: 'conic-gradient(from 0deg, #7c5cff, #45e0c4, #7c5cff)',
-          animation: 'spin-border 2.5s linear infinite',
-        }}
-      />
-      <span className="relative flex items-center gap-2 rounded-[7px] bg-neutral-900 px-6 py-2.5 font-medium text-white">
-        {children}
-      </span>
-      <style>{\`
-        @keyframes spin-border {
-          to { transform: rotate(360deg); }
-        }
-      \`}</style>
-    </button>
-  )
-}`,
-  },
+  },  
   {
     slug: 'spotlight-card',
     name: 'SpotlightCard',
@@ -678,6 +2992,2476 @@ export default function SpotlightCard({ children }: { children: React.ReactNode 
   )
 }`,
   },
+
+{
+  slug: 'fold-text',
+  name: 'Fold Text',
+  category: 'Text',
+  tagline: '3D folding text animation',
+  description:
+    'A GSAP-powered text animation that unfolds characters, words, or lines around configurable hinges with 3D rotation, crease shading, staggered motion, hover, scroll, mount, and looping triggers.',
+  preview: FoldText,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+  props: [
+    {
+      name: 'text',
+      type: 'string',
+      default: "'Block seven'",
+      description:
+        'Sets the text displayed and animated by the component.',
+    },
+    {
+      name: 'splitBy',
+      type: "'char' | 'word' | 'line'",
+      default: "'char'",
+      description:
+        'Determines whether the text is split into characters, words, or lines for the folding animation.',
+    },
+    {
+      name: 'hinge',
+      type: "'top' | 'bottom' | 'left' | 'right'",
+      default: "'top'",
+      description:
+        'Sets the edge from which each text segment folds into view.',
+    },
+    {
+      name: 'duration',
+      type: 'number',
+      default: '0.65',
+      description:
+        'Controls the duration of each folding animation.',
+    },
+    {
+      name: 'stagger',
+      type: 'number',
+      default: '0.045',
+      description:
+        'Controls the delay between each animated text segment.',
+    },
+    {
+      name: 'ease',
+      type: 'string',
+      default: "'power3.out'",
+      description:
+        'Sets the GSAP easing function used for the folding animation.',
+    },
+    {
+      name: 'perspective',
+      type: 'number',
+      default: '700',
+      description:
+        'Controls the 3D perspective depth applied to each text segment.',
+    },
+    {
+      name: 'creaseShading',
+      type: 'number',
+      default: '0.55',
+      description:
+        'Controls the intensity of the simulated crease shading during the fold.',
+    },
+    {
+      name: 'trigger',
+      type: "'mount' | 'hover' | 'scroll' | 'loop'",
+      default: "'mount'",
+      description:
+        'Determines when the folding animation starts.',
+    },
+    {
+      name: 'fontSize',
+      type: 'string | number',
+      default: '80',
+      description:
+        'Sets the rendered text font size.',
+    },
+    {
+      name: 'fontWeight',
+      type: 'string | number',
+      default: '800',
+      description:
+        'Sets the rendered text font weight.',
+    },
+    {
+      name: 'color',
+      type: 'string',
+      default: "'#f7f2e8'",
+      description:
+        'Sets the text color.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Adds custom CSS classes to the text wrapper.',
+    },
+    {
+      name: 'style',
+      type: 'CSSProperties',
+      default: '{}',
+      description:
+        'Applies custom inline styles to the text wrapper.',
+    },
+  ],
+  usage: `
+<FoldText
+  text="Block Seven"
+  splitBy="char"
+  hinge="top"
+  trigger="mount"
+  duration={0.65}
+  stagger={0.045}
+  ease="power3.out"
+  perspective={700}
+  creaseShading={0.55}
+  fontSize={80}
+  fontWeight={800}
+  color="#f7f2e8"
+/>
+`,
+  code: `
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+type SplitBy = 'char' | 'word' | 'line';
+type Hinge = 'top' | 'bottom' | 'left' | 'right';
+type Trigger = 'mount' | 'hover' | 'scroll' | 'loop';
+
+export interface FoldTextProps {
+  text?: string;
+  splitBy?: SplitBy;
+  hinge?: Hinge;
+  duration?: number;
+  stagger?: number;
+  ease?: string;
+  perspective?: number;
+  creaseShading?: number;
+  trigger?: Trigger;
+  fontSize?: string | number;
+  fontWeight?: string | number;
+  color?: string;
+  className?: string;
+  style?: CSSProperties;
+}
+
+type HingeConfig = {
+  origin: string;
+  rotateX: number;
+  rotateY: number;
+};
+
+const HINGE_CONFIG: Record<Hinge, HingeConfig> = {
+  top: { origin: '50% 0%', rotateX: -92, rotateY: 0 },
+  bottom: { origin: '50% 100%', rotateX: 92, rotateY: 0 },
+  left: { origin: '0% 50%', rotateX: 0, rotateY: 92 },
+  right: { origin: '100% 50%', rotateX: 0, rotateY: -92 }
+};
+
+const clamp = (
+  value: number,
+  min: number,
+  max: number
+): number => Math.min(max, Math.max(min, value));
+
+const renderWhitespace = (
+  value: string,
+  key: string
+): ReactNode[] =>
+  value.split(/(\\n)/).map((part, index) => {
+    if (part === '\\n') {
+      return <br key={\`\${key}-br-\${index}\`} />;
+    }
+
+    if (!part) {
+      return null;
+    }
+
+    return (
+      <span
+        className="fold-text-whitespace"
+        key={\`\${key}-space-\${index}\`}
+      >
+        {part.replace(/ /g, '\\u00A0')}
+      </span>
+    );
+  });
+
+const FOLD_TEXT_STYLES = \`.fold-text {
+  display: inline-block;
+  color: var(--fold-text-color, currentColor);
+  font-size: var(--fold-text-font-size, inherit);
+  font-weight: var(--fold-text-font-weight, inherit);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.fold-text-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fold-text-visual {
+  display: inline;
+}
+
+.fold-text-line {
+  display: block;
+}
+
+.fold-text-whitespace {
+  display: inline;
+}
+
+.fold-text-segment {
+  display: inline-block;
+  line-height: inherit;
+  perspective: var(--fold-perspective, 700px);
+  transform-style: preserve-3d;
+  vertical-align: baseline;
+}
+
+.fold-text-segment[data-fold-split='line'] {
+  display: block;
+}
+
+.fold-text-piece {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  line-height: inherit;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.fold-text-piece::after {
+  content: '';
+  position: absolute;
+  inset: -0.08em -0.02em;
+  pointer-events: none;
+  opacity: var(--fold-crease, 0);
+  mix-blend-mode: multiply;
+  border-radius: 0.08em;
+}
+
+.fold-text-piece[data-fold-hinge='top']::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+}
+
+.fold-text-piece[data-fold-hinge='bottom']::after {
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+}
+
+.fold-text-piece[data-fold-hinge='left']::after {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+}
+
+.fold-text-piece[data-fold-hinge='right']::after {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-text-piece {
+    transform: none !important;
+  }
+
+  .fold-text-piece::after {
+    opacity: 0 !important;
+  }
+}\`;
+
+const FoldText = ({
+  text = 'Design unfolds',
+  splitBy = 'char',
+  hinge = 'top',
+  duration = 0.65,
+  stagger = 0.045,
+  ease = 'power3.out',
+  perspective = 700,
+  creaseShading = 0.55,
+  trigger = 'mount',
+  fontSize = 80,
+  fontWeight = 800,
+  color = '#f7f2e8',
+  className = '',
+  style = {}
+}: FoldTextProps) => {
+  const rootRef = useRef<HTMLSpanElement | null>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+
+  const hingeConfig =
+    HINGE_CONFIG[hinge] || HINGE_CONFIG.top;
+
+  const safeCrease = clamp(creaseShading, 0, 1);
+  const safePerspective = Math.max(120, perspective);
+
+  const segments = useMemo(() => {
+    let segmentIndex = 0;
+
+    const renderSegment = (
+      content: string,
+      key: string,
+      split: SplitBy = splitBy
+    ): ReactNode => {
+      segmentIndex += 1;
+
+      return (
+        <span
+          className="fold-text-segment"
+          data-fold-split={split}
+          key={key}
+          style={
+            {
+              '--fold-perspective': \`\${safePerspective}px\`
+            } as CSSProperties
+          }
+        >
+          <span
+            className="fold-text-piece"
+            data-fold-hinge={hinge}
+            style={
+              {
+                transformOrigin: hingeConfig.origin,
+                '--fold-crease': 0
+              } as CSSProperties
+            }
+          >
+            {content || '\\u00A0'}
+          </span>
+        </span>
+      );
+    };
+
+    if (splitBy === 'line') {
+      return text.split('\\n').map((line, index) => (
+        <span
+          className="fold-text-line"
+          key={\`line-\${index}\`}
+        >
+          {renderSegment(
+            line || '\\u00A0',
+            \`segment-line-\${index}\`,
+            'line'
+          )}
+        </span>
+      ));
+    }
+
+    if (splitBy === 'word') {
+      return text.split(/(\\s+)/).flatMap((part, index) => {
+        if (!part) return [];
+
+        if (/^\\s+$/.test(part)) {
+          return renderWhitespace(part, \`ws-\${index}\`);
+        }
+
+        return renderSegment(
+          part,
+          \`segment-word-\${segmentIndex}\`
+        );
+      });
+    }
+
+    return Array.from(text).map((char, index) => {
+      if (char === '\\n') {
+        return <br key={\`br-\${index}\`} />;
+      }
+
+      return renderSegment(
+        char === ' ' ? '\\u00A0' : char,
+        \`segment-char-\${index}\`
+      );
+    });
+  }, [
+    text,
+    splitBy,
+    hinge,
+    hingeConfig.origin,
+    safePerspective
+  ]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const root = rootRef.current;
+
+    if (!root) {
+      return undefined;
+    }
+
+    const pieces = Array.from(
+      root.querySelectorAll<HTMLElement>(
+        '.fold-text-piece'
+      )
+    );
+
+    if (!pieces.length) {
+      return undefined;
+    }
+
+    const reduceMotion =
+      window.matchMedia?.(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+    const activeDuration = reduceMotion
+      ? Math.min(duration, 0.22)
+      : duration;
+
+    const activeStagger = reduceMotion
+      ? Math.min(stagger, 0.02)
+      : stagger;
+
+    const fromVars = {
+      opacity: 0,
+      rotateX: reduceMotion
+        ? 0
+        : hingeConfig.rotateX,
+      rotateY: reduceMotion
+        ? 0
+        : hingeConfig.rotateY,
+      '--fold-crease': reduceMotion
+        ? 0
+        : safeCrease,
+      transformOrigin: hingeConfig.origin,
+      force3D: true
+    };
+
+    const toVars = {
+      opacity: 1,
+      rotateX: 0,
+      rotateY: 0,
+      '--fold-crease': 0,
+      duration: activeDuration,
+      ease: reduceMotion
+        ? 'power1.out'
+        : ease,
+      stagger: activeStagger,
+      clearProps: 'willChange'
+    };
+
+    const killTimeline = () => {
+      timelineRef.current?.kill();
+      timelineRef.current = null;
+      gsap.killTweensOf(pieces);
+    };
+
+    const play = (
+      repeat: boolean
+    ): gsap.core.Timeline => {
+      killTimeline();
+
+      timelineRef.current = gsap.timeline({
+        repeat: repeat ? -1 : 0,
+        repeatDelay: repeat ? 0.75 : 0
+      });
+
+      timelineRef.current.fromTo(
+        pieces,
+        fromVars,
+        toVars
+      );
+
+      return timelineRef.current;
+    };
+
+    let scrollTrigger:
+      | ReturnType<typeof ScrollTrigger.create>
+      | undefined;
+
+    let hoverHandler:
+      | (() => void)
+      | undefined;
+
+    if (trigger === 'hover') {
+      gsap.set(pieces, {
+        opacity: 1,
+        rotateX: 0,
+        rotateY: 0,
+        '--fold-crease': 0,
+        transformOrigin: hingeConfig.origin
+      });
+
+      hoverHandler = () => play(false);
+
+      root.addEventListener(
+        'mouseenter',
+        hoverHandler
+      );
+    } else if (trigger === 'scroll') {
+      gsap.set(pieces, fromVars);
+
+      scrollTrigger = ScrollTrigger.create({
+        trigger: root,
+        start: 'top 82%',
+        once: true,
+        onEnter: () => play(false)
+      });
+    } else if (trigger === 'loop') {
+      play(true);
+    } else {
+      play(false);
+    }
+
+    return () => {
+      if (hoverHandler) {
+        root.removeEventListener(
+          'mouseenter',
+          hoverHandler
+        );
+      }
+
+      scrollTrigger?.kill();
+      killTimeline();
+    };
+  }, [
+    text,
+    splitBy,
+    hinge,
+    duration,
+    stagger,
+    ease,
+    perspective,
+    safeCrease,
+    trigger,
+    hingeConfig.origin,
+    hingeConfig.rotateX,
+    hingeConfig.rotateY
+  ]);
+
+  const rootStyle: CSSProperties = {
+    '--fold-text-font-size':
+      typeof fontSize === 'number'
+        ? \`\${fontSize}px\`
+        : fontSize,
+    '--fold-text-font-weight': fontWeight,
+    '--fold-text-color': color,
+    ...style
+  } as CSSProperties;
+
+  return (
+    <>
+      <style>{FOLD_TEXT_STYLES}</style>
+
+      <span
+        ref={rootRef}
+        className={\`fold-text \${className}\`.trim()}
+        style={rootStyle}
+      >
+        <span className="fold-text-sr-only">
+          {text}
+        </span>
+
+        <span
+          className="fold-text-visual"
+          aria-hidden="true"
+        >
+          {segments}
+        </span>
+      </span>
+    </>
+  );
+};
+
+export default FoldText;
+`,
+},
+
+{
+  slug: 'folder',
+  name: 'Folder',
+  category: 'Objects',
+  tagline: 'Interactive 3D folder',
+  description:
+    'An interactive folder component with layered paper items, open and close states, cursor-responsive paper movement, keyboard accessibility, customizable colors, and scalable sizing.',
+  preview: Folder,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: '',
+  dependencies: [],
+  props: [
+    {
+      name: 'color',
+      type: 'string',
+      default: "'#27c5ff'",
+      description:
+        'Sets the primary color of the folder front and tab.',
+    },
+    {
+      name: 'size',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the overall scale of the folder.',
+    },
+    {
+      name: 'items',
+      type: 'React.ReactNode[]',
+      default: '[]',
+      description:
+        'Defines the content displayed as the layered papers inside the folder. Only the first three items are rendered.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Adds custom CSS classes to the folder wrapper.',
+    },
+  ],
+  usage: `
+<div
+  style={{
+    height: '600px',
+    position: 'relative',
+    display: 'grid',
+    placeItems: 'center',
+  }}
+>
+  <Folder
+    size={1.9}
+    color="#3b86f6"
+    items={[
+      <span style={{ padding: 12, color: '#111' }}>Project</span>,
+      <span style={{ padding: 12, color: '#111' }}>Design</span>,
+      <span style={{ padding: 12, color: '#111' }}>Notes</span>,
+    ]}
+  />
+</div>
+`,
+  code: `
+import React, { useState } from 'react';
+
+interface FolderProps {
+  color?: string;
+  size?: number;
+  items?: React.ReactNode[];
+  className?: string;
+}
+
+const darkenColor = (
+  hex: string,
+  percent: number
+): string => {
+  let color = hex.startsWith('#')
+    ? hex.slice(1)
+    : hex;
+
+  if (color.length === 3) {
+    color = color
+      .split('')
+      .map(c => c + c)
+      .join('');
+  }
+
+  const num = parseInt(
+    color.slice(0, 6),
+    16
+  );
+
+  let r = (num >> 16) & 0xff;
+  let g = (num >> 8) & 0xff;
+  let b = num & 0xff;
+
+  r = Math.max(
+    0,
+    Math.min(
+      255,
+      Math.floor(r * (1 - percent))
+    )
+  );
+
+  g = Math.max(
+    0,
+    Math.min(
+      255,
+      Math.floor(g * (1 - percent))
+    )
+  );
+
+  b = Math.max(
+    0,
+    Math.min(
+      255,
+      Math.floor(b * (1 - percent))
+    )
+  );
+
+  return (
+    '#' +
+    ((1 << 24) +
+      (r << 16) +
+      (g << 8) +
+      b)
+      .toString(16)
+      .slice(1)
+      .toUpperCase()
+  );
+};
+
+const Folder: React.FC<FolderProps> = ({
+  color = '#27b7ff',
+  size = 1,
+  items = [],
+  className = ''
+}) => {
+  const maxItems = 3;
+
+  const papers = items.slice(
+    0,
+    maxItems
+  );
+
+  while (papers.length < maxItems) {
+    papers.push(null);
+  }
+
+  const [open, setOpen] =
+    useState(false);
+
+  const [paperOffsets, setPaperOffsets] =
+    useState<{ x: number; y: number }[]>(
+      Array.from(
+        { length: maxItems },
+        () => ({
+          x: 0,
+          y: 0
+        })
+      )
+    );
+
+  const folderBackColor =
+    darkenColor(color, 0.08);
+
+  const paper1 =
+    darkenColor('#ffffff', 0.1);
+
+  const paper2 =
+    darkenColor('#ffffff', 0.05);
+
+  const paper3 = '#ffffff';
+
+  const handleClick = () => {
+    setOpen(prev => !prev);
+
+    if (open) {
+      setPaperOffsets(
+        Array.from(
+          { length: maxItems },
+          () => ({
+            x: 0,
+            y: 0
+          })
+        )
+      );
+    }
+  };
+
+  const handlePaperMouseMove = (
+    e: React.MouseEvent<
+      HTMLDivElement,
+      MouseEvent
+    >,
+    index: number
+  ) => {
+    if (!open) return;
+
+    const rect =
+      e.currentTarget.getBoundingClientRect();
+
+    const centerX =
+      rect.left + rect.width / 2;
+
+    const centerY =
+      rect.top + rect.height / 2;
+
+    const offsetX =
+      (e.clientX - centerX) * 0.15;
+
+    const offsetY =
+      (e.clientY - centerY) * 0.15;
+
+    setPaperOffsets(prev => {
+      const newOffsets = [...prev];
+
+      newOffsets[index] = {
+        x: offsetX,
+        y: offsetY
+      };
+
+      return newOffsets;
+    });
+  };
+
+  const handlePaperMouseLeave = (
+    _e: React.MouseEvent<
+      HTMLDivElement,
+      MouseEvent
+    >,
+    index: number
+  ) => {
+    setPaperOffsets(prev => {
+      const newOffsets = [...prev];
+
+      newOffsets[index] = {
+        x: 0,
+        y: 0
+      };
+
+      return newOffsets;
+    });
+  };
+
+  const folderStyle: React.CSSProperties = {
+    '--folder-color': color,
+    '--folder-back-color':
+      folderBackColor,
+    '--paper-1': paper1,
+    '--paper-2': paper2,
+    '--paper-3': paper3
+  } as React.CSSProperties;
+
+  const scaleStyle = {
+    transform: \`scale(\${size})\`
+  };
+
+  const getOpenTransform = (
+    index: number
+  ) => {
+    if (index === 0) {
+      return 'translate(-120%, -70%) rotate(-15deg)';
+    }
+
+    if (index === 1) {
+      return 'translate(10%, -70%) rotate(15deg)';
+    }
+
+    if (index === 2) {
+      return 'translate(-50%, -100%) rotate(5deg)';
+    }
+
+    return '';
+  };
+
+  return (
+    <div
+      style={scaleStyle}
+      className={className}
+    >
+      <div
+        className={\`group relative transition-all duration-200 ease-in cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 \${
+          !open
+            ? 'hover:-translate-y-2'
+            : ''
+        }\`}
+        style={{
+          ...folderStyle,
+          transform: open
+            ? 'translateY(-8px)'
+            : undefined
+        }}
+        onClick={handleClick}
+        onKeyDown={e => {
+          if (
+            e.key === 'Enter' ||
+            e.key === ' '
+          ) {
+            e.preventDefault();
+            handleClick();
+          }
+        }}
+        tabIndex={0}
+        role="button"
+        aria-expanded={open}
+        aria-label={
+          open
+            ? 'Close folder'
+            : 'Open folder'
+        }
+      >
+        <div
+          className="relative w-[100px] h-[80px] rounded-tl-0 rounded-tr-[10px] rounded-br-[10px] rounded-bl-[10px]"
+          style={{
+            backgroundColor:
+              folderBackColor
+          }}
+        >
+          <span
+            className="absolute z-0 bottom-[98%] left-0 w-[30px] h-[10px] rounded-tl-[5px] rounded-tr-[5px] rounded-bl-0 rounded-br-0"
+            style={{
+              backgroundColor:
+                folderBackColor
+            }}
+          />
+
+          {papers.map((item, i) => {
+            let sizeClasses = '';
+
+            if (i === 0) {
+              sizeClasses =
+                'w-[70%] h-[80%]';
+            }
+
+            if (i === 1) {
+              sizeClasses = open
+                ? 'w-[80%] h-[80%]'
+                : 'w-[80%] h-[70%]';
+            }
+
+            if (i === 2) {
+              sizeClasses = open
+                ? 'w-[90%] h-[80%]'
+                : 'w-[90%] h-[60%]';
+            }
+
+            const transformStyle =
+              open
+                ? \`\${getOpenTransform(i)} translate(\${paperOffsets[i].x}px, \${paperOffsets[i].y}px)\`
+                : undefined;
+
+            return (
+              <div
+                key={i}
+                onMouseMove={e =>
+                  handlePaperMouseMove(
+                    e,
+                    i
+                  )
+                }
+                onMouseLeave={e =>
+                  handlePaperMouseLeave(
+                    e,
+                    i
+                  )
+                }
+                className={\`absolute z-20 bottom-[10%] left-1/2 transition-all duration-300 ease-in-out \${
+                  !open
+                    ? 'transform -translate-x-1/2 translate-y-[10%] group-hover:translate-y-0'
+                    : 'hover:scale-110'
+                } \${sizeClasses}\`}
+                style={{
+                  ...(!open
+                    ? {}
+                    : {
+                        transform:
+                          transformStyle
+                      }),
+                  backgroundColor:
+                    i === 0
+                      ? paper1
+                      : i === 1
+                        ? paper2
+                        : paper3,
+                  borderRadius: '10px'
+                }}
+              >
+                {item}
+              </div>
+            );
+          })}
+
+          <div
+            className={\`absolute z-30 w-full h-full origin-bottom transition-all duration-300 ease-in-out \${
+              !open
+                ? 'group-hover:[transform:skew(15deg)_scaleY(0.6)]'
+                : ''
+            }\`}
+            style={{
+              backgroundColor: color,
+              borderRadius:
+                '5px 10px 10px 10px',
+              ...(open && {
+                transform:
+                  'skew(15deg) scaleY(0.6)'
+              })
+            }}
+          />
+
+          <div
+            className={\`absolute z-30 w-full h-full origin-bottom transition-all duration-300 ease-in-out \${
+              !open
+                ? 'group-hover:[transform:skew(-15deg)_scaleY(0.6)]'
+                : ''
+            }\`}
+            style={{
+              backgroundColor: color,
+              borderRadius:
+                '5px 10px 10px 10px',
+              ...(open && {
+                transform:
+                  'skew(-15deg) scaleY(0.6)'
+              })
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Folder;
+`,
+},
+
+{
+  slug: 'galaxy',
+  name: 'Galaxy',
+  category: 'Backgrounds',
+  tagline: 'Interactive animated starfield',
+  description:
+    'A WebGL-powered galaxy background with layered procedural stars, mouse repulsion, twinkling, rotation, glow, hue shifting, adjustable density, transparency, and light-mode rendering.',
+  preview: Galaxy,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install ogl',
+  dependencies: ['ogl'],
+  props: [
+    {
+      name: 'focal',
+      type: '[number, number]',
+      default: '[0.5, 0.5]',
+      description:
+        'Sets the focal point used to position the center of the galaxy.',
+    },
+    {
+      name: 'rotation',
+      type: '[number, number]',
+      default: '[1.0, 0.0]',
+      description:
+        'Controls the base rotation matrix applied to the starfield.',
+    },
+    {
+      name: 'starSpeed',
+      type: 'number',
+      default: '0.5',
+      description:
+        'Controls the movement speed of the procedural star layers.',
+    },
+    {
+      name: 'density',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the overall density and scale of the stars.',
+    },
+    {
+      name: 'hueShift',
+      type: 'number',
+      default: '140',
+      description:
+        'Shifts the hue of the generated star colors.',
+    },
+    {
+      name: 'disableAnimation',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Disables time-based star animation while keeping the galaxy rendered.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '1.0',
+      description:
+        'Controls the overall speed multiplier used by the shader animation.',
+    },
+    {
+      name: 'mouseInteraction',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Enables mouse movement interaction with the galaxy.',
+    },
+    {
+      name: 'glowIntensity',
+      type: 'number',
+      default: '0.3',
+      description:
+        'Controls the brightness and glow intensity of individual stars.',
+    },
+    {
+      name: 'saturation',
+      type: 'number',
+      default: '0.0',
+      description:
+        'Controls the color saturation of the generated stars.',
+    },
+    {
+      name: 'mouseRepulsion',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Makes stars repel away from the mouse position.',
+    },
+    {
+      name: 'twinkleIntensity',
+      type: 'number',
+      default: '0.3',
+      description:
+        'Controls the intensity of the procedural star twinkling.',
+    },
+    {
+      name: 'rotationSpeed',
+      type: 'number',
+      default: '0.1',
+      description:
+        'Controls the automatic rotational movement of the galaxy.',
+    },
+    {
+      name: 'repulsionStrength',
+      type: 'number',
+      default: '2',
+      description:
+        'Controls how strongly stars are pushed away from the mouse.',
+    },
+    {
+      name: 'autoCenterRepulsion',
+      type: 'number',
+      default: '0',
+      description:
+        'Adds automatic repulsion around the center of the galaxy.',
+    },
+    {
+      name: 'transparent',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Enables transparent WebGL rendering behind the starfield.',
+    },
+    {
+      name: 'lightMode',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Switches the galaxy into a light background rendering mode.',
+    },
+  ],
+  usage: `
+<div
+  style={{
+    width: '100%',
+    height: '600px',
+    position: 'relative',
+  }}
+>
+  <Galaxy
+    mouseRepulsion
+    mouseInteraction
+    density={1}
+    glowIntensity={0.3}
+    saturation={0}
+    hueShift={140}
+    twinkleIntensity={0.3}
+    rotationSpeed={0.1}
+    repulsionStrength={2}
+    autoCenterRepulsion={0}
+    starSpeed={0.5}
+    speed={1}
+  />
+</div>
+`,
+  code: `
+import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
+import { useEffect, useRef } from 'react';
+
+const vertexShader = \`
+attribute vec2 uv;
+attribute vec2 position;
+
+varying vec2 vUv;
+
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position, 0, 1);
+}
+\`;
+
+const fragmentShader = \`
+precision highp float;
+
+uniform float uTime;
+uniform vec3 uResolution;
+uniform vec2 uFocal;
+uniform vec2 uRotation;
+uniform float uStarSpeed;
+uniform float uDensity;
+uniform float uHueShift;
+uniform float uSpeed;
+uniform vec2 uMouse;
+uniform float uGlowIntensity;
+uniform float uSaturation;
+uniform bool uMouseRepulsion;
+uniform float uTwinkleIntensity;
+uniform float uRotationSpeed;
+uniform float uRepulsionStrength;
+uniform float uMouseActiveFactor;
+uniform float uAutoCenterRepulsion;
+uniform bool uTransparent;
+uniform float uLightMode;
+
+varying vec2 vUv;
+
+#define NUM_LAYER 4.0
+#define STAR_COLOR_CUTOFF 0.2
+#define MAT45 mat2(
+  0.7071,
+  -0.7071,
+  0.7071,
+  0.7071
+)
+#define PERIOD 3.0
+
+float Hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float tri(float x) {
+  return abs(fract(x) * 2.0 - 1.0);
+}
+
+float tris(float x) {
+  float t = fract(x);
+  return 1.0 -
+    smoothstep(
+      0.0,
+      1.0,
+      abs(2.0 * t - 1.0)
+    );
+}
+
+float trisn(float x) {
+  float t = fract(x);
+  return 2.0 *
+    (
+      1.0 -
+      smoothstep(
+        0.0,
+        1.0,
+        abs(2.0 * t - 1.0)
+      )
+    ) -
+    1.0;
+}
+
+vec3 hsv2rgb(vec3 c) {
+  vec4 K = vec4(
+    1.0,
+    2.0 / 3.0,
+    1.0 / 3.0,
+    3.0
+  );
+
+  vec3 p = abs(
+    fract(c.xxx + K.xyz) *
+    6.0 -
+    K.www
+  );
+
+  return c.z *
+    mix(
+      K.xxx,
+      clamp(p - K.xxx, 0.0, 1.0),
+      c.y
+    );
+}
+
+float Star(vec2 uv, float flare) {
+  float d = length(uv);
+
+  float m =
+    (0.05 * uGlowIntensity) /
+    d;
+
+  float rays =
+    smoothstep(
+      0.0,
+      1.0,
+      1.0 -
+      abs(
+        uv.x *
+        uv.y *
+        1000.0
+      )
+    );
+
+  m +=
+    rays *
+    flare *
+    uGlowIntensity;
+
+  uv *= MAT45;
+
+  rays =
+    smoothstep(
+      0.0,
+      1.0,
+      1.0 -
+      abs(
+        uv.x *
+        uv.y *
+        1000.0
+      )
+    );
+
+  m +=
+    rays *
+    0.3 *
+    flare *
+    uGlowIntensity;
+
+  m *=
+    smoothstep(
+      1.0,
+      0.2,
+      d
+    );
+
+  return m;
+}
+
+vec3 StarLayer(vec2 uv) {
+  vec3 col = vec3(0.0);
+
+  vec2 gv =
+    fract(uv) -
+    0.5;
+
+  vec2 id =
+    floor(uv);
+
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 offset =
+        vec2(
+          float(x),
+          float(y)
+        );
+
+      vec2 si =
+        id +
+        vec2(
+          float(x),
+          float(y)
+        );
+
+      float seed =
+        Hash21(si);
+
+      float size =
+        fract(
+          seed *
+          345.32
+        );
+
+      float glossLocal =
+        tri(
+          uStarSpeed /
+          (
+            PERIOD *
+            seed +
+            1.0
+          )
+        );
+
+      float flareSize =
+        smoothstep(
+          0.9,
+          1.0,
+          size
+        ) *
+        glossLocal;
+
+      float red =
+        smoothstep(
+          STAR_COLOR_CUTOFF,
+          1.0,
+          Hash21(si + 1.0)
+        ) +
+        STAR_COLOR_CUTOFF;
+
+      float blu =
+        smoothstep(
+          STAR_COLOR_CUTOFF,
+          1.0,
+          Hash21(si + 3.0)
+        ) +
+        STAR_COLOR_CUTOFF;
+
+      float grn =
+        min(red, blu) *
+        seed;
+
+      vec3 base =
+        vec3(
+          red,
+          grn,
+          blu
+        );
+
+      float hue =
+        atan(
+          base.g - base.r,
+          base.b - base.r
+        ) /
+        (2.0 * 3.14159) +
+        0.5;
+
+      hue =
+        fract(
+          hue +
+          uHueShift /
+          360.0
+        );
+
+      float sat =
+        length(
+          base -
+          vec3(
+            dot(
+              base,
+              vec3(
+                0.299,
+                0.587,
+                0.114
+              )
+            )
+          )
+        ) *
+        uSaturation;
+
+      float val =
+        max(
+          max(
+            base.r,
+            base.g
+          ),
+          base.b
+        );
+
+      base =
+        hsv2rgb(
+          vec3(
+            hue,
+            sat,
+            val
+          )
+        );
+
+      vec2 pad =
+        vec2(
+          tris(
+            seed *
+            34.0 +
+            uTime *
+            uSpeed /
+            10.0
+          ),
+          tris(
+            seed *
+            38.0 +
+            uTime *
+            uSpeed /
+            30.0
+          )
+        ) -
+        0.5;
+
+      float star =
+        Star(
+          gv -
+          offset -
+          pad,
+          flareSize
+        );
+
+      vec3 color =
+        base;
+
+      float twinkle =
+        trisn(
+          uTime *
+          uSpeed +
+          seed *
+          6.2831
+        ) *
+        0.5 +
+        1.0;
+
+      twinkle =
+        mix(
+          1.0,
+          twinkle,
+          uTwinkleIntensity
+        );
+
+      star *= twinkle;
+
+      col +=
+        star *
+        size *
+        color;
+    }
+  }
+
+  return col;
+}
+
+void main() {
+  vec2 focalPx =
+    uFocal *
+    uResolution.xy;
+
+  vec2 uv =
+    (
+      vUv *
+      uResolution.xy -
+      focalPx
+    ) /
+    uResolution.y;
+
+  vec2 mouseNorm =
+    uMouse -
+    vec2(0.5);
+
+  if (uAutoCenterRepulsion > 0.0) {
+    vec2 centerUV =
+      vec2(0.0, 0.0);
+
+    float centerDist =
+      length(
+        uv -
+        centerUV
+      );
+
+    vec2 repulsion =
+      normalize(
+        uv -
+        centerUV
+      ) *
+      (
+        uAutoCenterRepulsion /
+        (centerDist + 0.1)
+      );
+
+    uv +=
+      repulsion *
+      0.05;
+  } else if (uMouseRepulsion) {
+    vec2 mousePosUV =
+      (
+        uMouse *
+        uResolution.xy -
+        focalPx
+      ) /
+      uResolution.y;
+
+    float mouseDist =
+      length(
+        uv -
+        mousePosUV
+      );
+
+    vec2 repulsion =
+      normalize(
+        uv -
+        mousePosUV
+      ) *
+      (
+        uRepulsionStrength /
+        (mouseDist + 0.1)
+      );
+
+    uv +=
+      repulsion *
+      0.05 *
+      uMouseActiveFactor;
+  } else {
+    vec2 mouseOffset =
+      mouseNorm *
+      0.1 *
+      uMouseActiveFactor;
+
+    uv +=
+      mouseOffset;
+  }
+
+  float autoRotAngle =
+    uTime *
+    uRotationSpeed;
+
+  mat2 autoRot =
+    mat2(
+      cos(autoRotAngle),
+      -sin(autoRotAngle),
+      sin(autoRotAngle),
+      cos(autoRotAngle)
+    );
+
+  uv =
+    autoRot *
+    uv;
+
+  uv =
+    mat2(
+      uRotation.x,
+      -uRotation.y,
+      uRotation.y,
+      uRotation.x
+    ) *
+    uv;
+
+  vec3 col =
+    vec3(0.0);
+
+  for (
+    float i = 0.0;
+    i < 1.0;
+    i += 1.0 / NUM_LAYER
+  ) {
+    float depth =
+      fract(
+        i +
+        uStarSpeed *
+        uSpeed
+      );
+
+    float scale =
+      mix(
+        20.0 *
+        uDensity,
+        0.5 *
+        uDensity,
+        depth
+      );
+
+    float fade =
+      depth *
+      smoothstep(
+        1.0,
+        0.9,
+        depth
+      );
+
+    col +=
+      StarLayer(
+        uv *
+        scale +
+        i *
+        453.32
+      ) *
+      fade;
+  }
+
+  if (uLightMode > 0.5) {
+    float energy =
+      max(
+        max(
+          col.r,
+          col.g
+        ),
+        col.b
+      );
+
+    float coverage =
+      clamp(
+        smoothstep(
+          0.0,
+          0.42,
+          energy
+        ) *
+        0.92,
+        0.0,
+        0.92
+      );
+
+    vec3 ink =
+      clamp(
+        col *
+        0.48,
+        0.0,
+        0.82
+      );
+
+    gl_FragColor =
+      vec4(
+        mix(
+          vec3(1.0),
+          ink,
+          coverage
+        ),
+        1.0
+      );
+  } else if (uTransparent) {
+    float alpha =
+      length(col);
+
+    alpha =
+      smoothstep(
+        0.0,
+        0.3,
+        alpha
+      );
+
+    alpha =
+      min(
+        alpha,
+        1.0
+      );
+
+    gl_FragColor =
+      vec4(
+        col,
+        alpha
+      );
+  } else {
+    gl_FragColor =
+      vec4(
+        col,
+        1.0
+      );
+  }
+}
+\`;
+
+interface GalaxyProps {
+  focal?: [number, number];
+  rotation?: [number, number];
+  starSpeed?: number;
+  density?: number;
+  hueShift?: number;
+  disableAnimation?: boolean;
+  speed?: number;
+  mouseInteraction?: boolean;
+  glowIntensity?: number;
+  saturation?: number;
+  mouseRepulsion?: boolean;
+  twinkleIntensity?: number;
+  rotationSpeed?: number;
+  repulsionStrength?: number;
+  autoCenterRepulsion?: number;
+  transparent?: boolean;
+  lightMode?: boolean;
+}
+
+export default function Galaxy({
+  focal = [0.5, 0.5],
+  rotation = [1.0, 0.0],
+  starSpeed = 0.5,
+  density = 1,
+  hueShift = 140,
+  disableAnimation = false,
+  speed = 1.0,
+  mouseInteraction = true,
+  glowIntensity = 0.3,
+  saturation = 0.0,
+  mouseRepulsion = true,
+  repulsionStrength = 2,
+  twinkleIntensity = 0.3,
+  rotationSpeed = 0.1,
+  autoCenterRepulsion = 0,
+  transparent = true,
+  lightMode = false,
+  ...rest
+}: GalaxyProps) {
+  const ctnDom =
+    useRef<HTMLDivElement>(null);
+
+  const targetMousePos =
+    useRef({
+      x: 0.5,
+      y: 0.5
+    });
+
+  const smoothMousePos =
+    useRef({
+      x: 0.5,
+      y: 0.5
+    });
+
+  const targetMouseActive =
+    useRef(0.0);
+
+  const smoothMouseActive =
+    useRef(0.0);
+
+  useEffect(() => {
+    if (!ctnDom.current) return;
+
+    const ctn =
+      ctnDom.current;
+
+    const renderer =
+      new Renderer({
+        alpha: transparent,
+        premultipliedAlpha: false
+      });
+
+    const gl =
+      renderer.gl;
+
+    if (lightMode) {
+      gl.clearColor(
+        1,
+        1,
+        1,
+        1
+      );
+    } else if (transparent) {
+      gl.enable(gl.BLEND);
+
+      gl.blendFunc(
+        gl.SRC_ALPHA,
+        gl.ONE_MINUS_SRC_ALPHA
+      );
+
+      gl.clearColor(
+        0,
+        0,
+        0,
+        0
+      );
+    } else {
+      gl.clearColor(
+        0,
+        0,
+        0,
+        1
+      );
+    }
+
+    let program: Program;
+
+    function resize() {
+      const scale = 1;
+
+      renderer.setSize(
+        ctn.offsetWidth *
+          scale,
+        ctn.offsetHeight *
+          scale
+      );
+
+      if (program) {
+        program.uniforms
+          .uResolution
+          .value =
+          new Color(
+            gl.canvas.width,
+            gl.canvas.height,
+            gl.canvas.width /
+              gl.canvas.height
+          );
+      }
+    }
+
+    window.addEventListener(
+      'resize',
+      resize,
+      false
+    );
+
+    resize();
+
+    const geometry =
+      new Triangle(gl);
+
+    program =
+      new Program(gl, {
+        vertex:
+          vertexShader,
+        fragment:
+          fragmentShader,
+        uniforms: {
+          uTime: {
+            value: 0
+          },
+
+          uResolution: {
+            value:
+              new Color(
+                gl.canvas.width,
+                gl.canvas.height,
+                gl.canvas.width /
+                  gl.canvas.height
+              )
+          },
+
+          uFocal: {
+            value:
+              new Float32Array(
+                focal
+              )
+          },
+
+          uRotation: {
+            value:
+              new Float32Array(
+                rotation
+              )
+          },
+
+          uStarSpeed: {
+            value:
+              starSpeed
+          },
+
+          uDensity: {
+            value:
+              density
+          },
+
+          uHueShift: {
+            value:
+              hueShift
+          },
+
+          uSpeed: {
+            value:
+              speed
+          },
+
+          uMouse: {
+            value:
+              new Float32Array([
+                smoothMousePos
+                  .current
+                  .x,
+                smoothMousePos
+                  .current
+                  .y
+              ])
+          },
+
+          uGlowIntensity: {
+            value:
+              glowIntensity
+          },
+
+          uSaturation: {
+            value:
+              saturation
+          },
+
+          uMouseRepulsion: {
+            value:
+              mouseRepulsion
+          },
+
+          uTwinkleIntensity: {
+            value:
+              twinkleIntensity
+          },
+
+          uRotationSpeed: {
+            value:
+              rotationSpeed
+          },
+
+          uRepulsionStrength: {
+            value:
+              repulsionStrength
+          },
+
+          uMouseActiveFactor: {
+            value: 0.0
+          },
+
+          uAutoCenterRepulsion: {
+            value:
+              autoCenterRepulsion
+          },
+
+          uTransparent: {
+            value:
+              transparent
+          },
+
+          uLightMode: {
+            value:
+              lightMode
+                ? 1
+                : 0
+          }
+        }
+      });
+
+    const mesh =
+      new Mesh(gl, {
+        geometry,
+        program
+      });
+
+    let animateId: number;
+
+    function update(t: number) {
+      animateId =
+        requestAnimationFrame(
+          update
+        );
+
+      if (!disableAnimation) {
+        program.uniforms
+          .uTime
+          .value =
+          t * 0.001;
+
+        program.uniforms
+          .uStarSpeed
+          .value =
+          (t * 0.001 *
+            starSpeed) /
+          10.0;
+      }
+
+      const lerpFactor =
+        0.05;
+
+      smoothMousePos
+        .current
+        .x +=
+        (
+          targetMousePos
+            .current.x -
+          smoothMousePos
+            .current.x
+        ) *
+        lerpFactor;
+
+      smoothMousePos
+        .current
+        .y +=
+        (
+          targetMousePos
+            .current.y -
+          smoothMousePos
+            .current.y
+        ) *
+        lerpFactor;
+
+      smoothMouseActive
+        .current +=
+        (
+          targetMouseActive
+            .current -
+          smoothMouseActive
+            .current
+        ) *
+        lerpFactor;
+
+      program.uniforms
+        .uMouse
+        .value[0] =
+        smoothMousePos
+          .current
+          .x;
+
+      program.uniforms
+        .uMouse
+        .value[1] =
+        smoothMousePos
+          .current
+          .y;
+
+      program.uniforms
+        .uMouseActiveFactor
+        .value =
+        smoothMouseActive
+          .current;
+
+      renderer.render({
+        scene: mesh
+      });
+    }
+
+    animateId =
+      requestAnimationFrame(
+        update
+      );
+
+    ctn.appendChild(
+      gl.canvas
+    );
+
+    function handleMouseMove(
+      e: MouseEvent
+    ) {
+      const rect =
+        ctn.getBoundingClientRect();
+
+      const x =
+        (e.clientX -
+          rect.left) /
+        rect.width;
+
+      const y =
+        1.0 -
+        (e.clientY -
+          rect.top) /
+          rect.height;
+
+      targetMousePos.current = {
+        x,
+        y
+      };
+
+      targetMouseActive
+        .current = 1.0;
+    }
+
+    function handleMouseLeave() {
+      targetMouseActive
+        .current = 0.0;
+    }
+
+    if (mouseInteraction) {
+      ctn.addEventListener(
+        'mousemove',
+        handleMouseMove
+      );
+
+      ctn.addEventListener(
+        'mouseleave',
+        handleMouseLeave
+      );
+    }
+
+    return () => {
+      cancelAnimationFrame(
+        animateId
+      );
+
+      window.removeEventListener(
+        'resize',
+        resize
+      );
+
+      if (mouseInteraction) {
+        ctn.removeEventListener(
+          'mousemove',
+          handleMouseMove
+        );
+
+        ctn.removeEventListener(
+          'mouseleave',
+          handleMouseLeave
+        );
+      }
+
+      if (
+        ctn.contains(
+          gl.canvas
+        )
+      ) {
+        ctn.removeChild(
+          gl.canvas
+        );
+      }
+
+      gl.getExtension(
+        'WEBGL_lose_context'
+      )?.loseContext();
+    };
+  }, [
+    focal,
+    rotation,
+    starSpeed,
+    density,
+    hueShift,
+    disableAnimation,
+    speed,
+    mouseInteraction,
+    glowIntensity,
+    saturation,
+    mouseRepulsion,
+    twinkleIntensity,
+    rotationSpeed,
+    repulsionStrength,
+    autoCenterRepulsion,
+    transparent,
+    lightMode
+  ]);
+
+  return (
+    <div
+      ref={ctnDom}
+      className="galaxy-container"
+      {...rest}
+    />
+  );
+}
+`,
+},
+
+{
+  slug: 'bubble-menu',
+  name: 'BubbleMenu',
+  category: 'Menu',
+  tagline: 'Playful animated navigation',
+  description:
+    'An animated bubble navigation menu with GSAP-powered staggered entrance and exit animations, responsive layouts, and customizable hover states.',
+  preview: BubbleMenu,
+  previewBackground: 'plain',
+  previewFill: true,
+  new: true,
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+  props: [
+    {
+      name: 'logo',
+      type: 'ReactNode | string',
+      default: '—',
+      description: 'Logo content or image URL displayed inside the menu.',
+    },
+    {
+      name: 'items',
+      type: 'MenuItem[]',
+      default: 'default items',
+      description: 'Navigation links displayed as animated bubbles.',
+    },
+    {
+      name: 'menuBg',
+      type: 'string',
+      default: '#fff',
+      description: 'Background color for the logo and menu button.',
+    },
+    {
+      name: 'menuContentColor',
+      type: 'string',
+      default: '#111',
+      description: 'Color of the menu icon and navigation text.',
+    },
+    {
+      name: 'useFixedPosition',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether the menu and overlay use fixed positioning.',
+    },
+    {
+      name: 'animationEase',
+      type: 'string',
+      default: 'back.out(1.5)',
+      description: 'GSAP easing used for bubble animations.',
+    },
+    {
+      name: 'animationDuration',
+      type: 'number',
+      default: '0.5',
+      description: 'Duration of each bubble animation.',
+    },
+    {
+      name: 'staggerDelay',
+      type: 'number',
+      default: '0.12',
+      description: 'Delay between each bubble animation.',
+    },
+  ],
+  usage: `import BubbleMenu from './BubbleMenu'
+
+const items = [
+  {
+    label: 'home',
+    href: '#',
+    ariaLabel: 'Home',
+    rotation: -8,
+    hoverStyles: {
+      bgColor: '#3b82f6',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'about',
+    href: '#',
+    ariaLabel: 'About',
+    rotation: 8,
+    hoverStyles: {
+      bgColor: '#10b981',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'projects',
+    href: '#',
+    ariaLabel: 'Projects',
+    rotation: 8,
+    hoverStyles: {
+      bgColor: '#f59e0b',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'blog',
+    href: '#',
+    ariaLabel: 'Blog',
+    rotation: 8,
+    hoverStyles: {
+      bgColor: '#ef4444',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'contact',
+    href: '#',
+    ariaLabel: 'Contact',
+    rotation: -8,
+    hoverStyles: {
+      bgColor: '#8b5cf6',
+      textColor: '#ffffff'
+    }
+  }
+]
+
+<BubbleMenu
+  logo={<span style={{ fontWeight: 700 }}>RB</span>}
+  items={items}
+  menuAriaLabel="Toggle navigation"
+  menuBg="#ffffff"
+  menuContentColor="#111111"
+  useFixedPosition={false}
+  animationEase="back.out(1.5)"
+  animationDuration={0.5}
+  staggerDelay={0.12}
+/>`,
+  code: `import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
+
+type MenuItem = {
+  label: string
+  href: string
+  ariaLabel?: string
+  rotation?: number
+  hoverStyles?: {
+    bgColor?: string
+    textColor?: string
+  }
+}
+
+export type BubbleMenuProps = {
+  logo: ReactNode | string
+  onMenuClick?: (open: boolean) => void
+  className?: string
+  style?: CSSProperties
+  menuAriaLabel?: string
+  menuBg?: string
+  menuContentColor?: string
+  useFixedPosition?: boolean
+  items?: MenuItem[]
+  animationEase?: string
+  animationDuration?: number
+  staggerDelay?: number
+}
+
+const DEFAULT_ITEMS: MenuItem[] = [
+  {
+    label: 'home',
+    href: '#',
+    ariaLabel: 'Home',
+    rotation: -8,
+    hoverStyles: {
+      bgColor: '#3b82f6',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'about',
+    href: '#',
+    ariaLabel: 'About',
+    rotation: 8,
+    hoverStyles: {
+      bgColor: '#10b981',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'projects',
+    href: '#',
+    ariaLabel: 'Projects',
+    rotation: 8,
+    hoverStyles: {
+      bgColor: '#f59e0b',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'blog',
+    href: '#',
+    ariaLabel: 'Blog',
+    rotation: 8,
+    hoverStyles: {
+      bgColor: '#ef4444',
+      textColor: '#ffffff'
+    }
+  },
+  {
+    label: 'contact',
+    href: '#',
+    ariaLabel: 'Contact',
+    rotation: -8,
+    hoverStyles: {
+      bgColor: '#8b5cf6',
+      textColor: '#ffffff'
+    }
+  }
+]
+
+export default function BubbleMenu({
+  logo,
+  onMenuClick,
+  className,
+  style,
+  menuAriaLabel = 'Toggle menu',
+  menuBg = '#fff',
+  menuContentColor = '#111',
+  useFixedPosition = false,
+  items,
+  animationEase = 'back.out(1.5)',
+  animationDuration = 0.5,
+  staggerDelay = 0.12
+}: BubbleMenuProps) {
+  // component implementation
+}`,
+},
   {
     slug: 'tilt-card',
     name: 'TiltCard',
@@ -732,131 +5516,422 @@ export default function TiltCard({ children }: { children: React.ReactNode }) {
   )
 }`,
   },
+
+  
+
   {
-    slug: 'aurora-background',
-    name: 'AuroraBackground',
-    category: 'Backgrounds',
-    tagline: 'Drifting blurred gradient blobs',
-    description:
-      'Three blurred, colored circles drift on independent loops behind your content, layered with a faint noise texture to avoid flat gradient banding.',
-    preview: AuroraBackground,
-    previewBackground: 'plain',
-    previewFill: true,
-    new: true,
-    installCommand: 'npm install framer-motion',
-    dependencies: ['framer-motion'],
-    props: [
-      { name: 'colors', type: 'string[]', default: "['#7c5cff', '#45e0c4', '#ff6b57']", description: 'Blob colors.' },
-      { name: 'className', type: 'string', default: '—', description: 'Classes for the container.' },
-    ],
-    usage: `import AuroraBackground from './AuroraBackground'
+  id: 'g7n4k2',
+  slug: 'gooey-nav',
+  name: 'GooeyNav',
+  category: 'Tabs',
+  tagline: 'A fluid navigation menu with gooey particle transitions.',
+  description:
+    'An animated navigation menu with a gooey active state, particle bursts, configurable animation timing, particle distance, colors, and active item selection.',
+  preview: GooeyNav,
+  previewBackground: 'plain',
+  previewFill: true,
 
-<div className="relative h-96">
-  <AuroraBackground />
-  <div className="relative z-10">Your content</div>
-</div>`,
-    code: `import { motion } from 'framer-motion'
+  dependencies: [],
 
-export default function AuroraBackground() {
-  return (
-    <div className="relative h-full w-full overflow-hidden rounded-xl bg-black">
-      <motion.div
-        className="absolute -left-10 top-0 h-56 w-56 rounded-full opacity-60 blur-3xl"
-        style={{ background: '#7c5cff' }}
-        animate={{ x: [0, 40, 0], y: [0, 20, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute right-0 top-8 h-48 w-48 rounded-full opacity-50 blur-3xl"
-        style={{ background: '#45e0c4' }}
-        animate={{ x: [0, -30, 0], y: [0, 30, 0] }}
-        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute bottom-0 left-1/3 h-40 w-40 rounded-full opacity-40 blur-3xl"
-        style={{ background: '#ff6b57' }}
-        animate={{ x: [0, 20, 0], y: [0, -20, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-    </div>
-  )
-}`,
-  },
+  props: [
+    {
+      name: 'items',
+      type: 'GooeyNavItem[]',
+      default: '—',
+      description: 'Navigation items containing a label and destination URL.'
+    },
+    {
+      name: 'animationTime',
+      type: 'number',
+      default: '600',
+      description: 'Duration of the gooey particle animation in milliseconds.'
+    },
+    {
+      name: 'particleCount',
+      type: 'number',
+      default: '15',
+      description: 'Number of particles generated during the transition.'
+    },
+    {
+      name: 'particleDistances',
+      type: '[number, number]',
+      default: '[90, 10]',
+      description: 'Starting and ending particle distances.'
+    },
+    {
+      name: 'particleR',
+      type: 'number',
+      default: '100',
+      description: 'Controls the particle rotation radius.'
+    },
+    {
+      name: 'timeVariance',
+      type: 'number',
+      default: '300',
+      description: 'Adds timing variation to individual particles.'
+    },
+    {
+      name: 'colors',
+      type: 'number[]',
+      default: '[1, 2, 3, 1, 2, 3, 1, 4]',
+      description: 'Color variable indexes used by the particle animation.'
+    },
+    {
+      name: 'initialActiveIndex',
+      type: 'number',
+      default: '0',
+      description: 'Index of the navigation item active when the component loads.'
+    }
+  ],
+
+  usage: `import GooeyNav from './GooeyNav'
+
+const items = [
+  { label: 'Home', href: '#' },
+  { label: 'About', href: '#' },
+  { label: 'Contact', href: '#' },
+]
+
+<GooeyNav
+  items={items}
+  particleCount={15}
+  particleDistances={[90, 10]}
+  particleR={100}
+  initialActiveIndex={0}
+  animationTime={600}
+  timeVariance={300}
+  colors={[1, 2, 3, 1, 2, 3, 1, 4]}
+/>`,
+
+  code: `import React, { useRef, useEffect, useState } from 'react';
+
+interface GooeyNavItem {
+  label: string;
+  href: string;
+}
+
+export interface GooeyNavProps {
+  items: GooeyNavItem[];
+  animationTime?: number;
+  particleCount?: number;
+  particleDistances?: [number, number];
+  particleR?: number;
+  timeVariance?: number;
+  colors?: number[];
+  initialActiveIndex?: number;
+}
+
+const GooeyNav: React.FC<GooeyNavProps> = ({
+  items,
+  animationTime = 600,
+  particleCount = 15,
+  particleDistances = [90, 10],
+  particleR = 100,
+  timeVariance = 300,
+  colors = [1, 2, 3, 1, 2, 3, 1, 4],
+  initialActiveIndex = 0
+}) => {
+  // Component implementation...
+};
+
+export default GooeyNav;`
+},
+
   {
-    slug: 'dot-field-background',
-    name: 'DotFieldBackground',
-    category: 'Backgrounds',
-    tagline: 'Reactive dot grid that swells near the cursor',
-    description:
-      'A dense grid of dots computes distance from the pointer on every move and scales nearby dots up, creating a ripple-like field of influence.',
-    preview: DotFieldBackground,
-    previewBackground: 'plain',
-    previewFill: true,
-    installCommand: 'npm install clsx',
-    dependencies: [],
-    props: [
-      { name: 'cols', type: 'number', default: '14', description: 'Number of columns in the grid.' },
-      { name: 'rows', type: 'number', default: '7', description: 'Number of rows in the grid.' },
-    ],
-    usage: `import DotFieldBackground from './DotFieldBackground'
+  name: 'BounceCards',
+  slug: 'bounce-cards',
+  category: 'Cards',
+  tagline: 'Elastic stacked cards with interactive hover movement',
+  description:
+    'A GSAP-powered card stack that uses elastic entrance animations and optional sibling pushing interactions when hovering over individual cards.',
+  preview: BounceCards,
+  previewBackground: 'plain',
+  dependencies: ['gsap'],
 
-<div className="relative h-72">
-  <DotFieldBackground />
-</div>`,
-    code: `import { useRef, useState } from 'react'
+  props: [
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description: 'Additional classes for the card container.',
+    },
+    {
+      name: 'images',
+      type: 'string[]',
+      default: '[]',
+      description: 'Array of image URLs displayed inside the cards.',
+    },
+    {
+      name: 'containerWidth',
+      type: 'number',
+      default: '400',
+      description: 'Width of the card stack container.',
+    },
+    {
+      name: 'containerHeight',
+      type: 'number',
+      default: '400',
+      description: 'Height of the card stack container.',
+    },
+    {
+      name: 'animationDelay',
+      type: 'number',
+      default: '0.5',
+      description: 'Delay before the entrance animation begins.',
+    },
+    {
+      name: 'animationStagger',
+      type: 'number',
+      default: '0.06',
+      description: 'Stagger delay between each card entrance.',
+    },
+    {
+      name: 'easeType',
+      type: 'string',
+      default: "'elastic.out(1, 0.8)'",
+      description: 'GSAP easing used for the entrance animation.',
+    },
+    {
+      name: 'transformStyles',
+      type: 'string[]',
+      default: 'preset transforms',
+      description: 'Transform values controlling each card position and rotation.',
+    },
+    {
+      name: 'enableHover',
+      type: 'boolean',
+      default: 'false',
+      description: 'Pushes surrounding cards away when hovering over a card.',
+    },
+  ],
 
-const COLS = 14
-const ROWS = 7
+  usage: `import BounceCards from './BounceCards'
 
-export default function DotFieldBackground() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [mouse, setMouse] = useState<{ x: number; y: number } | null>(null)
+const images = [
+  "/assets/monkey.jpg"
+  'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46',
+  'https://images.unsplash.com/photo-1456926631375-92c8ce872def',
+  'https://images.unsplash.com/photo-1589656966895-2f33e7653819',
+  'https://images.unsplash.com/photo-1535338454770-8be927b5a00b',
+]
 
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = ref.current?.getBoundingClientRect()
-    if (!rect) return
-    setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+const transformStyles = [
+  'rotate(5deg) translate(-150px)',
+  'rotate(0deg) translate(-70px)',
+  'rotate(-5deg)',
+  'rotate(5deg) translate(70px)',
+  'rotate(-5deg) translate(150px)'
+]
+
+<BounceCards
+  className="custom-bounceCards"
+  images={images}
+  containerWidth={500}
+  containerHeight={250}
+  animationDelay={1}
+  animationStagger={0.08}
+  easeType="elastic.out(1, 0.5)"
+  transformStyles={transformStyles}
+  enableHover={false}
+/>`,
+
+  code: `import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+
+interface BounceCardsProps {
+  className?: string
+  images?: string[]
+  containerWidth?: number
+  containerHeight?: number
+  animationDelay?: number
+  animationStagger?: number
+  easeType?: string
+  transformStyles?: string[]
+  enableHover?: boolean
+}
+
+export default function BounceCards({
+  className = '',
+  images = [],
+  containerWidth = 400,
+  containerHeight = 400,
+  animationDelay = 0.5,
+  animationStagger = 0.06,
+  easeType = 'elastic.out(1, 0.8)',
+  transformStyles = [
+    'rotate(10deg) translate(-170px)',
+    'rotate(5deg) translate(-85px)',
+    'rotate(-3deg)',
+    'rotate(-10deg) translate(85px)',
+    'rotate(2deg) translate(170px)'
+  ],
+  enableHover = false
+}: BounceCardsProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.card',
+        { scale: 0 },
+        {
+          scale: 1,
+          stagger: animationStagger,
+          ease: easeType,
+          delay: animationDelay
+        }
+      )
+    }, containerRef)
+
+    return () => ctx.revert()
+  }, [animationDelay, animationStagger, easeType])
+
+  const getNoRotationTransform = (transformStr: string): string => {
+    const hasRotate = /rotate\\([\\s\\S]*?\\)/.test(transformStr)
+
+    if (hasRotate) {
+      return transformStr.replace(/rotate\\([\\s\\S]*?\\)/, 'rotate(0deg)')
+    }
+
+    if (transformStr === 'none') {
+      return 'rotate(0deg)'
+    }
+
+    return \`\${transformStr} rotate(0deg)\`
   }
 
-  const dots = Array.from({ length: ROWS * COLS }, (_, i) => ({
-    r: Math.floor(i / COLS),
-    c: i % COLS,
-  }))
+  const getPushedTransform = (
+    baseTransform: string,
+    offsetX: number
+  ): string => {
+    const translateRegex = /translate\\(([-0-9.]+)px\\)/
+    const match = baseTransform.match(translateRegex)
+
+    if (match) {
+      const currentX = parseFloat(match[1])
+      const newX = currentX + offsetX
+
+      return baseTransform.replace(
+        translateRegex,
+        \`translate(\${newX}px)\`
+      )
+    }
+
+    return baseTransform === 'none'
+      ? \`translate(\${offsetX}px)\`
+      : \`\${baseTransform} translate(\${offsetX}px)\`
+  }
+
+  const pushSiblings = (hoveredIdx: number) => {
+    const q = gsap.utils.selector(containerRef)
+
+    if (!enableHover || !containerRef.current) return
+
+    images.forEach((_, i) => {
+      const selector = q(\`.card-\${i}\`)
+      gsap.killTweensOf(selector)
+
+      const baseTransform = transformStyles[i] || 'none'
+
+      if (i === hoveredIdx) {
+        gsap.to(selector, {
+          transform: getNoRotationTransform(baseTransform),
+          duration: 0.4,
+          ease: 'back.out(1.4)',
+          overwrite: 'auto'
+        })
+      } else {
+        const offsetX = i < hoveredIdx ? -160 : 160
+        const pushedTransform = getPushedTransform(
+          baseTransform,
+          offsetX
+        )
+
+        const distance = Math.abs(hoveredIdx - i)
+
+        gsap.to(selector, {
+          transform: pushedTransform,
+          duration: 0.4,
+          ease: 'back.out(1.4)',
+          delay: distance * 0.05,
+          overwrite: 'auto'
+        })
+      }
+    })
+  }
+
+  const resetSiblings = () => {
+    if (!enableHover || !containerRef.current) return
+
+    const q = gsap.utils.selector(containerRef)
+
+    images.forEach((_, i) => {
+      const selector = q(\`.card-\${i}\`)
+      gsap.killTweensOf(selector)
+
+      gsap.to(selector, {
+        transform: transformStyles[i] || 'none',
+        duration: 0.4,
+        ease: 'back.out(1.4)',
+        overwrite: 'auto'
+      })
+    })
+  }
 
   return (
     <div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setMouse(null)}
-      className="relative h-full w-full overflow-hidden rounded-xl bg-black"
+      ref={containerRef}
+      className={\`relative flex items-center justify-center \${className}\`}
+      style={{
+        width: containerWidth,
+        height: containerHeight
+      }}
     >
-      <div
-        className="grid h-full w-full"
-        style={{ gridTemplateColumns: \`repeat(\${COLS}, 1fr)\`, gridTemplateRows: \`repeat(\${ROWS}, 1fr)\` }}
-      >
-        {dots.map(({ r, c }) => {
-          const cx = ((c + 0.5) / COLS) * 100
-          const cy = ((r + 0.5) / ROWS) * 100
-          let scale = 1
-          if (mouse && ref.current) {
-            const rect = ref.current.getBoundingClientRect()
-            const dist = Math.hypot(mouse.x - (cx / 100) * rect.width, mouse.y - (cy / 100) * rect.height)
-            scale = 1 + Math.max(0, 1 - dist / 90) * 1.8
-          }
-          return (
-            <div key={\`\${r}-\${c}\`} className="flex items-center justify-center">
-              <span
-                className="block h-1 w-1 rounded-full bg-violet-300 transition-transform duration-150"
-                style={{ transform: \`scale(\${scale})\` }}
-              />
-            </div>
-          )
-        })}
-      </div>
+      {images.map((src, idx) => (
+        <div
+          key={idx}
+          className={\`card card-\${idx} absolute w-[200px] aspect-square border-8 border-white rounded-[30px] overflow-hidden\`}
+          style={{
+            boxShadow: '0 4px 10px rgba(0, 0, 0, 0.2)',
+            transform: transformStyles[idx] || 'none'
+          }}
+          onMouseEnter={() => pushSiblings(idx)}
+          onMouseLeave={resetSiblings}
+        >
+          <img
+            className="w-full h-full object-cover"
+            src={src}
+            alt={\`card-\${idx}\`}
+          />
+        </div>
+      ))}
     </div>
   )
 }`,
-  },
+
+  previewProps: {
+    images: [
+      'https://picsum.photos/400/400?grayscale',
+      'https://picsum.photos/500/500?grayscale',
+      'https://picsum.photos/600/600?grayscale',
+      'https://picsum.photos/700/700?grayscale',
+      'https://picsum.photos/300/300?grayscale'
+    ],
+    containerWidth: 500,
+    containerHeight: 250,
+    animationDelay: 0.5,
+    animationStagger: 0.08,
+    easeType: 'elastic.out(1, 0.5)',
+    transformStyles: [
+      'rotate(5deg) translate(-150px)',
+      'rotate(0deg) translate(-70px)',
+      'rotate(-5deg)',
+      'rotate(5deg) translate(70px)',
+      'rotate(-5deg) translate(150px)'
+    ],
+    enableHover: true
+  }
+},
   {
     slug: 'stagger-list',
     name: 'StaggerList',
@@ -2525,6 +7600,8 @@ export default function Example() {
   code: `// Aurora component code here`,
 },
 
+
+
 {
   slug: 'animated-list',
   name: 'AnimatedList',
@@ -2639,6 +7716,1345 @@ export default function Example() {
         onItemSelect={(item, index) => {
           console.log('Selected:', item, index)
         }}
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'color-bends',
+  name: 'ColorBends',
+  category: 'Backgrounds',
+  tagline: 'Interactive WebGL color distortion background',
+  description:
+    'A GPU-accelerated WebGL background with animated color bands, fluid warping, mouse interaction, parallax movement, procedural noise, rotation, and highly configurable visual distortion.',
+
+  preview: ColorBends,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install three',
+  dependencies: ['three'],
+
+  props: [
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Additional CSS classes applied to the ColorBends container.',
+    },
+    {
+      name: 'style',
+      type: 'React.CSSProperties',
+      default: 'undefined',
+      description:
+        'Inline styles applied directly to the ColorBends container.',
+    },
+    {
+      name: 'rotation',
+      type: 'number',
+      default: '90',
+      description:
+        'Sets the initial rotation angle of the color pattern in degrees.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: '0.2',
+      description:
+        'Controls the animation speed of the procedural color distortion.',
+    },
+    {
+      name: 'colors',
+      type: 'string[]',
+      default: '[]',
+      description:
+        'Array of hexadecimal colors used to generate the animated color bands. Supports up to 8 colors.',
+    },
+    {
+      name: 'transparent',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Controls whether the background and color pattern use transparency.',
+    },
+    {
+      name: 'autoRotate',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls continuous automatic rotation speed in degrees per second.',
+    },
+    {
+      name: 'scale',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the scale of the procedural distortion pattern.',
+    },
+    {
+      name: 'frequency',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the frequency of the procedural wave and distortion pattern.',
+    },
+    {
+      name: 'warpStrength',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the strength of the procedural warping applied to the color bands.',
+    },
+    {
+      name: 'mouseInfluence',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls how strongly pointer movement influences the distortion.',
+    },
+    {
+      name: 'parallax',
+      type: 'number',
+      default: '0.5',
+      description:
+        'Controls the amount of pointer-based parallax movement applied to the pattern.',
+    },
+    {
+      name: 'noise',
+      type: 'number',
+      default: '0.15',
+      description:
+        'Controls the amount of procedural grain and noise added to the rendered colors.',
+    },
+    {
+      name: 'iterations',
+      type: 'number',
+      default: '1',
+      description:
+        'Controls the number of procedural distortion iterations used to shape the pattern.',
+    },
+    {
+      name: 'intensity',
+      type: 'number',
+      default: '1.5',
+      description:
+        'Controls the overall brightness and intensity of the generated colors.',
+    },
+    {
+      name: 'bandWidth',
+      type: 'number',
+      default: '6',
+      description:
+        'Controls the width and sharpness of the generated color bands.',
+    },
+  ],
+
+  usage: `
+<ColorBends
+  colors={['#5cc9ff', '#8a5cff', '#00ffd1']}
+  rotation={90}
+  speed={0.2}
+  scale={1}
+  frequency={1}
+  warpStrength={1}
+  mouseInfluence={1}
+  noise={0.15}
+  parallax={0.5}
+  iterations={1}
+  intensity={1.5}
+  bandWidth={6}
+  transparent
+  autoRotate={0}
+/>
+`,
+
+  code: `
+import ColorBends from './ColorBends'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <ColorBends
+        colors={['#ff5c7a', '#8a5cff', '#00ffd1']}
+        rotation={90}
+        speed={0.2}
+        scale={1}
+        frequency={1}
+        warpStrength={1}
+        mouseInfluence={1}
+        noise={0.15}
+        parallax={0.5}
+        iterations={1}
+        intensity={1.5}
+        bandWidth={6}
+        transparent
+        autoRotate={0}
+      />
+    </div>
+  )
+}
+`,
+},
+
+{
+  slug: 'click-spark',
+  name: 'ClickSpark',
+  category: 'Effects',
+  tagline: 'Interactive click spark animation',
+  description:
+    'A lightweight canvas-based click effect that creates animated sparks around pointer interactions with configurable color, size, radius, count, duration, easing, and scale.',
+
+  preview: ClickSpark,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: '',
+  dependencies: [],
+
+  props: [
+    {
+      name: 'sparkColor',
+      type: 'string',
+      default: "'#fff'",
+      description:
+        'Controls the color of the sparks rendered around each click.',
+    },
+    {
+      name: 'sparkSize',
+      type: 'number',
+      default: '10',
+      description:
+        'Controls the initial length of each spark line.',
+    },
+    {
+      name: 'sparkRadius',
+      type: 'number',
+      default: '15',
+      description:
+        'Controls how far the sparks travel outward from the click position.',
+    },
+    {
+      name: 'sparkCount',
+      type: 'number',
+      default: '8',
+      description:
+        'Controls the number of sparks emitted from each click.',
+    },
+    {
+      name: 'duration',
+      type: 'number',
+      default: '400',
+      description:
+        'Controls the animation duration in milliseconds.',
+    },
+    {
+      name: 'easing',
+      type: "'linear' | 'ease-in' | 'ease-out' | 'ease-in-out'",
+      default: "'ease-out'",
+      description:
+        'Controls the easing curve used to animate the sparks.',
+    },
+    {
+      name: 'extraScale',
+      type: 'number',
+      default: '1',
+      description:
+        'Applies additional scaling to the distance traveled by each spark.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description:
+        'Content rendered inside the clickable container and enhanced with the spark effect.',
+    },
+  ],
+
+  usage: `
+<ClickSpark
+  sparkColor="#ffffff"
+  sparkSize={10}
+  sparkRadius={15}
+  sparkCount={8}
+  duration={400}
+>
+  <button>
+    Click me
+  </button>
+</ClickSpark>
+`,
+
+  code: `
+import ClickSpark from './ClickSpark'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '300px',
+        position: 'relative',
+      }}
+    >
+      <ClickSpark
+        sparkColor="#ffffff"
+        sparkSize={10}
+        sparkRadius={15}
+        sparkCount={8}
+        duration={400}
+        easing="ease-out"
+        extraScale={1}
+      >
+        <button
+          style={{
+            padding: '12px 24px',
+            borderRadius: '999px',
+            border: '1px solid rgba(255,255,255,0.2)',
+            background: '#111',
+            color: '#fff',
+            cursor: 'pointer',
+          }}
+        >
+          Click me
+        </button>
+      </ClickSpark>
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'circular-text',
+  name: 'CircularText',
+  category: 'Text',
+  tagline: 'Interactive rotating circular text',
+  description:
+    'An animated circular text component with continuous rotation, hover-based speed controls, smooth spring scaling, and multiple interactive hover behaviors.',
+
+  preview: CircularText,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install motion',
+  dependencies: ['motion'],
+
+  props: [
+    {
+      name: 'text',
+      type: 'string',
+      default: "'DEV*BITS*COMPONENTS*'",
+      description:
+        'Text displayed around the circular path.',
+    },
+    {
+      name: 'spinDuration',
+      type: 'number',
+      default: '20',
+      description:
+        'Controls the duration in seconds for one complete rotation.',
+    },
+    {
+      name: 'onHover',
+      type: "'slowDown' | 'speedUp' | 'pause' | 'goBonkers'",
+      default: "'speedUp'",
+      description:
+        'Defines how the circular text responds when the pointer hovers over it.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Additional CSS classes applied to the circular text container.',
+    },
+  ],
+
+  usage: `
+<CircularText
+  text="REACT*BITS*COMPONENTS*"
+  onHover="speedUp"
+  spinDuration={20}
+  className="custom-class"
+/>
+`,
+
+  code: `
+import CircularText from './CircularText'
+
+export default function Example() {
+  return (
+    <CircularText
+      text="REACT*BITS*COMPONENTS*"
+      onHover="speedUp"
+      spinDuration={20}
+      className="custom-class"
+    />
+  )
+}
+`,
+},
+{
+  slug: 'circular-gallery',
+  name: 'CircularGallery',
+  category: 'Cards',
+  tagline: '3D curved image gallery with smooth scrolling',
+  description:
+    'A WebGL-powered circular image gallery with smooth momentum scrolling, curved layouts, animated image distortion, custom typography, mouse and touch interaction, keyboard navigation, and configurable image styling.',
+
+  preview: CircularGallery,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install ogl',
+  dependencies: ['ogl'],
+
+  props: [
+    {
+      name: 'items',
+      type: '{ image: string; text: string }[]',
+      default: 'Default gallery images',
+      description:
+        'Array of images and labels displayed throughout the circular gallery.',
+    },
+    {
+      name: 'bend',
+      type: 'number',
+      default: '3',
+      description:
+        'Controls the curvature of the gallery. Higher values create a stronger curved effect.',
+    },
+    {
+      name: 'textColor',
+      type: 'string',
+      default: "'#ffffff'",
+      description:
+        'Controls the color of the text labels displayed below each image.',
+    },
+    {
+      name: 'borderRadius',
+      type: 'number',
+      default: '0.05',
+      description:
+        'Controls the corner radius applied to each gallery image.',
+    },
+    {
+      name: 'font',
+      type: 'string',
+      default: "'bold 30px Figtree'",
+      description:
+        'Canvas font declaration used to render the gallery labels.',
+    },
+    {
+      name: 'fontUrl',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Optional stylesheet or font-file URL used to dynamically load a custom font for the gallery labels.',
+    },
+    {
+      name: 'scrollSpeed',
+      type: 'number',
+      default: '2',
+      description:
+        'Controls the speed and sensitivity of mouse wheel, touch, and keyboard scrolling.',
+    },
+    {
+      name: 'scrollEase',
+      type: 'number',
+      default: '0.05',
+      description:
+        'Controls the interpolation strength used for smooth scrolling. Lower values produce slower, smoother movement.',
+    },
+  ],
+
+  usage: `
+<CircularGallery
+  bend={1}
+  textColor="#ffffff"
+  borderRadius={0.05}
+  scrollEase={0.05}
+  scrollSpeed={2}
+/>
+`,
+
+  code: `
+import CircularGallery from './CircularGallery'
+
+const items = [
+  {
+    image: 'https://picsum.photos/seed/1/800/600',
+    text: 'Bridge',
+  },
+  {
+    image: 'https://picsum.photos/seed/2/800/600',
+    text: 'Desk Setup',
+  },
+  {
+    image: 'https://picsum.photos/seed/3/800/600',
+    text: 'Waterfall',
+  },
+  {
+    image: 'https://picsum.photos/seed/4/800/600',
+    text: 'Strawberries',
+  },
+  {
+    image: 'https://picsum.photos/seed/5/800/600',
+    text: 'Deep Diving',
+  },
+  {
+    image: 'https://picsum.photos/seed/6/800/600',
+    text: 'Train Track',
+  },
+]
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <CircularGallery
+        items={items}
+        bend={1}
+        textColor="#ffffff"
+        borderRadius={0.05}
+        scrollEase={0.05}
+        scrollSpeed={2}
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'cubes',
+  name: 'Cubes',
+  category: 'Effects',
+  tagline: 'Interactive 3D cube grid',
+  description:
+    'An interactive 3D cube grid with pointer-based tilting, automatic idle animation, touch support, click ripples, customizable cube faces, borders, shadows, spacing, and animation settings.',
+  preview: Cubes,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+
+  props: [
+    {
+      name: 'gridSize',
+      type: 'number',
+      default: '10',
+      description:
+        'Controls the number of rows and columns in the cube grid.',
+    },
+    {
+      name: 'cubeSize',
+      type: 'number',
+      default: 'undefined',
+      description:
+        'Sets a fixed cube size in pixels. When omitted, cubes automatically fill the available container.',
+    },
+    {
+      name: 'maxAngle',
+      type: 'number',
+      default: '45',
+      description:
+        'Controls the maximum rotation angle applied to cubes near the pointer.',
+    },
+    {
+      name: 'radius',
+      type: 'number',
+      default: '3',
+      description:
+        'Controls how many surrounding cubes are affected by pointer movement.',
+    },
+    {
+      name: 'easing',
+      type: 'gsap.EaseString',
+      default: "'power3.out'",
+      description:
+        'GSAP easing function used for the cube tilt animation.',
+    },
+    {
+      name: 'duration',
+      type: 'Duration',
+      default: "{ enter: 0.3, leave: 0.6 }",
+      description:
+        'Controls the animation duration when cubes enter and leave the pointer interaction radius.',
+    },
+    {
+      name: 'cellGap',
+      type: 'number | Gap',
+      default: 'undefined',
+      description:
+        'Controls the spacing between cubes. Use a number for equal spacing or an object with separate row and column gaps.',
+    },
+    {
+      name: 'borderStyle',
+      type: 'string',
+      default: "'1px solid #fff'",
+      description:
+        'Controls the border style applied to each cube face.',
+    },
+    {
+      name: 'faceColor',
+      type: 'string',
+      default: "'#120F17'",
+      description:
+        'Controls the default background color of the cube faces.',
+    },
+    {
+      name: 'shadow',
+      type: 'boolean | string',
+      default: 'false',
+      description:
+        'Controls the cube face shadow. Set true for the default shadow or provide a custom CSS box-shadow value.',
+    },
+    {
+      name: 'autoAnimate',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Enables automatic cube movement when the user is inactive.',
+    },
+    {
+      name: 'rippleOnClick',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Enables the animated ripple effect when the cube grid is clicked.',
+    },
+    {
+      name: 'rippleColor',
+      type: 'string',
+      default: "'#fff'",
+      description:
+        'Controls the temporary color used by the click ripple animation.',
+    },
+    {
+      name: 'rippleSpeed',
+      type: 'number',
+      default: '2',
+      description:
+        'Controls the speed of the click ripple animation.',
+    },
+  ],
+
+  usage: `
+<Cubes
+  gridSize={8}
+  maxAngle={45}
+  radius={3}
+  borderStyle="2px dashed #1aa8dc"
+  faceColor="#1a1a2e"
+  rippleColor="#ff6b6b"
+  rippleSpeed={1.5}
+  autoAnimate
+  rippleOnClick
+/>
+`,
+
+  code: `
+import Cubes from './Cubes'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <Cubes
+        gridSize={8}
+        maxAngle={45}
+        radius={3}
+        borderStyle="2px dashed #B497CF"
+        faceColor="#1a1a2e"
+        rippleColor="#ff6b6b"
+        rippleSpeed={1.5}
+        autoAnimate
+        rippleOnClick
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'curved-input',
+  name: 'Curved Input',
+  category: 'Input',
+  tagline: 'Interactive input with a curved interface',
+  description:
+    'A customizable curved input field rendered with SVG geometry, featuring responsive arc-based text, animated caret positioning, optional icons and submit buttons, dark and light themes, shadows, and controlled or uncontrolled input support.',
+
+  preview: CurvedInput,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: '',
+  dependencies: [],
+
+  props: [
+    {
+      name: 'value',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Controls the input value when using the component as a controlled input.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      default: "''",
+      description:
+        'Sets the initial value for the uncontrolled input.',
+    },
+    {
+      name: 'onChange',
+      type: '(value: string) => void',
+      default: 'undefined',
+      description:
+        'Called whenever the input value changes.',
+    },
+    {
+      name: 'onSubmit',
+      type: '(value: string) => void',
+      default: 'undefined',
+      description:
+        'Called when the form is submitted or the curved action button is activated.',
+    },
+    {
+      name: 'placeholder',
+      type: 'string',
+      default: "'Enter your email'",
+      description:
+        'Placeholder text displayed when the input has no value.',
+    },
+    {
+      name: 'buttonText',
+      type: 'string',
+      default: "'Get Started'",
+      description:
+        'Text displayed inside the curved submit button.',
+    },
+    {
+      name: 'type',
+      type: 'string',
+      default: "'email'",
+      description:
+        'Sets the underlying input type.',
+    },
+    {
+      name: 'name',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Sets the name attribute of the underlying input.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Provides an accessible label for the input.',
+    },
+    {
+      name: 'theme',
+      type: "'dark' | 'light'",
+      default: "'dark'",
+      description:
+        'Selects the predefined dark or light color palette.',
+    },
+    {
+      name: 'width',
+      type: 'number | string',
+      default: '450',
+      description:
+        'Controls the width of the input container.',
+    },
+    {
+      name: 'bend',
+      type: 'number',
+      default: '28',
+      description:
+        'Controls the curvature of the input. Positive values arch upward and negative values curve downward.',
+    },
+    {
+      name: 'height',
+      type: 'number',
+      default: '64',
+      description:
+        'Controls the height of the curved input.',
+    },
+    {
+      name: 'cornerRadius',
+      type: 'number',
+      default: '18',
+      description:
+        'Controls the corner radius of the curved input and button shapes.',
+    },
+    {
+      name: 'borderWidth',
+      type: 'number',
+      default: '1.5',
+      description:
+        'Controls the width of the input border.',
+    },
+    {
+      name: 'fontSize',
+      type: 'number',
+      default: '16',
+      description:
+        'Controls the font size of the input, placeholder, caret, and button text.',
+    },
+    {
+      name: 'backgroundColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Overrides the background color of the input.',
+    },
+    {
+      name: 'textColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Overrides the input text color.',
+    },
+    {
+      name: 'placeholderColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Overrides the placeholder text color.',
+    },
+    {
+      name: 'borderColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Overrides the input border color.',
+    },
+    {
+      name: 'buttonColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Controls the background color of the submit button and default icon.',
+    },
+    {
+      name: 'buttonTextColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Controls the color of the submit button text.',
+    },
+    {
+      name: 'iconColor',
+      type: 'string',
+      default: 'undefined',
+      description:
+        'Overrides the color used by the default icon chip.',
+    },
+    {
+      name: 'shadowSize',
+      type: "'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description:
+        'Controls the size and intensity of the input drop shadow.',
+    },
+    {
+      name: 'shadowColor',
+      type: 'string',
+      default: 'Theme default',
+      description:
+        'Overrides the color used for the input shadow.',
+    },
+    {
+      name: 'showButton',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Controls whether the curved submit button is displayed.',
+    },
+    {
+      name: 'showIcon',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Controls whether the icon chip is displayed.',
+    },
+    {
+      name: 'icon',
+      type: 'ReactNode',
+      default: 'undefined',
+      description:
+        'Replaces the default icon with a custom React node.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Additional CSS classes applied to the form container.',
+    },
+    {
+      name: 'style',
+      type: 'CSSProperties',
+      default: 'undefined',
+      description:
+        'Custom inline styles applied to the form container.',
+    },
+  ],
+
+  usage: `
+<CurvedInput
+  placeholder="david@reactbits.dev"
+  buttonText="Get Started"
+  theme="dark"
+  bend={28}
+  height={64}
+  width={450}
+  onSubmit={value => console.log(value)}
+/>
+`,
+
+  code: `
+import CurvedInput from './CurvedInput'
+
+export default function Example() {
+  return (
+    <CurvedInput
+      placeholder="david@reactbits.dev"
+      buttonText="Get Started"
+      theme="dark"
+      bend={28}
+      height={64}
+      width={450}
+      onSubmit={value => console.log(value)}
+    />
+  )
+}
+`,
+},
+{
+  slug: 'cursor-grid',
+  name: 'Cursor Grid',
+  category: 'Effects',
+  tagline: 'Interactive cursor-reactive grid',
+  description:
+    'A canvas-based interactive grid that illuminates cells around the cursor with configurable falloff, fading trails, rounded cells, optional fills, and expanding click pulses.',
+
+  preview: CursorGrid,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: '',
+  dependencies: [],
+
+  props: [
+    {
+      name: 'cellSize',
+      type: 'number',
+      default: '70',
+      description:
+        'Controls the size of each grid cell in pixels.',
+    },
+    {
+      name: 'color',
+      type: 'string',
+      default: "'#46aeef'",
+      description:
+        'Controls the color used for the grid glow and illuminated cells.',
+    },
+    {
+      name: 'radius',
+      type: 'number',
+      default: '140',
+      description:
+        'Controls the radius around the cursor where cells become illuminated.',
+    },
+    {
+      name: 'falloff',
+      type: "'linear' | 'smooth' | 'sharp'",
+      default: "'smooth'",
+      description:
+        'Controls how illumination intensity decreases with distance from the cursor.',
+    },
+    {
+      name: 'holdTime',
+      type: 'number',
+      default: '400',
+      description:
+        'Controls how long an illuminated cell remains at its current intensity before fading.',
+    },
+    {
+      name: 'fadeDuration',
+      type: 'number',
+      default: '800',
+      description:
+        'Controls the duration of the cell fade-out animation.',
+    },
+    {
+      name: 'lineWidth',
+      type: 'number',
+      default: '1.2',
+      description:
+        'Controls the width of the illuminated cell borders.',
+    },
+    {
+      name: 'maxOpacity',
+      type: 'number',
+      default: '1',
+      description:
+        'Sets the maximum opacity reached by illuminated cells.',
+    },
+    {
+      name: 'fillOpacity',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the opacity of the illuminated cell fills.',
+    },
+    {
+      name: 'gridOpacity',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the opacity of the static grid visible when the cursor is inactive.',
+    },
+    {
+      name: 'cellRadius',
+      type: 'number',
+      default: '0',
+      description:
+        'Controls the corner radius of individual grid cells.',
+    },
+    {
+      name: 'clickPulse',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Enables expanding ripple pulses from pointer clicks.',
+    },
+    {
+      name: 'pulseSpeed',
+      type: 'number',
+      default: '600',
+      description:
+        'Controls the expansion speed of click pulses in pixels per second.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Additional CSS classes applied to the grid container.',
+    },
+  ],
+
+  usage: `
+<CursorGrid
+  cellSize={70}
+  color="#46b1ef"
+  radius={140}
+  falloff="smooth"
+  holdTime={400}
+  fadeDuration={800}
+  lineWidth={1.2}
+  maxOpacity={1}
+  fillOpacity={0}
+  gridOpacity={0}
+  cellRadius={0}
+  clickPulse
+  pulseSpeed={600}
+/>
+`,
+
+  code: `
+import CursorGrid from './CursorGrid'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <CursorGrid
+        cellSize={70}
+        color="#46bfef"
+        radius={140}
+        falloff="smooth"
+        holdTime={400}
+        fadeDuration={800}
+        lineWidth={1.2}
+        maxOpacity={1}
+        fillOpacity={0}
+        gridOpacity={0}
+        cellRadius={0}
+        clickPulse
+        pulseSpeed={600}
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'chroma-grid',
+  name: 'ChromaGrid',
+  category: 'Cards',
+  tagline: 'Interactive spotlight card grid',
+  description:
+    'A responsive interactive card grid with animated cursor tracking, chromatic spotlight effects, grayscale masking, customizable gradients, card borders, and configurable pointer transitions.',
+
+  preview: ChromaGrid,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install gsap',
+  dependencies: ['gsap'],
+
+  props: [
+    {
+      name: 'items',
+      type: 'ChromaItem[]',
+      default: 'Demo profile cards',
+      description:
+        'Array of cards displayed in the grid. Each item can define an image, title, subtitle, handle, location, border color, gradient, and URL.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: "''",
+      description:
+        'Additional CSS classes applied to the outer ChromaGrid container.',
+    },
+    {
+      name: 'radius',
+      type: 'number',
+      default: '300',
+      description:
+        'Controls the size of the circular spotlight area following the pointer.',
+    },
+    {
+      name: 'damping',
+      type: 'number',
+      default: '0.45',
+      description:
+        'Controls how smoothly the spotlight follows the pointer.',
+    },
+    {
+      name: 'fadeOut',
+      type: 'number',
+      default: '0.6',
+      description:
+        'Controls the duration of the spotlight fade-out animation when the pointer leaves the grid.',
+    },
+    {
+      name: 'ease',
+      type: 'string',
+      default: "'power3.out'",
+      description:
+        'GSAP easing function used for the spotlight movement animation.',
+    },
+  ],
+
+  usage: `
+<ChromaGrid
+  items={[
+    {
+      image: 'https://i.pravatar.cc/300?img=1',
+      title: 'Sarah Johnson',
+      subtitle: 'Frontend Developer',
+      handle: '@sarahjohnson',
+      borderColor: '#3B82F6',
+      gradient: 'linear-gradient(145deg, #3B82F6, #000)',
+      url: 'https://github.com/sarahjohnson',
+    },
+    {
+      image: 'https://i.pravatar.cc/300?img=2',
+      title: 'Mike Chen',
+      subtitle: 'Backend Engineer',
+      handle: '@mikechen',
+      borderColor: '#10B981',
+      gradient: 'linear-gradient(180deg, #10B981, #000)',
+      url: 'https://linkedin.com/in/mikechen',
+    },
+  ]}
+  radius={300}
+  damping={0.45}
+  fadeOut={0.6}
+  ease="power3.out"
+/>
+`,
+
+  code: `
+import ChromaGrid from './ChromaGrid'
+
+const items = [
+  {
+    image: 'https://i.pravatar.cc/300?img=1',
+    title: 'Sarah Johnson',
+    subtitle: 'Frontend Developer',
+    handle: '@sarahjohnson',
+    borderColor: '#3B82F6',
+    gradient: 'linear-gradient(145deg, #3B82F6, #000)',
+    url: 'https://github.com/sarahjohnson',
+  },
+  {
+    image: 'https://i.pravatar.cc/300?img=2',
+    title: 'Mike Chen',
+    subtitle: 'Backend Engineer',
+    handle: '@mikechen',
+    borderColor: '#10B981',
+    gradient: 'linear-gradient(180deg, #10B981, #000)',
+    url: 'https://linkedin.com/in/mikechen',
+  },
+]
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <ChromaGrid
+        items={items}
+        radius={300}
+        damping={0.45}
+        fadeOut={0.6}
+        ease="power3.out"
+      />
+    </div>
+  )
+}
+`,
+},
+{
+  slug: 'carousel',
+  name: 'Carousel',
+  category: 'Cards',
+  tagline: 'Smooth draggable animated carousel',
+  description:
+    'A responsive animated carousel with drag gestures, spring transitions, autoplay, infinite looping, hover pausing, 3D card rotation, pagination controls, and round display mode.',
+  preview: Carousel,
+  previewBackground: 'dark',
+  previewFill: true,
+  new: true,
+
+  installCommand: 'npm install motion react-icons',
+  dependencies: ['motion', 'react-icons'],
+
+  props: [
+    {
+      name: 'items',
+      type: 'CarouselItem[]',
+      default: 'Default carousel items',
+      description:
+        'Array of carousel items containing a title, description, id, and icon.',
+    },
+    {
+      name: 'baseWidth',
+      type: 'number',
+      default: '300',
+      description:
+        'Controls the base width of the carousel container and its cards.',
+    },
+    {
+      name: 'autoplay',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Automatically advances the carousel to the next item.',
+    },
+    {
+      name: 'autoplayDelay',
+      type: 'number',
+      default: '3000',
+      description:
+        'Delay in milliseconds between automatic carousel transitions.',
+    },
+    {
+      name: 'pauseOnHover',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Pauses autoplay while the user is hovering over the carousel.',
+    },
+    {
+      name: 'loop',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Enables infinite looping by seamlessly cycling from the last item back to the first.',
+    },
+    {
+      name: 'round',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Displays the carousel as a circular carousel with rounded cards.',
+    },
+  ],
+
+  usage: `
+<Carousel
+  baseWidth={300}
+  autoplay
+  autoplayDelay={3000}
+  pauseOnHover
+  loop
+  round={false}
+/>
+`,
+
+  code: `
+import Carousel from './Carousel'
+
+export default function Example() {
+  return (
+    <div
+      style={{
+        height: '600px',
+        position: 'relative',
+      }}
+    >
+      <Carousel
+        baseWidth={300}
+        autoplay
+        autoplayDelay={3000}
+        pauseOnHover
+        loop
+        round={false}
       />
     </div>
   )

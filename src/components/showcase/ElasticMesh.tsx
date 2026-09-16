@@ -2,8 +2,6 @@ import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { Renderer, Geometry, Program, Mesh, Texture } from 'ogl';
 
-import './ElasticMesh.css';
-
 const DIST = 4.6;
 const FIT = 0.82;
 
@@ -147,8 +145,8 @@ export interface ElasticMeshProps {
 
 const ElasticMesh = ({
   image = '',
-  color1 = '#5227FF',
-  color2 = '#B19EEF',
+  color1 = '#27d0ff',
+  color2 = '#9ebdef',
   highlight = '#ffffff',
   showGrid = true,
   gridDensity = 20,
@@ -160,7 +158,7 @@ const ElasticMesh = ({
   grabRadius = 0.6,
   pull = 0.4,
   wobble = 5,
-  tilt = 14,
+  tilt = 0,
   shading = 0.5,
   resolution = 25,
   interaction = 'hover',
@@ -605,8 +603,14 @@ const ElasticMesh = ({
   }, [image, resolution]);
 
   return (
-    <div ref={containerRef} className={`elastic-mesh${className ? ` ${className}` : ''}`} style={style} {...rest} />
+    <div
+      ref={containerRef}
+      className={`relative h-full w-full${className ? ` ${className}` : ''}`}
+      style={{ touchAction: 'none', ...style }}
+      {...rest}
+    />
   );
 };
 
 export default ElasticMesh;
+

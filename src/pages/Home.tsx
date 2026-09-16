@@ -14,6 +14,11 @@ import ArrowFillButton from '../components/layout/ArrowFillButton'
 import WarpText from '../components/layout/WrapText'
 import Galaxy from '../components/layout/Galaxy'
 import ToggleSwitch from '../components/layout/ToggleSwitch'
+import { CalendlyCarousel, type CarouselItem } from '../components/layout/ConnectedCarousel'
+
+import lioness from "../../public/assets/images/lioness.jpg";
+import lion from "../../public/assets/images/lion.jpg";
+
 
 const featuredSlugs = [
   'spotlight-card',
@@ -28,6 +33,66 @@ const featuredSlugs = [
 const featured = featuredSlugs
   .map((slug) => components.find((c) => c.slug === slug))
   .filter((c): c is NonNullable<typeof c> => Boolean(c))
+
+
+
+const STORIES_DATA: CarouselItem[] = [
+  {
+    id: "frontend-forge",
+    stat: "120+ components shipped",
+    quote:
+      "Having polished components ready to drop into our projects cut our UI development time dramatically and let us focus on the product itself.",
+    author: "Alex Morgan",
+    role: "Frontend Developer at Frontend Forge",
+    defaultImage: lioness,
+    selectedImage: lion,
+    alt: "Alex Morgan working on a frontend development project",
+  },
+  {
+    id: "pixel-labs",
+    stat: "40% faster prototyping",
+    quote:
+      "The interactive components gave our designers and developers a much faster way to turn ideas into production-ready interfaces.",
+    author: "Maya Carter",
+    role: "Product Designer at Pixel Labs",
+    defaultImage: lioness,
+    selectedImage: lioness,
+    alt: "Maya Carter designing a modern web interface",
+  },
+  {
+    id: "devstack",
+    stat: "85+ projects built",
+    quote:
+      "Instead of rebuilding the same UI patterns from scratch, we can grab a component, customize the props, and keep moving.",
+    author: "Daniel Kim",
+    role: "Full-Stack Developer at DevStack",
+    defaultImage: lioness,
+    selectedImage: lioness,
+    alt: "Daniel Kim developing a web application",
+  },
+  {
+    id: "studio-nova",
+    stat: "3x faster UI delivery",
+    quote:
+      "The library gives us the visual polish we normally spend hours recreating ourselves. It makes our projects feel finished much earlier.",
+    author: "Sofia Bennett",
+    role: "Creative Developer at Studio Nova",
+    defaultImage: lioness,
+    selectedImage: lioness,
+    alt: "Sofia Bennett working on an interactive website",
+  },
+  {
+    id: "codecraft",
+    stat: "200+ reusable UI blocks",
+    quote:
+      "From animated buttons to complex cards and interactions, having reusable building blocks makes experimenting with new interfaces incredibly easy.",
+    author: "Marcus Williams",
+    role: "Independent Developer at CodeCraft",
+    defaultImage: lioness,
+    selectedImage: lioness,
+    alt: "Marcus Williams building a web interface",
+  },
+];
 
 export default function Home() {
   const [galaxyIndex, setGalaxyIndex] = useState<4 | 6>(6);
@@ -158,6 +223,12 @@ export default function Home() {
         />
       </section>
 
+
+      <CalendlyCarousel
+        items={STORIES_DATA}
+        autoPlayInterval={6000}
+        pauseOnHover={false}
+      />
       
 
       {/* Categories */}
