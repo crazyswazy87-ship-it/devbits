@@ -37,7 +37,7 @@ export default function ComponentsLibrary() {
     } else {
       searchParams.set('category', category)
     }
-    setSearchParams(searchParams, { replace: true })
+    setSearchParams(new URLSearchParams(searchParams), { replace: true })
   }
 
   return (
