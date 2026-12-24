@@ -8,7 +8,7 @@ import CodeBlock from '@/components/ui/CodeBlock'
 import CopyButton from '@/components/ui/CopyButton'
 import Badge from '@/components/ui/Badge'
 import ComponentCard from '@/components/ui/ComponentCard'
-import SaveButton from '@/components/ui/SaveButton'
+import SaveButton from '@/components/ui/SaveButton'\nimport CopyCount from '@/components/ui/CopyCount'
 import { loadComponentSource } from '@/lib/componentSource'
 import { getComponentBySlug, components } from '@/data/components'
 
@@ -90,7 +90,7 @@ export default function ComponentDetail() {
           <h1 className="font-display text-3xl font-medium text-ink sm:text-4xl">{entry.name}</h1>
           {entry.new && <Badge tone="flux">New</Badge>}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2"><SaveButton slug={entry.slug} /></div>
+        <div className="mt-4 flex flex-wrap items-center gap-2"><SaveButton slug={entry.slug} /><CopyCount slug={entry.slug} /></div>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-dim">{entry.description}</p>
 
         <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
