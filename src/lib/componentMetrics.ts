@@ -18,6 +18,15 @@ export function useComponentMetrics(slug: string, fetchOnMount = true) {
 
   useEffect(() => {
     let active = true
+    const onMetrics = (event: Event) => {
+      const detail = (event as CustomEvent<{ slug: string; metrics: ComponentMetrics }>).detail
+      if (detail?.slug === slug) setMetrics(detail.metrics)
+    }
+    window.addEventListener('devbits:metrics', onMetrics)
+    if (!fetchOnMount) return () => {
+      active = false
+      window.removeEventListener('devbits:metrics', onMetrics)
+    }
     const cached = readCache<ComponentMetrics>(key)
     if (cached) setMetrics(cached)
     let request = pending.get(slug)
