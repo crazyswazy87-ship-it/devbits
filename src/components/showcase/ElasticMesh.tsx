@@ -599,7 +599,6 @@ const ElasticMesh = ({
       const lose = gl.getExtension('WEBGL_lose_context');
       if (lose) lose.loseContext();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [image, resolution]);
 
   return (
