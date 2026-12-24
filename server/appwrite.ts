@@ -24,23 +24,3 @@ export function databasePath(collectionId: string, suffix = ''): string {
   const { databaseId } = appwriteBase()
   return `/databases/${encodeURIComponent(databaseId)}/collections/${encodeURIComponent(collectionId)}/documents${suffix}`
 }
-export async function createPurchase(id: string, data: Record<string, unknown>): Promise<void> {
-  const [collectionId] = requiredEnv('APPWRITE_PURCHASES_COLLECTION_ID')
-  await appwriteRequest(databasePath(collectionId), { method: 'POST', body: JSON.stringify({ documentId: id, data }) })
-}
-export async function getPurchase(id: string): Promise<Record<string, unknown> | null> {
-  const [collectionId] = requiredEnv('APPWRITE_PURCHASES_COLLECTION_ID')
-  try { return await appwriteRequest(databasePath(collectionId, `/${encodeURIComponent(id)}`)) }
-  catch (error) { if ((error as { status?: number }).status === 404) return null; throw error }
-}
-export async function updatePurchase(id: string, data: Record<string, unknown>): Promise<void> {
-  const [collectionId] = requiredEnv('APPWRITE_PURCHASES_COLLECTION_ID')
-  await appwriteRequest(databasePath(collectionId, `/${encodeURIComponent(id)}`), { method: 'PATCH', body: JSON.stringify({ data }) })
-}
-export async function findPurchaseByCheckout(checkoutId: string): Promise<Record<string, unknown> | null> {
-  const [collectionId] = requiredEnv('APPWRITE_PURCHASES_COLLECTION_ID')
-  const query = JSON.stringify({ method: 'equal', attribute: 'providerCheckoutId', values: [checkoutId] })
-  const result = await appwriteRequest(`${databasePath(collectionId)}?queries[]=${encodeURIComponent(query)}&limit=1`)
-  const docs = result.documents
-  return Array.isArray(docs) && docs.length ? docs[0] as Record<string, unknown> : null
-}
