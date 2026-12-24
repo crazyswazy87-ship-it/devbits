@@ -1,4 +1,4 @@
-import { env, findPurchaseByCheckout, json, requiredEnv, updatePurchase } from './_lib/appwrite'
+import { env, findPurchaseByCheckout, json, requiredEnv, updatePurchase } from '../server/appwrite'
 export const config = { runtime: 'edge' }
 async function verifyStk(checkoutId: string): Promise<boolean> {
   const [shortcode, passkey, key, secret] = requiredEnv('MPESA_SHORTCODE', 'MPESA_PASSKEY', 'MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET')
