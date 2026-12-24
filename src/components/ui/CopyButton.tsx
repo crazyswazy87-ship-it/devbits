@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Copy } from 'lucide-react'
-import { cn } from '@/lib/utils'\nimport { readCache, writeCache } from '@/lib/cache'\nimport { updateCachedComponentMetrics } from '@/lib/componentMetrics'
+import { cn } from '@/lib/utils'\nimport { readCache } from '@/lib/cache'\nimport { updateCachedComponentMetrics } from '@/lib/componentMetrics'
 interface Props { value: string; label?: string; className?: string; slug?: string }
 export default function CopyButton({ value, label = 'Copy', className, slug }: Props) {
   const [copied, setCopied] = useState(false)
