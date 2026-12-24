@@ -44,8 +44,8 @@ export default function ComponentDetail() {
   const [loadedSource, setLoadedSource] = useState<{ slug: string; source: string; css: string | null } | null>(null)
   const [sourceError, setSourceError] = useState('')
   const [propValues, setPropValues] = useState<Record<string, string | number | boolean>>({})
-  const source = loadedSource?.slug === entry?.slug ? loadedSource.source : ''
-  const cssSource = loadedSource?.slug === entry?.slug ? loadedSource.css : null
+  const source = loadedSource && loadedSource.slug === entry?.slug ? loadedSource.source : ''
+  const cssSource = loadedSource && loadedSource.slug === entry?.slug ? loadedSource.css : null
 
   const editableProps = useMemo(() => entry?.props.filter(isEditableProp) ?? [], [entry])
   useEffect(() => {
