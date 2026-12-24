@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 
 import type { HTMLAttributes, MouseEvent, KeyboardEvent } from "react";
 import { cn } from "../../lib/utils";
-import { Image } from "lucide-react";
+
 
 
 
@@ -535,11 +535,9 @@ export function CalendlyCarousel({
                   )}
                 >
                   <div className="size-full rounded-[20px] sm:rounded-[24px] overflow-hidden bg-muted relative">
-                    <Image
+                    <img
                       alt={item.alt || item.author}
                       src={item.defaultImage}
-                      fill
-                      unoptimized
                       draggable={false}
                       style={{ objectFit: "cover" }}
                       className="size-full object-cover"
@@ -626,8 +624,6 @@ export function CalendlyCarousel({
                       <Image
                         alt={item.alt || item.author}
                         src={item.selectedImage}
-                        fill
-                        unoptimized
                         draggable={false}
                         style={{ objectFit: "cover" }}
                         className="size-full object-cover"
