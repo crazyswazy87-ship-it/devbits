@@ -621,7 +621,7 @@ export function CalendlyCarousel({
                     </div>
 
                     <div className="relative shrink-0 overflow-hidden rounded-[18px] sm:rounded-[22px] bg-muted w-full md:w-[clamp(180px,44%,330px)] flex-1 md:flex-initial md:h-full max-h-[220px] md:max-h-none">
-                      <Image
+                      <img
                         alt={item.alt || item.author}
                         src={item.selectedImage}
                         draggable={false}
