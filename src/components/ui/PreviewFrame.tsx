@@ -1,8 +1,8 @@
-import { Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
+import { Suspense, useEffect, useRef, useState, type ElementType } from 'react'
 import { cn } from '../../lib/utils'
 
 interface PreviewFrameProps {
-  preview: ComponentType<any>
+  preview: ElementType<any>
   previewProps?: Record<string, unknown>
   background?: 'grid' | 'dot' | 'plain' | 'dark'
   fill?: boolean
@@ -26,7 +26,7 @@ export default function PreviewFrame({
   height = '22rem',
   minHeight,
 }: PreviewFrameProps) {
-  const PreviewComponent = Preview as ComponentType<any>
+  const PreviewComponent = Preview as ElementType<any>
   const frameRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
