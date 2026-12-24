@@ -4,6 +4,9 @@ on:
     branches: [main, feat/site-performance-payments]
   pull_request:
     branches: [main]
+concurrency:
+  group: devbits-quality-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   quality:
     runs-on: ubuntu-latest
