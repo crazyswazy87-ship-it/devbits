@@ -5547,6 +5547,7 @@ export default function TiltCard({ children }: { children: React.ReactNode }) {
   id: 'g7n4k2',
   slug: 'gooey-nav',
   name: 'GooeyNav',
+  installCommand: 'npm install',
   category: 'Tabs',
   tagline: 'A fluid navigation menu with gooey particle transitions.',
   description:
@@ -5666,6 +5667,7 @@ export default GooeyNav;`
   name: 'BounceCards',
   slug: 'bounce-cards',
   category: 'Cards',
+  installCommand: 'npm install gsap',
   tagline: 'Elastic stacked cards with interactive hover movement',
   description:
     'A GSAP-powered card stack that uses elastic entrance animations and optional sibling pushing interactions when hovering over individual cards.',

@@ -19,7 +19,7 @@ export default function ComponentCard({ entry, index = 0 }: { entry: ComponentEn
           preview={entry.preview}
           background={entry.previewBackground}
           fill={entry.previewFill}
-          minHeight="13rem"
+          height="13rem"
           className="rounded-none border-0 border-b border-hairline"
         />
       </Link>

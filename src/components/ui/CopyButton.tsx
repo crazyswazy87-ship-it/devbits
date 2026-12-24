@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Copy } from 'lucide-react'
 import { cn } from '@/lib/utils'
-interface Props { value: string; label?: string; className?: string }
-export default function CopyButton({ value, label = 'Copy', className }: Props) {
+interface Props { value: string; label?: string; className?: string; slug?: string }
+export default function CopyButton({ value, label = 'Copy', className, slug }: Props) {
   const [copied, setCopied] = useState(false)
   const [failed, setFailed] = useState(false)
   const timer = useRef<number | null>(null)
@@ -21,6 +21,14 @@ export default function CopyButton({ value, label = 'Copy', className }: Props) 
         if (!success) throw new Error('Clipboard copy failed.')
       }
       setCopied(true)
+      if (slug) {
+        void fetch('/api/component-copy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug }),
+          keepalive: true,
+        }).catch(() => undefined)
+      }
       if (timer.current !== null) window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => setCopied(false), 1600)
     } catch { setCopied(false); setFailed(true) }
