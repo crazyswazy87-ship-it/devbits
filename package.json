@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "typecheck": "tsc -b",
+    "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
