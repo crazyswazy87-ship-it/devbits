@@ -1,4 +1,4 @@
-import { createPurchase, env, json, requiredEnv, updatePurchase } from './_lib/appwrite'
+import { createPurchase, env, json, requiredEnv, updatePurchase } from '../server/appwrite'
 export const config = { runtime: 'edge' }
 function normalizePhone(value: string): string {
   const digits = value.replace(/\D/g, '')
