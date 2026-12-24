@@ -113,7 +113,7 @@ export default function ComponentDetail() {
           <h2 className="font-display text-lg font-medium text-ink">Usage</h2>
           <p className="mt-1.5 text-sm text-ink-dim">Drop it into any page or layout.</p>
           <div className="mt-3">
-            <CodeBlock code={entry.usage} language="tsx" filename="App.tsx" />
+            <CodeBlock code={entry.usage ?? ''} language="tsx" filename="App.tsx" />
           </div>
         </section>
 
@@ -128,7 +128,7 @@ export default function ComponentDetail() {
           </p>
           {sourceError && <p className="mt-2 text-xs text-ink-faint">{sourceError}</p>}
           <div className="mt-3">
-            <CodeBlock code={source || entry.code} language="tsx" filename={entry.sourcePath ?? `${entry.name}.tsx`} />
+            <CodeBlock code={source || entry.code || ''} language="tsx" filename={entry.sourcePath ?? `${entry.name}.tsx`} />
           </div>
           {cssSource && (
             <div className="mt-5">
