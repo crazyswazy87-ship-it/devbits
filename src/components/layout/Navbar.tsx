@@ -29,11 +29,11 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/" className="group flex items-center gap-2.5">
           <img 
             src={logo}
             alt='Devbits logo'
-            className='nido'
+            className='nido transition-transform duration-500 ease-in-out group-hover:rotate-180 motion-reduce:transition-none'
           />
 
           <span className="font-display text-[15px] font-semibold tracking-tight text-ink">

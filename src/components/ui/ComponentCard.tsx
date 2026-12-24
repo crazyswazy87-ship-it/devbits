@@ -5,13 +5,13 @@ import Badge from './Badge'
 import SaveButton from './SaveButton'
 import type { ComponentEntry } from '../../types'
 
-export default function ComponentCard({ entry, index = 0 }: { entry: ComponentEntry; index?: number }) {
+export default function ComponentCard({ entry }: { entry: ComponentEntry; index?: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.22, delay: 0, ease: [0.16, 1, 0.3, 1] }}
       className="group flex flex-col overflow-hidden rounded-xl border border-hairline bg-surface transition-colors hover:border-white/20"
     >
       <Link to={`/components/${entry.slug}`} className="block">
