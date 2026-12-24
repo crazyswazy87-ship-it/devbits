@@ -5,7 +5,7 @@ export interface ComponentMetrics { saves: number; copies: number }
 const pending = new Map<string, Promise<ComponentMetrics | null>>()
 const TTL = 60_000
 
-export function useComponentMetrics(slug: string) {
+export function updateCachedComponentMetrics(slug: string, next: Partial<ComponentMetrics>) {\n  const key = `metrics:${slug}`\n  const current = readCache<ComponentMetrics>(key) ?? { saves: 0, copies: 0 }\n  writeCache(key, { ...current, ...next }, TTL)\n  window.dispatchEvent(new CustomEvent('devbits:metrics', { detail: { slug, metrics: { ...current, ...next } } }))\n}\n\nexport function useComponentMetrics(slug: string) {
   const key = `metrics:${slug}`
   const [metrics, setMetrics] = useState<ComponentMetrics>(() => readCache<ComponentMetrics>(key) ?? { saves: 0, copies: 0 })
 
@@ -26,7 +26,7 @@ export function useComponentMetrics(slug: string) {
       setMetrics(data)
       writeCache(key, data, TTL)
     })
-    return () => { active = false }
+    return () => { active = false; window.removeEventListener('devbits:metrics', onMetrics) }
   }, [slug, key])
 
   function updateMetrics(next: Partial<ComponentMetrics>) {
