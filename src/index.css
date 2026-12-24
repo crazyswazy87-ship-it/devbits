@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -96,7 +96,6 @@ body {
   background: linear-gradient(115deg, #f4f4f8 10%, #b9aaff 45%, #6ee7d6 90%);
   -webkit-background-clip: text;
   background-clip: text;
-  margin-top: -60px;
   color: transparent;
 }
 
