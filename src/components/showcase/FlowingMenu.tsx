@@ -35,7 +35,7 @@ const demoItems = [
 ];
 
 const FlowingMenu: React.FC<FlowingMenuProps> = ({
-  items = [demoItems],
+  items = demoItems,
   speed = 15,
   textColor = '#fff',
   bgColor = '#120F17',
