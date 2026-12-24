@@ -33,6 +33,67 @@ function isEditableProp(prop: { name: string; type: string }) {
   return /^(?:'[^']+'\s*\|\s*)*'[^']+'$/.test(prop.type.trim())
 }
 
+
+type EditableValue = string | number | boolean
+
+function propGroup(name: string) {
+  if (/color|background|gradient|tint/i.test(name)) return 'Appearance'
+  if (/size|width|height|radius|padding|gap|spacing|columns|rows|scale|opacity/i.test(name)) return 'Layout'
+  if (/speed|delay|duration|rotation|angle|frequency|intensity|strength|parallax/i.test(name)) return 'Motion'
+  if (/text|label|title|placeholder|image|src|url|direction|variant|position|align|mode|theme/i.test(name)) return 'Content'
+  return 'Options'
+}
+
+function numericRange(name: string, value: number) {
+  if (/opacity/i.test(name)) return { min: 0, max: 1, step: 0.01 }
+  if (/speed|duration|delay/i.test(name)) return { min: 0, max: 10, step: 0.05 }
+  if (/rotation|angle/i.test(name)) return { min: -360, max: 360, step: 1 }
+  if (/scale/i.test(name)) return { min: 0.1, max: 3, step: 0.05 }
+  if (/radius/i.test(name)) return { min: 0, max: 100, step: 1 }
+  if (/size|width|height|padding|gap|spacing/i.test(name)) return { min: 0, max: 1000, step: 1 }
+  return { min: Math.min(0, value * 2), max: Math.max(100, value * 2), step: 1 }
+}
+
+function PropControl({ name, type, description, value, onChange }: {
+  name: string
+  type: string
+  description: string
+  value: EditableValue
+  onChange: (value: EditableValue) => void
+}) {
+  const choices = [...type.matchAll(/'([^']+)'/g)].map((match) => match[1])
+  const range = type === 'number' ? numericRange(name, Number(value)) : null
+  const isColor = /color|tint/i.test(name) && type === 'string' && /^#(?:[0-9a-f]{3,8})$/i.test(String(value))
+  return (
+    <label className="block min-w-0 rounded-lg border border-hairline-soft bg-surface-2/60 p-3">
+      <span className="mb-1 block text-sm font-medium text-ink">{name}</span>
+      {type === 'boolean' ? (
+        <span className="flex items-center gap-2 py-1">
+          <input type="checkbox" checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 accent-[var(--color-signal)]" />
+          <span className="text-xs text-ink-dim">{value ? 'Enabled' : 'Disabled'}</span>
+        </span>
+      ) : choices.length > 0 ? (
+        <select value={String(value)} onChange={(event) => onChange(event.target.value)} className="w-full rounded-lg border border-hairline bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-signal">
+          {choices.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
+        </select>
+      ) : type === 'number' && range ? (
+        <div className="flex items-center gap-3">
+          <input aria-label={name} type="range" min={range.min} max={range.max} step={range.step} value={Number(value)} onChange={(event) => onChange(Number(event.target.value))} className="min-w-0 flex-1 accent-[var(--color-signal)]" />
+          <input aria-label={name + ' exact value'} type="number" min={range.min} max={range.max} step={range.step} value={Number(value)} onChange={(event) => onChange(Number(event.target.value))} className="w-20 rounded-md border border-hairline bg-surface px-2 py-1.5 font-mono text-xs text-ink" />
+        </div>
+      ) : isColor ? (
+        <div className="flex items-center gap-2">
+          <input aria-label={name + ' color'} type="color" value={String(value)} onChange={(event) => onChange(event.target.value)} className="h-9 w-12 cursor-pointer rounded border-0 bg-transparent" />
+          <input type="text" value={String(value)} onChange={(event) => onChange(event.target.value)} className="min-w-0 flex-1 rounded-lg border border-hairline bg-surface px-3 py-2 font-mono text-xs text-ink" />
+        </div>
+      ) : (
+        <input type="text" value={String(value)} onChange={(event) => onChange(event.target.value)} className="w-full rounded-lg border border-hairline bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-signal" />
+      )}
+      <span className="mt-1.5 block text-xs leading-relaxed text-ink-faint">{description}</span>
+    </label>
+  )
+}
+
 function toJsxValue(value: string | number | boolean) {
   if (typeof value === 'string') return JSON.stringify(value)
   return String(value)
@@ -48,6 +109,11 @@ export default function ComponentDetail() {
   const cssSource = loadedSource && loadedSource.slug === entry?.slug ? loadedSource.css : null
 
   const editableProps = useMemo(() => entry?.props.filter(isEditableProp) ?? [], [entry])
+  const propGroups = useMemo(() => editableProps.reduce<Record<string, typeof editableProps>>((groups, prop) => {
+    const group = propGroup(prop.name)
+    ;(groups[group] ??= []).push(prop)
+    return groups
+  }, {}), [editableProps])
   useEffect(() => {
     window.scrollTo({ top: 0 })
     if (!entry) return
@@ -105,31 +171,27 @@ export default function ComponentDetail() {
 
             {editableProps.length > 0 && (
               <section>
-                <div className="mb-3"><h2 className="font-display text-lg font-medium text-ink">Customize props</h2><p className="mt-1 text-sm text-ink-dim">Only practical, preview-safe options are editable. Your settings update the preview and example code.</p></div>
-                <div className="grid gap-3 rounded-xl border border-hairline bg-surface p-4 sm:grid-cols-2">
-                  {editableProps.map((prop) => {
-                    const value = propValues[prop.name] ?? defaultValue(prop.type, prop.default)
-                    const choices = [...prop.type.matchAll(/'([^']+)'/g)].map((match) => match[1])
-                    return (
-                      <label key={prop.name} className="min-w-0 text-sm text-ink-dim">
-                        <span className="mb-1.5 block font-medium text-ink">{prop.name}</span>
-                        {prop.type === 'boolean' ? (
-                          <input type="checkbox" checked={Boolean(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: event.target.checked }))} className="h-4 w-4 accent-[var(--color-signal)]" />
-                        ) : choices.length > 0 ? (
-                          <select value={String(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: event.target.value }))} className="w-full rounded-lg border border-hairline bg-surface-2 px-3 py-2 text-sm text-ink outline-none focus:border-signal">
-                            {choices.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
-                          </select>
-                        ) : prop.type === 'number' ? (
-                          <input type="number" value={Number(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: Number(event.target.value) }))} className="w-full rounded-lg border border-hairline bg-surface-2 px-3 py-2 text-sm text-ink outline-none focus:border-signal" />
-                        ) : (
-                          <input type="text" value={String(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: event.target.value }))} className="w-full rounded-lg border border-hairline bg-surface-2 px-3 py-2 text-sm text-ink outline-none focus:border-signal" />
-                        )}
-                        <span className="mt-1 block text-xs text-ink-faint">{prop.description}</span>
-                      </label>
-                    )
-                  })}
+                <div className="mb-3 flex items-end justify-between gap-3">
+                  <div><h2 className="font-display text-lg font-medium text-ink">Customize props</h2><p className="mt-1 text-sm text-ink-dim">Adjust a few useful settings. Preview and code stay in sync.</p></div>
+                  <button type="button" onClick={() => setPropValues(Object.fromEntries(editableProps.map((prop) => [prop.name, defaultValue(prop.type, prop.default)])))} className="shrink-0 text-xs text-ink-faint underline-offset-4 hover:text-ink hover:underline">Reset all</button>
                 </div>
-                <div className="mt-3 flex justify-end"><button type="button" onClick={() => setPropValues(Object.fromEntries(editableProps.map((prop) => [prop.name, defaultValue(prop.type, prop.default)])))} className="text-xs text-ink-faint underline-offset-4 hover:text-ink hover:underline">Reset props</button></div>
+                <div className="space-y-2 rounded-xl border border-hairline bg-surface p-3 sm:p-4">
+                  {Object.entries(propGroups).map(([group, props], index) => (
+                    <details key={group} open={index === 0} className="group rounded-lg border border-hairline-soft bg-surface-2/40">
+                      <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-3 text-sm font-medium text-ink">
+                        <span>{group}<span className="ml-2 text-xs font-normal text-ink-faint">{props.length}</span></span>
+                        <span className="text-ink-faint transition-transform group-open:rotate-180">⌄</span>
+                      </summary>
+                      <div className="grid gap-2 border-t border-hairline-soft p-2 sm:grid-cols-2">
+                        {props.map((prop) => {
+                          const value = propValues[prop.name] ?? defaultValue(prop.type, prop.default)
+                          return <PropControl key={prop.name} name={prop.name} type={prop.type} description={prop.description} value={value} onChange={(next) => setPropValues((current) => ({ ...current, [prop.name]: next }))} />
+                        })}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-ink-faint">Complex props, event handlers and React children remain unchanged and are documented below.</p>
               </section>
             )}
 
