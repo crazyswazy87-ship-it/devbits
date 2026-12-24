@@ -79,16 +79,18 @@ export default function ComponentDetail() {
           {entry.description}
         </p>
 
-        <div className="mt-8">
+        <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="min-w-0 space-y-8">
+          <div>
           <PreviewFrame
             preview={entry.preview}
             background={entry.previewBackground}
             fill={entry.previewFill}
             minHeight="22rem"
           />
-        </div>
+          </div>
 
-        <section className="mt-12">
+        <section>
           <h2 className="font-display text-lg font-medium text-ink">Installation</h2>
           <p className="mt-1.5 text-sm text-ink-dim">
             Install the dependencies this component needs.
@@ -106,7 +108,7 @@ export default function ComponentDetail() {
           )}
         </section>
 
-        <section className="mt-10">
+        <section>
           <h2 className="font-display text-lg font-medium text-ink">Usage</h2>
           <p className="mt-1.5 text-sm text-ink-dim">Drop it into any page or layout.</p>
           <div className="mt-3">
@@ -114,7 +116,9 @@ export default function ComponentDetail() {
           </div>
         </section>
 
-        <section className="mt-10">
+          </div>
+          <aside className="min-w-0 xl:sticky xl:top-24 xl:self-start">
+        <section>
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-medium text-ink">Component source</h2>
           </div>
@@ -133,6 +137,8 @@ export default function ComponentDetail() {
           )}
           <p className="mt-3 text-xs text-ink-faint">Source is loaded from the actual showcase implementation. The download includes its source and any matching stylesheet.</p>
         </section>
+          </aside>
+        </div>
 
         {entry.props.length > 0 && (
           <section className="mt-10">
