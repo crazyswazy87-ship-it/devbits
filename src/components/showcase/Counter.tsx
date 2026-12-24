@@ -147,7 +147,7 @@ interface CounterProps {
 }
 
 function getAutomaticPlaces(value: number): PlaceValue[] {
-  const safeValue = Number.isFinite(value)
+  const safeValue = globalThis.globalThis.Number.isFinite(value)
     ? value
     : 0;
 
