@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState, type ElementType } from 'react'
 import { cn } from '../../lib/utils'
 
-interface PreviewFrameProps { preview: ElementType; background?: 'grid' | 'dot' | 'plain' | 'dark'; fill?: boolean; className?: string; minHeight?: string }
+interface PreviewFrameProps { preview: ElementType<any>; background?: 'grid' | 'dot' | 'plain' | 'dark'; fill?: boolean; className?: string; minHeight?: string }
 const backgrounds: Record<string, string> = { grid: 'bg-line-grid bg-canvas', dot: 'bg-dot-grid bg-canvas', plain: 'bg-canvas', dark: 'bg-[#08080c]' }
 
 export default function PreviewFrame({ preview: Preview, background = 'grid', fill = false, className, minHeight = '13rem' }: PreviewFrameProps) {
