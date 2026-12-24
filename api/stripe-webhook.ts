@@ -1,4 +1,4 @@
-import { env, json, updatePurchase } from './_lib/appwrite'
+import { env, json, updatePurchase } from '../server/appwrite'
 export const config = { runtime: 'edge' }
 function hex(buffer: ArrayBuffer): string { return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join('') }
 function safeEqual(a: string, b: string): boolean {
