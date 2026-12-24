@@ -5,9 +5,10 @@ interface CodeBlockProps {
   code: string
   language?: Language
   filename?: string
+  copySlug?: string
 }
 
-export default function CodeBlock({ code, language = 'tsx', filename }: CodeBlockProps) {
+export default function CodeBlock({ code, language = 'tsx', filename, copySlug }: CodeBlockProps) {
   return (
     <div className="overflow-hidden rounded-xl border border-hairline bg-[#0d0d12]">
       <div className="flex items-center justify-between border-b border-hairline-soft px-4 py-2.5">
@@ -21,7 +22,7 @@ export default function CodeBlock({ code, language = 'tsx', filename }: CodeBloc
             <span className="ml-2 font-mono text-xs text-ink-faint">{filename}</span>
           )}
         </div>
-        <CopyButton value={code} />
+        <CopyButton value={code} slug={copySlug} />
       </div>
       <Highlight theme={themes.vsDark} code={(code ?? '').trim()} language={language}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
