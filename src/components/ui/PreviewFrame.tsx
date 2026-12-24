@@ -2,7 +2,7 @@ import { createElement, Suspense, useEffect, useRef, useState, type ElementType 
 import { cn } from '../../lib/utils'
 
 interface PreviewFrameProps {
-  preview: ElementType<any>
+  preview: ComponentType<any>
   previewProps?: Record<string, unknown>
   background?: 'grid' | 'dot' | 'plain' | 'dark'
   fill?: boolean
@@ -26,7 +26,7 @@ export default function PreviewFrame({
   height = '22rem',
   minHeight,
 }: PreviewFrameProps) {
-  const PreviewComponent = Preview as ElementType<any>
+  const PreviewComponent = Preview as ComponentType<any>
   const frameRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -62,11 +62,11 @@ export default function PreviewFrame({
         <Suspense fallback={<div className="absolute inset-0 animate-pulse bg-white/[0.015]" />}>
           {fill ? (
             <div className="absolute inset-0 flex h-full w-full items-center justify-center [&>*]:h-full [&>*]:w-full">
-              {createElement(PreviewComponent, previewProps)}
+              {createElement(PreviewComponent, previewProps as any)}
             </div>
           ) : (
             <div className="flex h-full w-full items-center justify-center p-4 [&>*]:max-h-full [&>*]:max-w-full">
-              <PreviewComponent {...previewProps} />
+              {createElement(PreviewComponent, previewProps as any)}
             </div>
           )}
         </Suspense>
