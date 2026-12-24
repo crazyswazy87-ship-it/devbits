@@ -27,7 +27,6 @@ function defaultValue(type: string, value?: string): string | number | boolean {
 }
 
 function isEditableProp(prop: { name: string; type: string }) {
-  const name = prop.name.toLowerCase()
   if (/^(children|className|style|items|data|slides|images|children|render|renderer|on[A-Z]|on[a-z])/.test(prop.name)) return false
   if (/(callback|function|reactnode|element|node\[\]|\[\])/.test(prop.type.toLowerCase())) return false
   if (['string', 'number', 'boolean'].includes(prop.type)) return true
@@ -123,7 +122,7 @@ export default function ComponentDetail() {
                         ) : prop.type === 'number' ? (
                           <input type="number" value={Number(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: Number(event.target.value) }))} className="w-full rounded-lg border border-hairline bg-surface-2 px-3 py-2 text-sm text-ink outline-none focus:border-signal" />
                         ) : (
-                          <input type={/(color|tint|background)/i.test(prop.name) ? 'text' : 'text'} value={String(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: event.target.value }))} className="w-full rounded-lg border border-hairline bg-surface-2 px-3 py-2 text-sm text-ink outline-none focus:border-signal" />
+                          <input type="text" value={String(value)} onChange={(event) => setPropValues((current) => ({ ...current, [prop.name]: event.target.value }))} className="w-full rounded-lg border border-hairline bg-surface-2 px-3 py-2 text-sm text-ink outline-none focus:border-signal" />
                         )}
                         <span className="mt-1 block text-xs text-ink-faint">{prop.description}</span>
                       </label>
