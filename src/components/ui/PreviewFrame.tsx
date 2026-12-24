@@ -1,4 +1,4 @@
-import { createElement, Suspense, useEffect, useRef, useState, type ElementType } from 'react'
+import { createElement, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
 import { cn } from '../../lib/utils'
 
 interface PreviewFrameProps {
