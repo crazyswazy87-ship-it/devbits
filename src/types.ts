@@ -13,6 +13,8 @@ export interface PropDef {
 }
 
 export interface ComponentEntry {
+  id?: string
+  previewProps?: Record<string, unknown>
   slug: string
   name: string
   category: Category
@@ -22,10 +24,10 @@ export interface ComponentEntry {
   sourcePath?: string
   previewBackground?: 'grid' | 'dot' | 'plain' | 'dark'
   previewFill?: boolean
-  code: string
+  code?: string
   installCommand: string
   dependencies: string[]
-  usage: string
+  usage?: string
   props: PropDef[]
   new?: boolean
 }
