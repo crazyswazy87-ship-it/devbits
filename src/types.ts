@@ -20,7 +20,7 @@ export interface ComponentEntry {
   category: Category
   description: string
   tagline: string
-  preview: ElementType
+  preview: ElementType<any>
   sourcePath?: string
   previewBackground?: 'grid' | 'dot' | 'plain' | 'dark'
   previewFill?: boolean
