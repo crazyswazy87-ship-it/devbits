@@ -3,7 +3,7 @@ import { Bookmark, BookmarkCheck } from 'lucide-react'
 import { useComponentMetrics } from '@/lib/componentMetrics'
 
 export default function SaveButton({ slug, compact = false }: { slug: string; compact?: boolean }) {
-  const { metrics, updateMetrics } = useComponentMetrics(slug)
+  const { metrics, updateMetrics } = useComponentMetrics(slug, !compact)
   const [saved, setSaved] = useState(() => {
     try { return localStorage.getItem(`devbits:saved:${slug}`) === '1' } catch { return false }
   })
