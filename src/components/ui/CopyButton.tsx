@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Copy } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/lib/utils'\nimport { readCache, writeCache } from '@/lib/cache'\nimport { updateCachedComponentMetrics } from '@/lib/componentMetrics'
 interface Props { value: string; label?: string; className?: string; slug?: string }
 export default function CopyButton({ value, label = 'Copy', className, slug }: Props) {
   const [copied, setCopied] = useState(false)
@@ -27,7 +27,7 @@ export default function CopyButton({ value, label = 'Copy', className, slug }: P
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ slug }),
           keepalive: true,
-        }).catch(() => undefined)
+        }).then(async (response) => {\n          if (!response.ok) return\n          const data = await response.json() as { copies?: number }\n          if (typeof data.copies === 'number') updateCachedComponentMetrics(slug, { copies: data.copies })\n        }).catch(() => undefined)
       }
       if (timer.current !== null) window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => setCopied(false), 1600)
