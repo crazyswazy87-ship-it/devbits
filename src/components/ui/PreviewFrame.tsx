@@ -26,7 +26,8 @@ export default function PreviewFrame({
   height = '22rem',
   minHeight,
 }: PreviewFrameProps) {
-  const PreviewComponent = Preview as ComponentType<any>\n  const frameRef = useRef<HTMLDivElement>(null)
+  const PreviewComponent = Preview as ComponentType<any>
+  const frameRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
