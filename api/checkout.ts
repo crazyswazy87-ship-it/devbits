@@ -42,7 +42,7 @@ export default async function handler(request: Request): Promise<Response> {
       const base = env('MPESA_ENV') === 'production' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke'
       const response = await fetch(`${base}/mpesa/stkpush/v1/processrequest`, {
         method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ BusinessShortCode: shortcode, Password: password, Timestamp: timestamp, TransactionType: 'CustomerPayBillOnline', Amount: amountKes, PartyA: phone, PartyB: shortcode, PhoneNumber: phone, CallBackURL: callbackUrl, AccountReference: `DEVBITS-${purchaseId.slice(0, 8)}`, TransactionDesc: `Devbits ${slug}` }),
+        body: JSON.stringify({ BusinessShortCode: shortcode, Password: password, Timestamp: timestamp, TransactionType: 'CustomerPayBillOnline', Amount: amountKes, PartyA: phone, PartyB: shortcode, PhoneNumber: phone, CallBackURL: callbackUrl, AccountReference: `DB${purchaseId.replace(/-/g, '').slice(0, 10)}`, TransactionDesc: 'Devbits' }),
       })
       const result = await response.json() as { ResponseCode?: string; CheckoutRequestID?: string; errorMessage?: string; ResponseDescription?: string }
       if (!response.ok || result.ResponseCode !== '0' || !result.CheckoutRequestID) throw new Error(result.errorMessage ?? result.ResponseDescription ?? 'Daraja did not accept the STK request.')
