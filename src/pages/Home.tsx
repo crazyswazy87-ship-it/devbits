@@ -1,23 +1,25 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Terminal } from 'lucide-react'
 import { components } from '../data/components'
 import { categories } from '../data/categories'
-import ParticleText from '../components/showcase/ParticleText'
-import ScrollVelocity from '../components/showcase/ScrollVelocity'
-//import HeroField from '../components/showcase/HeroField'
+const ParticleText = lazy(() => import('../components/showcase/ParticleText'))
+const ScrollVelocity = lazy(() => import('../components/showcase/ScrollVelocity'))
 import ComponentCard from '../components/ui/ComponentCard'
-import Ferrofluid from '../components/layout/Ferrofluid'
-import { GlassButton } from '../components/showcase/GlassButton'
+const Ferrofluid = lazy(() => import('../components/layout/Ferrofluid'))
+const GlassButton = lazy(() => import('../components/showcase/GlassButton').then((module) => ({ default: module.GlassButton })))
 import ArrowFillButton from '../components/layout/ArrowFillButton'
-import WarpText from '../components/layout/WrapText'
-import Galaxy from '../components/layout/Galaxy'
+const WarpText = lazy(() => import('../components/layout/WrapText'))
+const Galaxy = lazy(() => import('../components/layout/Galaxy'))
 import ToggleSwitch from '../components/layout/ToggleSwitch'
-import { CalendlyCarousel, type CarouselItem } from '../components/layout/ConnectedCarousel'
+import { lazy as lazyCarousel } from 'react'
+import type { CarouselItem } from '../components/layout/ConnectedCarousel'
+import DeferredMount from '../components/ui/DeferredMount'
+const CalendlyCarousel = lazyCarousel(() => import('../components/layout/ConnectedCarousel').then((module) => ({ default: module.CalendlyCarousel })))
 
-import lioness from "../../public/assets/images/lioness.jpg";
-import lion from "../../public/assets/images/lion.jpg";
+const lioness = '/assets/images/lioness.jpg'
+const lion = '/assets/images/lion.jpg'
 
 
 const featuredSlugs = [
@@ -109,6 +111,7 @@ export default function Home() {
           className="galaxy-container"
           style={{ zIndex: galaxyIndex }}
         >
+          <Suspense fallback={null}>
           <Galaxy
             mouseRepulsion
             mouseInteraction
@@ -123,6 +126,7 @@ export default function Home() {
             starSpeed={0.8}
             speed={1}
           />
+          </Suspense>
         </div>
 
         {/* Hero Content */}
@@ -130,6 +134,7 @@ export default function Home() {
 
           {/* Dev Bits */}
           <div className="particle-text-layer">
+            <Suspense fallback={null}>
             <ParticleText
               text="Dev Bits"
               particleSize={3.1}
@@ -148,6 +153,7 @@ export default function Home() {
               fontFamily="inherit"
               glow
             />
+            </Suspense>
           </div>
 
           {/* Toggle */}
@@ -168,6 +174,7 @@ export default function Home() {
           <div className="hero-copy">
 
             <div className="warp-text-layer">
+              <Suspense fallback={null}>
               <WarpText
                 text="Build interfaces that feel alive."
                 color="#f8f5ff"
@@ -185,6 +192,7 @@ export default function Home() {
                 letterSpacing={-0.04}
                 lineHeight={0.9}
               />
+              </Suspense>
             </div>
 
             <p className="hero-description">
@@ -213,6 +221,8 @@ export default function Home() {
 
       {/* Marquee strip */}
       <section className=" py-5">
+        <DeferredMount minHeight="48px">
+        <Suspense fallback={null}>
         <ScrollVelocity
           texts={['Dev Bits', 'Explore Components']}
           velocity={100}
@@ -221,14 +231,15 @@ export default function Home() {
           damping={50}
           stiffness={400}
         />
+        </Suspense>
+        </DeferredMount>
       </section>
 
-
-      <CalendlyCarousel
-        items={STORIES_DATA}
-        autoPlayInterval={6000}
-        pauseOnHover={false}
-      />
+      <DeferredMount minHeight="320px">
+        <Suspense fallback={null}>
+          <CalendlyCarousel items={STORIES_DATA} autoPlayInterval={6000} pauseOnHover={false} />
+        </Suspense>
+      </DeferredMount>
       
 
       {/* Categories */}
@@ -236,7 +247,7 @@ export default function Home() {
         <div className="mb-10 flex items-end justify-between">
           <div>
             <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
-              Eight categories, one language
+              Fourteen categories, one language
             </h2>
             <p className="mt-2 max-w-md text-sm text-ink-dim">
               Every component shares the same tokens and motion vocabulary, so
@@ -322,7 +333,8 @@ export default function Home() {
         <div className="relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-2xl border border-hairline bg-surface px-8 py-14 text-center">
 
           {/* Ferrofluid background */}
-          <div className="absolute inset-0 z-0 pointer-events-none">
+          <DeferredMount className="absolute inset-0 z-0 pointer-events-none" minHeight="100%">
+          <Suspense fallback={null}>
             <Ferrofluid
               colors={["#ffffff", "#ffffff", "#ffffff"]}
               speed={0.5}
@@ -339,7 +351,8 @@ export default function Home() {
               mouseStrength={1.2}
               mouseRadius={0.35}
             />
-          </div>
+          </Suspense>
+          </DeferredMount>
 
           {/* Content */}
           <div className="relative z-10 flex flex-col items-center gap-6">
@@ -351,13 +364,17 @@ export default function Home() {
              Every component gives you the full source. Take what you need, adapt it to your stack, and make it yours.
             </p>
 
-            <GlassButton
-              className="flex items-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-medium transition-transform hover:scale-[1.02]"
-              onClick={() => navigate("/components")}
-            >
-              <Terminal size={15} />
-              npm install framer-motion
-            </GlassButton>
+            <DeferredMount minHeight="44px">
+              <Suspense fallback={<div className="h-11 w-48 rounded-lg bg-white/5" />}>
+                <GlassButton
+                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-medium transition-transform hover:scale-[1.02]"
+                  onClick={() => navigate("/components")}
+                >
+                  <Terminal size={15} />
+                  Browse components
+                </GlassButton>
+              </Suspense>
+            </DeferredMount>
           </div>
         </div>
       </section>

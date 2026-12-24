@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main, feat/site-performance-payments]
+  pull_request:
+    branches: [main]
+concurrency:
+  group: devbits-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

@@ -1,14 +1,9 @@
-import type { ComponentType, ReactNode } from 'react'
+import type { ElementType, ReactNode } from 'react'
 
 export type Category =
-  | 'Text'
-  | 'Buttons'
-  | 'Cards'
-  | 'Backgrounds'
-  | 'Animations'
-  | 'Effects'
-  | 'Navigation'
-  | '3D'
+  | 'Text' | 'Buttons' | 'Lists' | 'Menu' | 'Galleries' | 'Objects'
+  | 'Cards' | 'Backgrounds' | 'Animations' | 'Effects' | 'Navigation'
+  | 'Input' | 'Tabs' | '3D'
 
 export interface PropDef {
   name: string
@@ -18,18 +13,21 @@ export interface PropDef {
 }
 
 export interface ComponentEntry {
+  id?: string
+  previewProps?: Record<string, unknown>
   slug: string
   name: string
   category: Category
   description: string
   tagline: string
-  preview: ComponentType
+  preview: ElementType<any>
+  sourcePath?: string
   previewBackground?: 'grid' | 'dot' | 'plain' | 'dark'
   previewFill?: boolean
-  code: string
+  code?: string
   installCommand: string
   dependencies: string[]
-  usage: string
+  usage?: string
   props: PropDef[]
   new?: boolean
 }

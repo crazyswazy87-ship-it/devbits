@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X, Code2 } from 'lucide-react'
 import CommandSearch from './CommandSearch'
-import logo from "../../../public/assets/images/devbits.png"
+const logo = '/assets/images/devbits.png'
 
 const links = [
   { to: '/components', label: 'Components' },
@@ -32,7 +32,7 @@ export default function Navbar() {
         <Link to="/" className="flex items-center gap-2.5">
           <img 
             src={logo}
-            alt='bd'
+            alt='Devbits logo'
             className='nido'
           />
 

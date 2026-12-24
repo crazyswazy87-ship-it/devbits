@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "typecheck": "tsc -b && tsc --noEmit -p tsconfig.server.json",
+    "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

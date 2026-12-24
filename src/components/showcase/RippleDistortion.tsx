@@ -483,7 +483,6 @@ const RippleDistortion = ({
       const ext = gl.getExtension('WEBGL_lose_context');
       if (ext) ext.loseContext();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, quality]);
 
   useEffect(() => {
