@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 const SplitReveal = lazy(() => import('../components/showcase/SplitReveal'))
 const ShimmerText = lazy(() => import('../components/showcase/ShimmerText'))
 const MagneticButton = lazy(() => import('../components/showcase/MagneticButton'))
@@ -23,7 +24,6 @@ const MorphSlider = lazy(() => import('../components/showcase/MorphTransition'))
 const ParticleText = lazy(() => import('../components/showcase/ParticleText'))
 const RippleDistortion = lazy(() => import('../components/showcase/RippleDistortion'))
 const ScrollExpand = lazy(() => import('../components/showcase/ScrollExpand'))
-import { lazy } from 'react'
 import type { ComponentEntry } from '../types'
 const SplitFlapText = lazy(() => import('../components/showcase/SplitFlapText'))
 const TextLoop = lazy(() => import('../components/showcase/TextLoop'))
