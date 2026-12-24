@@ -4,6 +4,7 @@ import Matter from 'matter-js';
 interface FallingTextProps {
   text?: string;
   highlightWords?: string[];
+  highlightedClass?: string;
   trigger?: 'auto' | 'scroll' | 'click' | 'hover';
   backgroundColor?: string;
   wireframes?: boolean;
@@ -15,7 +16,7 @@ interface FallingTextProps {
 const FallingText: React.FC<FallingTextProps> = ({
   text = 'Dev Bits is a Block Seven creation from a category of cinematic websites',
   highlightWords = ["Dev", "Bits" , "Block" , "Seven" ],
-  highlightedClass= "highlited",
+  highlightedClass = 'highlited',
   trigger = 'auto',
   backgroundColor = 'transparent',
   wireframes = false,
@@ -37,7 +38,7 @@ const FallingText: React.FC<FallingTextProps> = ({
       .map(word => {
         const isHighlighted = highlightWords.some(hw => word.startsWith(hw));
         return `<span
-          class="inline-block mx-[2px] select-none ${isHighlighted ? 'text-cyan-500 font-bold' : ''}"
+          class="inline-block mx-[2px] select-none ${isHighlighted ? `text-cyan-500 font-bold ${highlightedClass}` : ''}"
         >
           ${word}
         </span>`;
