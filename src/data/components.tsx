@@ -1,72 +1,73 @@
-import SplitReveal from '../components/showcase/SplitReveal'
-import ShimmerText from '../components/showcase/ShimmerText'
-import MagneticButton from '../components/showcase/MagneticButton'
-import SpotlightCard from '../components/showcase/SpotlightCard'
-import TiltCard from '../components/showcase/TiltCard'
-import AuroraBackground from '../components/showcase/AuroraBackground'
-import DotFieldBackground from '../components/showcase/DotFieldBackground'
-import StaggerList from '../components/showcase/StaggerList'
-import InfiniteMarquee from '../components/showcase/InfiniteMarquee'
-import GlitchText from '../components/showcase/GlitchText'
-import FloatingDock from '../components/showcase/FloatingDock'
-import UnderlineTabs from '../components/showcase/UnderlineTabs'
-import FlipCard3D from '../components/showcase/FlipCard3D'
-import PerspectiveGrid from '../components/showcase/PerspectiveGrid'
-import DriftWall from '../components/showcase/DriftWall'
-import GhostFibers from '../components/showcase/GhostFibers'
-import DepthCarousel from '../components/showcase/DepthCarousel'
-import GlowCursor from '../components/showcase/GlowCursor'
-import GradientWaves from '../components/showcase/GradientWavesDetail'
-import InfiniteSpiral from '../components/showcase/InfiniteSpiralItem'
-import MoltenMetal from '../components/showcase/MoltenMetal'
-import MorphSlider from '../components/showcase/MorphTransition'
-import ParticleText from '../components/showcase/ParticleText'
-import RippleDistortion from '../components/showcase/RippleDistortion'
-import ScrollExpand from '../components/showcase/ScrollExpand'
+const SplitReveal = lazy(() => import('../components/showcase/SplitReveal'))
+const ShimmerText = lazy(() => import('../components/showcase/ShimmerText'))
+const MagneticButton = lazy(() => import('../components/showcase/MagneticButton'))
+const SpotlightCard = lazy(() => import('../components/showcase/SpotlightCard'))
+const TiltCard = lazy(() => import('../components/showcase/TiltCard'))
+const AuroraBackground = lazy(() => import('../components/showcase/AuroraBackground'))
+const DotFieldBackground = lazy(() => import('../components/showcase/DotFieldBackground'))
+const StaggerList = lazy(() => import('../components/showcase/StaggerList'))
+const InfiniteMarquee = lazy(() => import('../components/showcase/InfiniteMarquee'))
+const GlitchText = lazy(() => import('../components/showcase/GlitchText'))
+const FloatingDock = lazy(() => import('../components/showcase/FloatingDock'))
+const UnderlineTabs = lazy(() => import('../components/showcase/UnderlineTabs'))
+const FlipCard3D = lazy(() => import('../components/showcase/FlipCard3D'))
+const PerspectiveGrid = lazy(() => import('../components/showcase/PerspectiveGrid'))
+const DriftWall = lazy(() => import('../components/showcase/DriftWall'))
+const GhostFibers = lazy(() => import('../components/showcase/GhostFibers'))
+const DepthCarousel = lazy(() => import('../components/showcase/DepthCarousel'))
+const GlowCursor = lazy(() => import('../components/showcase/GlowCursor'))
+const GradientWaves = lazy(() => import('../components/showcase/GradientWavesDetail'))
+const InfiniteSpiral = lazy(() => import('../components/showcase/InfiniteSpiralItem'))
+const MoltenMetal = lazy(() => import('../components/showcase/MoltenMetal'))
+const MorphSlider = lazy(() => import('../components/showcase/MorphTransition'))
+const ParticleText = lazy(() => import('../components/showcase/ParticleText'))
+const RippleDistortion = lazy(() => import('../components/showcase/RippleDistortion'))
+const ScrollExpand = lazy(() => import('../components/showcase/ScrollExpand'))
+import { lazy } from 'react'
 import type { ComponentEntry } from '../types'
-import SplitFlapText from '../components/showcase/SplitFlapText'
-import TextLoop from '../components/showcase/TextLoop'
-import WarpText from '../components/showcase/WrapText'
-import AccordionGallery from '../components/showcase/AccordionGallery'
-import AnimatedList from '../components/showcase/AnimatedList'
-import Antigravity from '../components/showcase/Antigravity'
-import Aurora from '../components/showcase/Aurora'
-import BlurText from '../components/showcase/BlurText'
-import BlobCursor from '../components/showcase/BlobCursor'
-import BubbleMenu from '../components/showcase/BubbleMenu'
-import BounceCards from '../components/showcase/BounceCards'
-import Carousel from '../components/showcase/Carousel'
-import ChromaGrid from '../components/showcase/ChromaGrid'
-import CircularGallery from '../components/showcase/CircularGallery'
-import CircularText from '../components/showcase/CircularText'
-import ClickSpark from '../components/showcase/ClickSpark'
-import ColorBends from '../components/showcase/ColorBends'
-import Cubes from '../components/showcase/Cubes'
-import CursorGrid from '../components/showcase/CursorGrid'
-import CurvedInput from '../components/showcase/CurvedInput'
-import CurvedLoop from '../components/showcase/CurvedLoop'
-import DarkVeil from '../components/showcase/DarkVeil'
-import DecayCard from '../components/showcase/DecayCard'
-import DecryptedText from '../components/showcase/DecryptedText'
-import Dock from '../components/showcase/Dock'
-import DomeGallery from '../components/showcase/DomeGallery'
-import DotField from '../components/showcase/DotField'
-import DotGrid from '../components/showcase/DotGrid'
-import EchoText from '../components/showcase/EchoText'
-import ElasticMesh from '../components/showcase/ElasticMesh'
-import ElasticSlider from '../components/showcase/ElasticSlider'
-import ElectricBorder from '../components/showcase/ElectricBorder'
-import FallingText from '../components/showcase/FallingText'
-import Ferrofluid from '../components/showcase/FerroFluid'
-import FloatingLines from '../components/showcase/FloatingLines'
-import FlowingMenu from '../components/showcase/FlowingMenu'
-import FluidGlass from '../components/showcase/FluidGlass'
-import FlyingPosters from '../components/showcase/FlyingPosters'
-import FoldText from '../components/showcase/FoldText'
-import Folder from '../components/showcase/Folder'
-import FuzzyText from '../components/showcase/FuzzyText'
-import Galaxy from '../components/showcase/Galaxy'
-import GooeyNav from '../components/showcase/GooeyNav'
+const SplitFlapText = lazy(() => import('../components/showcase/SplitFlapText'))
+const TextLoop = lazy(() => import('../components/showcase/TextLoop'))
+const WarpText = lazy(() => import('../components/showcase/WrapText'))
+const AccordionGallery = lazy(() => import('../components/showcase/AccordionGallery'))
+const AnimatedList = lazy(() => import('../components/showcase/AnimatedList'))
+const Antigravity = lazy(() => import('../components/showcase/Antigravity'))
+const Aurora = lazy(() => import('../components/showcase/Aurora'))
+const BlurText = lazy(() => import('../components/showcase/BlurText'))
+const BlobCursor = lazy(() => import('../components/showcase/BlobCursor'))
+const BubbleMenu = lazy(() => import('../components/showcase/BubbleMenu'))
+const BounceCards = lazy(() => import('../components/showcase/BounceCards'))
+const Carousel = lazy(() => import('../components/showcase/Carousel'))
+const ChromaGrid = lazy(() => import('../components/showcase/ChromaGrid'))
+const CircularGallery = lazy(() => import('../components/showcase/CircularGallery'))
+const CircularText = lazy(() => import('../components/showcase/CircularText'))
+const ClickSpark = lazy(() => import('../components/showcase/ClickSpark'))
+const ColorBends = lazy(() => import('../components/showcase/ColorBends'))
+const Cubes = lazy(() => import('../components/showcase/Cubes'))
+const CursorGrid = lazy(() => import('../components/showcase/CursorGrid'))
+const CurvedInput = lazy(() => import('../components/showcase/CurvedInput'))
+const CurvedLoop = lazy(() => import('../components/showcase/CurvedLoop'))
+const DarkVeil = lazy(() => import('../components/showcase/DarkVeil'))
+const DecayCard = lazy(() => import('../components/showcase/DecayCard'))
+const DecryptedText = lazy(() => import('../components/showcase/DecryptedText'))
+const Dock = lazy(() => import('../components/showcase/Dock'))
+const DomeGallery = lazy(() => import('../components/showcase/DomeGallery'))
+const DotField = lazy(() => import('../components/showcase/DotField'))
+const DotGrid = lazy(() => import('../components/showcase/DotGrid'))
+const EchoText = lazy(() => import('../components/showcase/EchoText'))
+const ElasticMesh = lazy(() => import('../components/showcase/ElasticMesh'))
+const ElasticSlider = lazy(() => import('../components/showcase/ElasticSlider'))
+const ElectricBorder = lazy(() => import('../components/showcase/ElectricBorder'))
+const FallingText = lazy(() => import('../components/showcase/FallingText'))
+const Ferrofluid = lazy(() => import('../components/showcase/FerroFluid'))
+const FloatingLines = lazy(() => import('../components/showcase/FloatingLines'))
+const FlowingMenu = lazy(() => import('../components/showcase/FlowingMenu'))
+const FluidGlass = lazy(() => import('../components/showcase/FluidGlass'))
+const FlyingPosters = lazy(() => import('../components/showcase/FlyingPosters'))
+const FoldText = lazy(() => import('../components/showcase/FoldText'))
+const Folder = lazy(() => import('../components/showcase/Folder'))
+const FuzzyText = lazy(() => import('../components/showcase/FuzzyText'))
+const Galaxy = lazy(() => import('../components/showcase/Galaxy'))
+const GooeyNav = lazy(() => import('../components/showcase/GooeyNav'))
 
 export const components: ComponentEntry[] = [
   {
@@ -77,6 +78,7 @@ export const components: ComponentEntry[] = [
     description:
       'Splits a line into words and characters, then animates each one up into place with a staggered delay. Good for headlines that need a first-load moment.',
     preview: SplitReveal,
+    sourcePath: 'SplitReveal.tsx',
     previewBackground: 'grid',
     new: true,
     installCommand: 'npm install framer-motion',
@@ -134,6 +136,7 @@ export default function SplitReveal({ text, delay = 0.03 }: SplitRevealProps) {
   description:
     'A 3D image wall with continuous movement, mouse parallax, depth, and interactive tiles.',
   preview: DriftWall,
+    sourcePath: 'DriftWall.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -230,6 +233,7 @@ export default function Example() {
     'A curved scrolling text effect with continuous marquee animation, adjustable curve geometry, direction control, pointer dragging, and customizable typography.',
 
   preview: CurvedLoop,
+    sourcePath: 'CurvedLoop.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -311,6 +315,7 @@ export default function Example() {
     'An interactive image card that uses SVG turbulence and displacement distortion to create a fluid decay effect driven by cursor movement, with customizable dimensions, image content, distortion intensity, and overlay content.',
 
   preview: DecayCard,
+    sourcePath: 'DecayCard.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -436,6 +441,7 @@ export default function Example() {
   description:
     'A responsive canvas-based dot grid with proximity color changes, cursor-triggered inertia, click shockwaves, and elastic dot recovery powered by GSAP.',
   preview: DotGrid,
+    sourcePath: 'DotGrid.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -578,6 +584,7 @@ export default function Example() {
   description:
     'A responsive canvas-based dot field that reacts to cursor movement with fluid bulging, motion, glow, sparkle, and wave effects.',
   preview: DotField,
+    sourcePath: 'DotField.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -714,6 +721,7 @@ export default function Example() {
   description:
     'A WebGL-powered elastic mesh that responds to hover and drag interactions with fluid deformation, shading, grid overlays, image textures, and spring-like motion.',
   preview: ElasticMesh,
+    sourcePath: 'ElasticMesh.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -878,6 +886,7 @@ export default function Example() {
   description:
     'Animated typography that creates layered text echoes with entrance motion, pointer interaction, directional offsets, fading, blur, and customizable easing.',
   preview: EchoText,
+    sourcePath: 'EchoText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1040,6 +1049,7 @@ export default function Example() {
   description:
     'A canvas-powered animated border wrapper that creates an energetic electric outline with procedural noise, glow layers, customizable color, speed, chaos, and rounded corners.',
   preview: ElectricBorder,
+    sourcePath: 'ElectricBorder.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1132,6 +1142,7 @@ export default function Example() {
   description:
     'A responsive range slider with elastic drag physics, overflow resistance, animated icons, optional stepping, and smooth Motion-powered feedback.',
   preview: ElasticSlider,
+    sourcePath: 'ElasticSlider.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1225,6 +1236,7 @@ export default function Example() {
     'A GPU-powered generative background effect using OGL shaders with animated color fields, hue shifting, noise, scanlines, warping, adjustable resolution, and light mode support.',
 
   preview: DarkVeil,
+    sourcePath: 'DarkVeil.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1335,6 +1347,7 @@ export default function Example() {
   description:
     'A motion-powered text reveal that animates words or individual letters from a blurred, offset state into sharp focus when the text enters the viewport.',
   preview: BlurText,
+    sourcePath: 'BlurText.tsx',
   previewBackground: 'dark',
   previewFill: false,
   new: true,
@@ -1455,6 +1468,7 @@ export default function Example() {
     'A draggable 3D dome gallery that arranges images around a spherical surface with smooth inertia, grayscale styling, click-to-enlarge transitions, responsive sizing, and touch support.',
 
   preview: DomeGallery,
+    sourcePath: 'DomeGallery.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1628,6 +1642,7 @@ export default function Example() {
     'A responsive application dock with smooth spring-based magnification, hover labels, keyboard interaction, and customizable sizing and animation settings.',
 
   preview: Dock,
+    sourcePath: 'Dock.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1778,6 +1793,7 @@ export default function Example() {
   description:
     'An interactive physics-based text animation that turns individual words into falling bodies with gravity, collisions, mouse interaction, and configurable trigger behavior powered by Matter.js.',
   preview: FallingText,
+    sourcePath: 'FallingText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -1887,6 +1903,7 @@ export default function Example() {
     'An interactive text animation that scrambles and progressively reveals characters with configurable speed, reveal direction, character sets, sequential animation, and multiple interaction triggers.',
 
   preview: DecryptedText,
+    sourcePath: 'DecryptedText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -2017,6 +2034,7 @@ export default function Example() {
   description:
     'A WebGL shader background featuring flowing wave lines with configurable wave groups, gradients, cursor bending, parallax movement, animation speed, and light or dark rendering modes.',
   preview: FloatingLines,
+    sourcePath: 'FloatingLines.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -2185,6 +2203,7 @@ export default function Example() {
   description:
     'A WebGL-powered ferrofluid background with flowing shader motion, configurable color palettes, turbulence, glow, shimmer, directional flow, and interactive mouse distortion.',
   preview: Ferrofluid,
+    sourcePath: 'FerroFluid.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -2367,6 +2386,7 @@ export default function Example() {
     description:
       'A pure-CSS keyframe animation sweeps a light gradient across the text fill. Cheap to run and works on any string, including dynamic content.',
     preview: ShimmerText,
+    sourcePath: 'ShimmerText.tsx',
     previewBackground: 'plain',
     installCommand: 'npm install clsx',
     dependencies: [],
@@ -2412,6 +2432,7 @@ export default function ShimmerText({ children, speed = 3.2 }: ShimmerTextProps)
   description:
     'A customizable cursor-following blob effect with smooth GSAP trails, configurable shapes, sizes, opacity, shadows, inner highlights, SVG filters, and responsive motion easing.',
   preview: BlobCursor,
+    sourcePath: 'BlobCursor.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -2585,6 +2606,7 @@ export default function Example() {
   description:
     'A full-height interactive menu with edge-aware hover transitions, continuously scrolling marquee content, image accents, customizable colors, borders, and GSAP-powered motion.',
   preview: FlowingMenu,
+    sourcePath: 'FlowingMenu.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -2887,6 +2909,7 @@ export default FlowingMenu;
     description:
       'Tracks pointer position relative to the button center and offsets the button toward it with a spring, then snaps back on mouse leave.',
     preview: MagneticButton,
+    sourcePath: 'MagneticButton.tsx',
     previewBackground: 'grid',
     new: true,
     installCommand: 'npm install framer-motion',
@@ -2942,6 +2965,7 @@ export default function MagneticButton({ children, strength = 0.35 }: MagneticBu
     description:
       'Listens to mouse position inside the card and paints a soft radial gradient at that point, fading in and out on enter and leave.',
     preview: SpotlightCard,
+    sourcePath: 'SpotlightCard.tsx',
     previewBackground: 'dot',
     new: true,
     installCommand: 'npm install framer-motion',
@@ -3001,6 +3025,7 @@ export default function SpotlightCard({ children }: { children: React.ReactNode 
   description:
     'A GSAP-powered text animation that unfolds characters, words, or lines around configurable hinges with 3D rotation, crease shading, staggered motion, hover, scroll, mount, and looping triggers.',
   preview: FoldText,
+    sourcePath: 'FoldText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -3612,6 +3637,7 @@ export default FoldText;
   description:
     'An interactive folder component with layered paper items, open and close states, cursor-responsive paper movement, keyboard accessibility, customizable colors, and scalable sizing.',
   preview: Folder,
+    sourcePath: 'Folder.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -4049,6 +4075,7 @@ export default Folder;
   description:
     'A WebGL-powered galaxy background with layered procedural stars, mouse repulsion, twinkling, rotation, glow, hue shifting, adjustable density, transparency, and light-mode rendering.',
   preview: Galaxy,
+    sourcePath: 'Galaxy.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -5241,6 +5268,7 @@ export default function Galaxy({
   description:
     'An animated bubble navigation menu with GSAP-powered staggered entrance and exit animations, responsive layouts, and customizable hover states.',
   preview: BubbleMenu,
+    sourcePath: 'BubbleMenu.tsx',
   previewBackground: 'plain',
   previewFill: true,
   new: true,
@@ -5470,6 +5498,7 @@ export default function BubbleMenu({
     description:
       'Maps pointer position to rotateX/rotateY springs for a physical tilt, plus a moving radial glare layer for extra depth.',
     preview: TiltCard,
+    sourcePath: 'TiltCard.tsx',
     previewBackground: 'grid',
     installCommand: 'npm install framer-motion',
     dependencies: ['framer-motion'],
@@ -5528,6 +5557,7 @@ export default function TiltCard({ children }: { children: React.ReactNode }) {
   description:
     'An animated navigation menu with a gooey active state, particle bursts, configurable animation timing, particle distance, colors, and active item selection.',
   preview: GooeyNav,
+    sourcePath: 'GooeyNav.tsx',
   previewBackground: 'plain',
   previewFill: true,
 
@@ -5645,6 +5675,7 @@ export default GooeyNav;`
   description:
     'A GSAP-powered card stack that uses elastic entrance animations and optional sibling pushing interactions when hovering over individual cards.',
   preview: BounceCards,
+    sourcePath: 'BounceCards.tsx',
   previewBackground: 'plain',
   dependencies: ['gsap'],
 
@@ -5940,6 +5971,7 @@ export default function BounceCards({
     description:
       'Uses Framer Motion variants and staggerChildren to bring list items in one after another, replaying whenever the list re-enters the viewport.',
     preview: StaggerList,
+    sourcePath: 'StaggerList.tsx',
     previewBackground: 'grid',
     installCommand: 'npm install framer-motion',
     dependencies: ['framer-motion'],
@@ -5988,6 +6020,7 @@ export default function StaggerList({ items, staggerDelay = 0.1 }: StaggerListPr
     description:
       'Duplicates its children once and animates the doubled track left by exactly 50%, producing a loop with no visible seam. Pauses respect reduced-motion settings.',
     preview: InfiniteMarquee,
+    sourcePath: 'InfiniteMarquee.tsx',
     previewBackground: 'plain',
     installCommand: 'npm install clsx',
     dependencies: [],
@@ -6029,6 +6062,7 @@ export default function InfiniteMarquee() {
     description:
       'Two duplicate text layers in cyan and red are clipped and offset on a stepped keyframe animation, triggered on hover for a short digital-glitch burst.',
     preview: GlitchText,
+    sourcePath: 'GlitchText.tsx',
     previewBackground: 'grid',
     installCommand: 'npm install clsx',
     dependencies: [],
@@ -6072,6 +6106,7 @@ export default function InfiniteMarquee() {
     description:
       'Icons scale up on hover and lift slightly, with neighboring icons growing a smaller amount to mimic the magnification curve of a physical dock.',
     preview: FloatingDock,
+    sourcePath: 'FloatingDock.tsx',
     previewBackground: 'plain',
     new: true,
     installCommand: 'npm install framer-motion lucide-react',
@@ -6130,6 +6165,7 @@ export default function FloatingDock({ items }: { items: DockItem[] }) {
     description:
       'Uses a Framer Motion layoutId so the active underline glides between tabs instead of jumping, with a natural spring on release.',
     preview: UnderlineTabs,
+    sourcePath: 'UnderlineTabs.tsx',
     previewBackground: 'plain',
     installCommand: 'npm install framer-motion',
     dependencies: ['framer-motion'],
@@ -6176,6 +6212,7 @@ export default function UnderlineTabs({ tabs }: { tabs: string[] }) {
   description:
     'A GPU-powered image distortion effect that creates expanding ripple waves from pointer movement and clicks with adjustable swirl, displacement, dispersion, tint, glint, and grayscale effects.',
   preview: RippleDistortion,
+    sourcePath: 'RippleDistortion.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -6350,6 +6387,7 @@ export default function Example() {
   description:
     'A canvas-based particle typography effect that scatters and gathers text with mouse repulsion, glowing particles, idle motion, and configurable animation triggers.',
   preview: ParticleText,
+    sourcePath: 'ParticleText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -6503,6 +6541,7 @@ export default function Example() {
   description:
     'A configurable split-flap typography effect that cycles through phrases with mechanical character flips, staggered animation, custom character sets, looping, and adjustable tile styling.',
   preview: SplitFlapText,
+    sourcePath: 'SplitFlapText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -6658,6 +6697,7 @@ export default function Example() {
   description:
     'A scroll-driven media animation that expands an image or video from a compact framed state into a full-screen visual with smooth scaling, rounded corners, overlays, titles, and scroll hints.',
   preview: ScrollExpand,
+    sourcePath: 'ScrollExpand.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -6823,6 +6863,7 @@ export default function Example() {
   description:
     'An interactive SVG text loop that continuously animates text along waves, circles, infinity paths, arches, or custom SVG paths with optional ribbon backgrounds and hover controls.',
   preview: TextLoop,
+    sourcePath: 'TextLoop.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -6998,6 +7039,7 @@ export default function Example() {
   description:
     'A WebGL-powered text effect that warps, refracts, and ripples typography with animated noise and pointer interaction using OGL.',
   preview: WarpText,
+    sourcePath: 'WrapText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -7154,11 +7196,12 @@ export default function Example() {
 {
   slug: 'accordion-gallery',
   name: 'AccordionGallery',
-  category: 'Gallery',
+  category: 'Galleries',
   tagline: 'Interactive image accordion gallery',
   description:
     'A responsive image gallery with expandable panels, hover or click interactions, parallax movement, tilt effects, animated labels, grayscale transitions, and horizontal or vertical layouts.',
   preview: AccordionGallery,
+    sourcePath: 'AccordionGallery.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -7396,6 +7439,7 @@ export default function Example() {
     'A Three.js particle field where particles orbit around a magnetic cursor point with configurable waves, depth, rotation, pulsing, particle shapes, and automatic animation.',
 
   preview: Antigravity,
+    sourcePath: 'Antigravity.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -7541,6 +7585,7 @@ export default function Example() {
   description:
     'A GPU-powered aurora effect with animated noise, customizable color stops, blending, amplitude, speed, and light-mode rendering.',
   preview: Aurora,
+    sourcePath: 'Aurora.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -7610,6 +7655,7 @@ export default function Example() {
   description:
     'A responsive animated list with scroll-aware gradients, hover selection, keyboard navigation, smooth auto-scrolling, and configurable item styling.',
   preview: AnimatedList,
+    sourcePath: 'AnimatedList.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -7731,6 +7777,7 @@ export default function Example() {
     'A GPU-accelerated WebGL background with animated color bands, fluid warping, mouse interaction, parallax movement, procedural noise, rotation, and highly configurable visual distortion.',
 
   preview: ColorBends,
+    sourcePath: 'ColorBends.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -7915,6 +7962,7 @@ export default function Example() {
     'A lightweight canvas-based click effect that creates animated sparks around pointer interactions with configurable color, size, radius, count, duration, easing, and scale.',
 
   preview: ClickSpark,
+    sourcePath: 'ClickSpark.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8043,6 +8091,7 @@ export default function Example() {
     'An animated circular text component with continuous rotation, hover-based speed controls, smooth spring scaling, and multiple interactive hover behaviors.',
 
   preview: CircularText,
+    sourcePath: 'CircularText.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8114,6 +8163,7 @@ export default function Example() {
     'A WebGL-powered circular image gallery with smooth momentum scrolling, curved layouts, animated image distortion, custom typography, mouse and touch interaction, keyboard navigation, and configurable image styling.',
 
   preview: CircularGallery,
+    sourcePath: 'CircularGallery.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8249,6 +8299,7 @@ export default function Example() {
   description:
     'An interactive 3D cube grid with pointer-based tilting, automatic idle animation, touch support, click ripples, customizable cube faces, borders, shadows, spacing, and animation settings.',
   preview: Cubes,
+    sourcePath: 'Cubes.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8408,6 +8459,7 @@ export default function Example() {
     'A customizable curved input field rendered with SVG geometry, featuring responsive arc-based text, animated caret positioning, optional icons and submit buttons, dark and light themes, shadows, and controlled or uncontrolled input support.',
 
   preview: CurvedInput,
+    sourcePath: 'CurvedInput.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8667,6 +8719,7 @@ export default function Example() {
     'A canvas-based interactive grid that illuminates cells around the cursor with configurable falloff, fading trails, rounded cells, optional fills, and expanding click pulses.',
 
   preview: CursorGrid,
+    sourcePath: 'CursorGrid.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8834,6 +8887,7 @@ export default function Example() {
     'A responsive interactive card grid with animated cursor tracking, chromatic spotlight effects, grayscale masking, customizable gradients, card borders, and configurable pointer transitions.',
 
   preview: ChromaGrid,
+    sourcePath: 'ChromaGrid.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -8967,6 +9021,7 @@ export default function Example() {
   description:
     'A responsive animated carousel with drag gestures, spring transitions, autoplay, infinite looping, hover pausing, 3D card rotation, pagination controls, and round display mode.',
   preview: Carousel,
+    sourcePath: 'Carousel.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -9070,6 +9125,7 @@ export default function Example() {
     'A GPU-powered cursor trail with glowing gradients, configurable motion, pulse, fade, noise, blending, and customizable colors.',
 
   preview: GlowCursor,
+    sourcePath: 'GlowCursor.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -9233,6 +9289,7 @@ export default function Example() {
   description:
     'A procedural WebGL background with layered fibers, glowing lines, atmospheric depth, rotation, grain, and light mode support.',
   preview: GhostFibers,
+    sourcePath: 'GhostFibers.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -9379,6 +9436,7 @@ export default function Example() {
     'An interactive image slider powered by WebGL with fluid morph transitions, drag gestures, autoplay, captions, indicators, keyboard navigation, and multiple transition modes.',
 
   preview: MorphSlider,
+    sourcePath: 'MorphTransition.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -9546,6 +9604,7 @@ export default function Example() {
     'A GPU-powered molten metal effect with animated distortion, glowing cores, multiple color modes, grain, mouse interaction, and light-mode rendering.',
 
   preview: MoltenMetal,
+    sourcePath: 'MoltenMetal.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -9720,6 +9779,7 @@ export default function Example() {
     'A continuously animated 3D image spiral with depth, perspective, drag control, scroll interaction, mouse-friendly navigation, fading, blur, and customizable card styling.',
 
   preview: InfiniteSpiral,
+    sourcePath: 'InfiniteSpiralItem.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -9915,6 +9975,7 @@ export default function Example() {
     'A WebGL gradient wave background with animated terrain, customizable colors, depth, fog, grain, and mouse-controlled parallax.',
 
   preview: GradientWaves,
+    sourcePath: 'GradientWavesDetail.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -10088,6 +10149,7 @@ export default function Example() {
   description:
     'A draggable 3D image carousel with depth, perspective, tilt, autoplay, wheel control, keyboard navigation, and smooth GSAP transitions.',
   preview: DepthCarousel,
+    sourcePath: 'DepthCarousel.tsx',
   previewBackground: 'dark',
   previewFill: true,
   new: true,
@@ -10259,6 +10321,7 @@ export default function Example() {
     description:
       'Two absolutely-positioned faces share a 3D-transformed parent. Hovering rotates the parent 180° on the Y axis, backface-visibility hides the reverse side.',
     preview: FlipCard3D,
+    sourcePath: 'FlipCard3D.tsx',
     previewBackground: 'grid',
     installCommand: 'npm install clsx',
     dependencies: [],
@@ -10292,6 +10355,7 @@ export default function Example() {
     description:
       'A single grid layer is rotated on the X axis from its bottom edge, producing a Tron-style vanishing floor, then panned continuously for motion.',
     preview: PerspectiveGrid,
+    sourcePath: 'PerspectiveGrid.tsx',
     previewBackground: 'plain',
     previewFill: true,
     installCommand: 'npm install clsx',
