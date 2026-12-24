@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState, type ElementType } from 'react'
+import { createElement, Suspense, useEffect, useRef, useState, type ElementType } from 'react'
 import { cn } from '../../lib/utils'
 
 interface PreviewFrameProps {
@@ -62,7 +62,7 @@ export default function PreviewFrame({
         <Suspense fallback={<div className="absolute inset-0 animate-pulse bg-white/[0.015]" />}>
           {fill ? (
             <div className="absolute inset-0 flex h-full w-full items-center justify-center [&>*]:h-full [&>*]:w-full">
-              <PreviewComponent {...previewProps} />
+              {createElement(PreviewComponent, previewProps)}
             </div>
           ) : (
             <div className="flex h-full w-full items-center justify-center p-4 [&>*]:max-h-full [&>*]:max-w-full">
