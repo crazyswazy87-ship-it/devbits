@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PreviewFrame from './PreviewFrame'
 import Badge from './Badge'
+import SaveButton from './SaveButton'
 import type { ComponentEntry } from '../../types'
 
 export default function ComponentCard({ entry, index = 0 }: { entry: ComponentEntry; index?: number }) {
@@ -34,7 +35,10 @@ export default function ComponentCard({ entry, index = 0 }: { entry: ComponentEn
           </div>
           <Badge>{entry.category}</Badge>
         </div>
-
+        <div className="mt-auto flex items-center justify-between pt-4">
+          <span className="text-[11px] text-ink-faint">Open component details</span>
+          <SaveButton slug={entry.slug} compact />
+        </div>
       </div>
     </motion.div>
   )
