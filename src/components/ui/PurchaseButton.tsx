@@ -9,13 +9,12 @@ function downloadText(content: string, filename: string, mime: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 export default function PurchaseButton({ slug, name, source, css }: Props) {
-  const initialId = useRef(new URLSearchParams(window.location.search).get('purchaseId') ?? '')
-  const [open, setOpen] = useState(Boolean(initialId.current))
+  const [purchaseId, setPurchaseId] = useState(() => new URLSearchParams(window.location.search).get('purchaseId') ?? '')
+  const [open, setOpen] = useState(() => Boolean(new URLSearchParams(window.location.search).get('purchaseId')))
   const [provider, setProvider] = useState<Provider>('mpesa')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
-  const [purchaseId, setPurchaseId] = useState(initialId.current)
-  const [status, setStatus] = useState(initialId.current ? 'Checking your payment…' : '')
+  const [status, setStatus] = useState(() => new URLSearchParams(window.location.search).has('purchaseId') ? 'Checking your payment…' : '')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const downloaded = useRef(false)
