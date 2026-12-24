@@ -27,6 +27,7 @@ export default function ComponentDetail() {
 
   useEffect(() => {
     let active = true
+    setSourceError('')
     if (entry?.sourcePath) {
       loadComponentSource(entry.sourcePath).then((loaded) => {
         if (active) setLoadedSource({ slug: entry.slug, ...loaded })
