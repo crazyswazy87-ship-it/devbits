@@ -77,6 +77,13 @@ function Digit({
   height,
   digitStyle,
 }: DigitProps) {
+  const valueRoundedToPlace = place === '.' ? 0 : getValueRoundedToPlace(value, place)
+  const animatedValue = useSpring(valueRoundedToPlace)
+
+  useEffect(() => {
+    animatedValue.set(valueRoundedToPlace)
+  }, [animatedValue, valueRoundedToPlace])
+
   if (place === '.') {
     return (
       <span
@@ -89,19 +96,8 @@ function Digit({
       >
         .
       </span>
-    );
+    )
   }
-
-  const valueRoundedToPlace =
-    getValueRoundedToPlace(value, place);
-
-  const animatedValue = useSpring(
-    valueRoundedToPlace
-  );
-
-  useEffect(() => {
-    animatedValue.set(valueRoundedToPlace);
-  }, [animatedValue, valueRoundedToPlace]);
 
   const defaultStyle: React.CSSProperties = {
     height,
