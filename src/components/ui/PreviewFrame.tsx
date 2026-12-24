@@ -42,7 +42,7 @@ export default function PreviewFrame({
         setVisible(true)
         observer.disconnect()
       }
-    }, { rootMargin: '220px' })
+    }, { rootMargin: '720px 0px' })
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
