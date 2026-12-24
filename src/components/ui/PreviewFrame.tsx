@@ -66,7 +66,7 @@ export default function PreviewFrame({
             </div>
           ) : (
             <div className="flex h-full w-full items-center justify-center p-4 [&>*]:max-h-full [&>*]:max-w-full">
-              <Preview {...previewProps} />
+              <PreviewComponent {...previewProps} />
             </div>
           )}
         </Suspense>
