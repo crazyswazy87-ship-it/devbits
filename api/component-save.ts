@@ -1,4 +1,4 @@
-import { appwriteRequest, databasePath, env, json } from './_lib/appwrite'
+import { appwriteRequest, databasePath, env, json } from '../server/appwrite'
 export const config = { runtime: 'edge' }
 export default async function handler(request: Request): Promise<Response> {
   if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
