@@ -1,4 +1,4 @@
-import { getPurchase, json } from './_lib/appwrite'
+import { getPurchase, json } from '../server/appwrite'
 export const config = { runtime: 'edge' }
 export default async function handler(request: Request): Promise<Response> {
   if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405)
