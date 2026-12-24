@@ -9,13 +9,14 @@ export default function SaveButton({ slug, compact = false }: { slug: string; co
   })
   const [busy, setBusy] = useState(false)
   useEffect(() => {
+    if (compact) return
     let active = true
     fetch(`/api/component-save?slug=${encodeURIComponent(slug)}`)
       .then((response) => response.ok ? response.json() as Promise<{ saves: number }> : null)
       .then((data) => { if (active && typeof data?.saves === 'number') { setCount(data.saves); writeCache(`saves:${slug}`, data.saves) } })
       .catch(() => undefined)
     return () => { active = false }
-  }, [slug])
+  }, [slug, compact])
   async function toggleSave() {
     if (busy) return
     if (saved) {
