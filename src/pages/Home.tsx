@@ -16,8 +16,8 @@ import Galaxy from '../components/layout/Galaxy'
 import ToggleSwitch from '../components/layout/ToggleSwitch'
 import { CalendlyCarousel, type CarouselItem } from '../components/layout/ConnectedCarousel'
 
-import lioness from "../../public/assets/images/lioness.jpg";
-import lion from "../../public/assets/images/lion.jpg";
+const lioness = '/assets/images/lioness.jpg'
+const lion = '/assets/images/lion.jpg'
 
 
 const featuredSlugs = [
@@ -236,7 +236,7 @@ export default function Home() {
         <div className="mb-10 flex items-end justify-between">
           <div>
             <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
-              Eight categories, one language
+              Fourteen categories, one language
             </h2>
             <p className="mt-2 max-w-md text-sm text-ink-dim">
               Every component shares the same tokens and motion vocabulary, so
