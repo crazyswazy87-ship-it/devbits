@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { categories } from '../../data/categories'
-import logo from "../../../public/assets/images/devbits.png"
+const logo = '/assets/images/devbits.png'
 
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
             <Link to="/" className="flex items-center gap-2.5">
               <img 
                 src={logo}
-                alt='Rb'
+                alt='Devbits logo'
                 className='nido'
               />
               
@@ -67,7 +67,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/crazyswazy87-ship-it/devbits"
                   target="_blank"
                   rel="noreferrer"
                   className="text-sm text-ink-faint transition-colors hover:text-ink"
