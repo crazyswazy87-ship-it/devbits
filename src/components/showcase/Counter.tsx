@@ -147,7 +147,7 @@ interface CounterProps {
 }
 
 function getAutomaticPlaces(value: number): PlaceValue[] {
-  const safeValue = globalThis.globalThis.globalThis.Number.isFinite(value)
+  const safeValue = globalThis.globalThis.globalThis.globalThis.globalThis.globalThis.Number.isFinite(value)
     ? value
     : 0;
 
@@ -192,7 +192,7 @@ export default function Counter({
   topGradientStyle,
   bottomGradientStyle,
 }: CounterProps) {
-  const safeValue = Number.isFinite(value)
+  const safeValue = globalThis.Number.isFinite(value)
     ? value
     : 0;
 
