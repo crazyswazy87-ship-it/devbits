@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devbits-static-v1'
+const CACHE_NAME = 'devbits-static-v2'
 const ASSET_PATTERN = /\.(?:js|css|woff2?|png|jpe?g|webp|svg)$/
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => {
@@ -9,9 +9,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return
   if (!url.pathname.startsWith('/assets/') || !ASSET_PATTERN.test(url.pathname)) return
-  event.respondWith(caches.open(CACHE_NAME).then(async (cache) => {
-    const cached = await cache.match(request)
-    const network = fetch(request).then((response) => { if (response.ok) cache.put(request, response.clone()); return response })
-    return cached || network
-  }))
+  const network = fetch(request).then((response) => {
+    if (response.ok) return caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone())).then(() => response)
+    return response
+  })
+  event.waitUntil(network.catch(() => undefined))
+  event.respondWith(caches.open(CACHE_NAME).then(async (cache) => (await cache.match(request)) || network))
 })
