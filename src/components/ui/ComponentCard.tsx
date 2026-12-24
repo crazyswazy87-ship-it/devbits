@@ -5,7 +5,7 @@ import Badge from './Badge'
 import SaveButton from './SaveButton'
 import type { ComponentEntry } from '../../types'
 
-export default function ComponentCard({ entry, index = 0 }: { entry: ComponentEntry; index?: number }) {
+export default function ComponentCard({ entry }: { entry: ComponentEntry; index?: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
